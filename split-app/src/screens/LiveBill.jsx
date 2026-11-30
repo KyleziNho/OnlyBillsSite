@@ -6,9 +6,12 @@ import {
   HOST_ID, liveTotals, normalizeLive, percentChargeRefresh, personFromLink, pickGuestColor, tablePhase, hasAnyPayMethod,
   UNIT_EPS, claimValue, claimedUnits, formatUnits, isMultiUnit, unitsLeft, unitsOf, withClaim,
 } from '../lib/bill.js';
-import { cleanVenueName, currencyAffix, formatMoney, haptic, maxItemPrice, plural, roundMoney } from '../lib/format.js';
+import { cleanVenueName, currencyAffix, formatMoney, haptic, maxItemPrice, roundMoney } from '../lib/format.js';
 import { parseAmount, toMinor } from '../lib/money.js';
-import { localeDecimal, plainAmount } from '../lib/payText.js';
+import { plainAmount } from '../lib/payText.js';
+import { moneyDecimal } from '../lib/locale.js';
+import { itemCount, t } from '../i18n/t.js';
+import { tx } from '../i18n/tx.js';
 import { DELETE, NOW, subscribeShared, updateShared } from '../lib/store.js';
 import { useOnline, withViewTransition } from '../lib/motion.js';
 import { Avatar, AvatarStack, FacesProvider } from '../components/Avatar.jsx';
@@ -101,14 +104,14 @@ export default function LiveBill({ docId, initialData, demo = null, personId = n
         const prevIds = new Set(prev.guests.map((g) => g.id));
         next.guests.forEach((g) => {
           if (g.id === mine) return;
-          if (next.paid[g.id] && !prev.paid[g.id] && !g.isHost) showToast(`${g.name} paid`, { person: g });
-          else if (!prevIds.has(g.id) && !g.isHost) showToast(`${g.name} joined the table`, { person: g });
+          if (next.paid[g.id] && !prev.paid[g.id] && !g.isHost) showToast(t('%@ paid', g.name), { person: g });
+          else if (!prevIds.has(g.id) && !g.isHost) showToast(t('%@ joined the table', g.name), { person: g });
         });
         if (next.closed && !prev.closed) {
-          const host = next.guests.find((g) => g.isHost);
+          const host = next.guests.find((g) => g.isHost)?.name;
           showToast(next.hostSplit
-            ? `${host?.name || 'The host'}’s splitting this one`
-            : `${host?.name || 'The host'} finished the table`);
+            ? (host ? t('%@’s splitting this one', host) : t('The host’s splitting this one'))
+            : (host ? t('%@ finished the table', host) : t('The host finished the table')));
         }
       }
       prevRef.current = next;
@@ -132,7 +135,7 @@ export default function LiveBill({ docId, initialData, demo = null, personId = n
       if (demo.denyEdits && !paymentOnly) {
         setDenied(true);
         setBill(normalizeLive(demo.data));
-        showToast('This table has closed, so claims are locked', { tone: 'quiet' });
+        showToast(t('This table has closed, so claims are locked'), { tone: 'quiet' });
       }
       return true;
     }
@@ -143,10 +146,10 @@ export default function LiveBill({ docId, initialData, demo = null, personId = n
       console.error(e);
       if (e?.code === 'permission-denied') {
         if (!paymentOnly) setDenied(true);
-        showToast(paymentOnly ? 'Couldn’t save that because the table has closed' : 'This table has closed, so claims are locked', { tone: 'quiet' });
+        showToast(paymentOnly ? t('Couldn’t save that because the table has closed') : t('This table has closed, so claims are locked'), { tone: 'quiet' });
       } else {
         setConn('reconnecting');
-        showToast('Couldn’t save. Check your connection.', { tone: 'quiet' });
+        showToast(t('Couldn’t save. Check your connection.'), { tone: 'quiet' });
       }
       return false;
     }
@@ -157,7 +160,8 @@ export default function LiveBill({ docId, initialData, demo = null, personId = n
   // One distinct face per guest — the same faces the host's phone shows (faces.js).
   const faces = useMemo(() => tableFaces(bill.guests), [bill.guests]);
   const host = bill.guests.find((g) => g.isHost);
-  const hostName = host?.name || 'the host';
+  // The host's name, or '' (then every sentence uses its no-name wording, never "the host" in a name slot).
+  const hostName = host?.name || '';
   const me = identity ? bill.guests.find((g) => g.id === identity.gid) : null;
   const myTotal = me ? totals.totalFor(me.id) : 0;
   const myItems = me ? bill.items.filter((i) => i.claimedBy.includes(me.id)) : [];
@@ -213,7 +217,7 @@ export default function LiveBill({ docId, initialData, demo = null, personId = n
       setIdentity(mine);
       if (!demo) saveIdentity(docId, mine);
     });
-    showToast(phase === 'assigned' ? `Hi ${g.name}` : `Welcome back, ${g.name}`, { person: g });
+    showToast(phase === 'assigned' ? t('Hi %@', g.name) : t('Welcome back, %@', g.name), { person: g });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -253,7 +257,7 @@ export default function LiveBill({ docId, initialData, demo = null, personId = n
       el.closest('.join-field')?.classList.remove('is-nudged');
       requestAnimationFrame(() => el.closest('.join-field')?.classList.add('is-nudged'));
     }
-    showToast('Add your name first, then tap away', { tone: 'quiet' });
+    showToast(t('Add your name first, then tap away'), { tone: 'quiet' });
   };
 
   const saveItem = (item, values) => {
@@ -267,7 +271,7 @@ export default function LiveBill({ docId, initialData, demo = null, personId = n
       write({ [`items.${id}`]: { order, name: values.name, price: values.price, qty: values.qty, claimedBy: {} },
         ...percentChargeRefresh(bill, items) },
         { optimistic: { ...bill, items } });
-      showToast('Added to the bill');
+      showToast(t('Added to the bill'));
     } else {
       // A re-priced line drops its printed item discount (the new price is the price).
       const repriced = Math.abs(values.price - item.price) > 0.0001 && item.discount > 0;
@@ -280,7 +284,7 @@ export default function LiveBill({ docId, initialData, demo = null, personId = n
         ...(repriced ? { [`items.${item.id}.discount`]: DELETE } : {}),
         ...percentChargeRefresh(bill, items),
       }, { optimistic: { ...bill, items } });
-      showToast('Item updated');
+      showToast(t('Item updated'));
     }
     setSheet(null);
   };
@@ -289,7 +293,7 @@ export default function LiveBill({ docId, initialData, demo = null, personId = n
     const items = bill.items.filter((i) => i.id !== item.id);
     write({ [`items.${item.id}`]: DELETE, ...percentChargeRefresh(bill, items) }, { optimistic: { ...bill, items } });
     setSheet(null);
-    showToast(`Removed ${item.name}`);
+    showToast(t('Removed %@', item.name));
   };
 
   const markPaid = () => {
@@ -302,7 +306,7 @@ export default function LiveBill({ docId, initialData, demo = null, personId = n
     // with its own mount animations once the sheet has cleared (no page-wide snapshot).
     setBill((b) => ({ ...b, paid: { ...b.paid, [me.id]: 'confirmed' }, paidAmount: { ...b.paidAmount, [me.id]: amount } }));
     write({ [`paid.${me.id}`]: 'confirmed', [`paidAmount.${me.id}`]: amount }, { paymentOnly: true });
-    showToast(owesTopUp ? 'All square again, thanks' : `Marked as paid. ${hostName === 'the host' ? 'The host' : hostName} will see it.`);
+    showToast(owesTopUp ? t('All square again, thanks') : hostName ? t('Marked as paid. %@ will see it.', hostName) : t('Marked as paid. The host will see it.'));
   };
 
   const unmarkPaid = () => {
@@ -315,10 +319,10 @@ export default function LiveBill({ docId, initialData, demo = null, personId = n
       return { ...b, paid, paidAmount };
     });
     write({ [`paid.${me.id}`]: DELETE, [`paidAmount.${me.id}`]: DELETE }, { paymentOnly: true });
-    showToast('Marked as not paid', { tone: 'quiet' });
+    showToast(t('Marked as not paid'), { tone: 'quiet' });
   };
 
-  const onCopied = (label, ok) => showToast(ok ? `${label} copied` : 'Couldn’t copy. Press and hold to select it', { tone: ok ? undefined : 'quiet' });
+  const onCopied = (label, ok) => showToast(ok ? t('%@ copied', label) : t('Couldn’t copy. Press and hold to select it'), { tone: ok ? undefined : 'quiet' });
 
   const closeSheet = useCallback(() => setSheet(null), []);
   const closeViewer = useCallback(() => setViewer(null), []);
@@ -329,13 +333,13 @@ export default function LiveBill({ docId, initialData, demo = null, personId = n
     cta = <JoinCta name={joinName} />;
   } else if (me && canPay) {
     if (myItems.length === 0) {
-      if (phase === 'open') cta = <Button key="tap" tone="quiet" disabled>Tap what you had</Button>;
+      if (phase === 'open') cta = <Button key="tap" tone="quiet" disabled>{t('Tap what you had')}</Button>;
     } else if (myTotal < 0.005) {
-      cta = <Button key="zero" tone="quiet" disabled>Nothing to pay</Button>;
+      cta = <Button key="zero" tone="quiet" disabled>{t('Nothing to pay')}</Button>;
     } else if (isPaid && !owesTopUp) {
       cta = (
         <Button key="paid" tone="paid" onClick={openPay} icon={<span className="btn-tick"><CheckIcon size={14} strokeWidth={3.2} /></span>}>
-          Paid <Money value={paidAmt ?? myTotal} currency={bill.currency} roll={false} />
+          {t('Paid')} <Money value={paidAmt ?? myTotal} currency={bill.currency} roll={false} />
         </Button>
       );
     } else {
@@ -343,8 +347,9 @@ export default function LiveBill({ docId, initialData, demo = null, personId = n
       const due = payNow(bill, myTotal, owesTopUp ? topUp : 0, paidAmt);
       cta = (
         <Button key={owesTopUp ? 'topup' : 'pay'} tone="accent" onClick={openPay}>
-          {owesTopUp ? 'Pay the extra ' : `Pay ${hostName} `}
-          <Money value={due.amount} currency={due.currency} />
+          {owesTopUp ? <>{t('Pay the extra')} <Money value={due.amount} currency={due.currency} /></>
+            : hostName ? tx('Pay %@ %@', hostName, <Money value={due.amount} currency={due.currency} />)
+              : <>{t('Pay')} <Money value={due.amount} currency={due.currency} /></>}
         </Button>
       );
     }
@@ -358,7 +363,7 @@ export default function LiveBill({ docId, initialData, demo = null, personId = n
         <CompactBar headerRef={headerRef} bill={bill}
           trailing={me && myItems.length > 0 ? <Money value={myTotal} currency={bill.currency} className="compact-money" /> : null} />
         <VenueHeader bill={bill} headerRef={headerRef} badge={assigned ? null : <LiveBadge phase={hostSplit ? 'expired' : phase} />}
-          extraMeta={bill.guests.length > 1 ? `${bill.guests.length} at the table` : null} />
+          extraMeta={bill.guests.length > 1 ? t('%lld at the table', bill.guests.length) : null} />
 
         {assigned ? (
           <AssignedNote host={host} hostName={hostName} />
@@ -391,7 +396,7 @@ export default function LiveBill({ docId, initialData, demo = null, personId = n
           <Section className="receipt-section">
             <Row onClick={() => setViewer(bill.receiptImageUrl)} inset="leading"
               leading={<span className="receipt-thumb"><img src={bill.receiptImageUrl} alt="" loading="lazy" referrerPolicy="no-referrer" /></span>}
-              title="The receipt" subtitle="Check it against the bill"
+              title={t('The receipt')} subtitle={t('Check it against the bill')}
               trailing={<ChevronRight size={16} className="chev" />} />
           </Section>
         )}
@@ -402,13 +407,13 @@ export default function LiveBill({ docId, initialData, demo = null, personId = n
       </main>
 
       <Sheet open={sheet === 'pay' && !!me} onClose={closeSheet}
-        title={sheetMode === 'settled' ? 'You’re all square' : sheetMode === 'topup' ? 'Pay the extra' : `Pay ${hostName}`}
+        title={sheetMode === 'settled' ? t('You’re all square') : sheetMode === 'topup' ? t('Pay the extra') : hostName ? t('Pay %@', hostName) : t('Pay the host')}
         subtitle={venue}
         footer={me && canPay ? (
           sheetMode === 'settled'
-            ? <Button tone="quiet" onClick={unmarkPaid} icon={<UndoIcon size={17} />}>Not paid yet? Undo</Button>
+            ? <Button tone="quiet" onClick={unmarkPaid} icon={<UndoIcon size={17} />}>{t('Not paid yet? Undo')}</Button>
             : <Button tone="positive" onClick={markPaid} icon={<CheckIcon size={18} strokeWidth={2.8} />}>
-                {sheetMode === 'topup' ? 'I’ve paid the extra' : `I’ve paid ${hostName}`}
+                {sheetMode === 'topup' ? t('I’ve paid the extra') : hostName ? t('I’ve paid %@', hostName) : t('I’ve paid')}
               </Button>
         ) : null}>
         {me && (
@@ -421,7 +426,7 @@ export default function LiveBill({ docId, initialData, demo = null, personId = n
       <EditSheet open={!!sheet?.edit} item={sheet?.edit} currency={bill.currency} onClose={closeSheet}
         onSave={saveItem} onDelete={deleteItem} />
 
-      <ImageViewer url={viewer} alt="Receipt" onClose={closeViewer} />
+      <ImageViewer url={viewer} alt={t('Receipt')} onClose={closeViewer} />
       <Toast toast={toast} />
       <StatusPill kind={!online ? 'offline' : conn} />
     </div>
@@ -432,15 +437,14 @@ export default function LiveBill({ docId, initialData, demo = null, personId = n
 // ── Banners ──────────────────────────────────────────────
 function PhaseBanner({ phase, hostName, canPay, joined, gone, hostSplit }) {
   const closed = phase === 'closed';
-  const host = hostName === 'the host' ? 'The host' : hostName;
   // The host took the bill to split it themselves: nothing to do here.
   if (hostSplit) {
     return (
       <section className="card banner banner-expired" style={{ viewTransitionName: 'banner' }}>
         <HeroArt name="scan" size={84} eager />
         <div className="banner-text">
-          <h2 className="banner-title">{host}’s splitting this one</h2>
-          <p className="banner-body">The table has closed. {host} will send you what you owe.</p>
+          <h2 className="banner-title">{hostName ? t('%@’s splitting this one', hostName) : t('The host’s splitting this one')}</h2>
+          <p className="banner-body">{hostName ? t('The table has closed. %@ will send you what you owe.', hostName) : t('The table has closed. The host will send you what you owe.')}</p>
         </div>
       </section>
     );
@@ -449,12 +453,13 @@ function PhaseBanner({ phase, hostName, canPay, joined, gone, hostSplit }) {
     <section className={`card banner banner-${phase}`} style={{ viewTransitionName: 'banner' }}>
       <HeroArt name={closed ? 'allclear' : 'scan'} size={84} eager />
       <div className="banner-text">
-        <h2 className="banner-title">{closed ? 'Totals are final' : 'This table has closed'}</h2>
+        <h2 className="banner-title">{closed ? t('Totals are final') : t('This table has closed')}</h2>
         <p className="banner-body">
-          {closed ? `${host} finished the table.` : gone ? 'It’s no longer live.' : 'Claims are locked now.'}{' '}
+          {closed ? (hostName ? t('%@ finished the table.', hostName) : t('The host finished the table.'))
+            : gone ? t('It’s no longer live.') : t('Claims are locked now.')}{' '}
           {canPay
-            ? (joined ? 'You can still pay and mark yourself as paid.' : 'Find your name to see what you owe.')
-            : `Settle anything left directly with ${hostName}.`}
+            ? (joined ? t('You can still pay and mark yourself as paid.') : t('Find your name to see what you owe.'))
+            : hostName ? t('Settle anything left directly with %@.', hostName) : t('Settle anything left directly with the host.')}
         </p>
       </div>
     </section>
@@ -463,11 +468,10 @@ function PhaseBanner({ phase, hostName, canPay, joined, gone, hostSplit }) {
 
 /** Assigned tables: no banner, just who split it. */
 function AssignedNote({ host, hostName }) {
-  const name = hostName === 'the host' ? 'The host' : hostName;
   return (
     <p className="assigned-note">
       {host && <Avatar id={host.id} name={host.name} color={host.color} size={22} />}
-      <span><strong>{name}</strong> split the bill</span>
+      <span>{hostName ? tx('%@ split the bill', <strong>{hostName}</strong>) : t('Split by the host')}</span>
     </p>
   );
 }
@@ -477,7 +481,7 @@ function JoinCta({ name }) {
   const trimmed = name.trim();
   return (
     <Button tone="accent" type="submit" form="join-form" disabled={!trimmed}>
-      {trimmed ? <>Join as <span className="btn-name">{trimmed}</span></> : 'Join the table'}
+      {trimmed ? tx('Join as %@', <span className="btn-name">{trimmed}</span>) : t('Join the table')}
     </Button>
   );
 }
@@ -488,35 +492,36 @@ function JoinCard({ bill, totals, host, inputRef, name, setName, onJoin, onPick 
     <>
       <section className="card join-card" style={{ viewTransitionName: 'share' }}>
         <HeroArt name="claim" size={132} eager />
-        <h2 className="join-title">Who are you?</h2>
-        <p className="join-sub">Add your name, then tap what you had. Your share adds itself up as you go.</p>
+        <h2 className="join-title">{t('Who are you?')}</h2>
+        <p className="join-sub">{t('Add your name, then tap what you had.')}</p>
         <form id="join-form" className="join-field" onSubmit={(e) => { e.preventDefault(); onJoin(name); }}
           onAnimationEnd={(e) => e.currentTarget.classList.remove('is-nudged')}>
-          <label htmlFor="join-name" className="sr-only">Your name</label>
-          <input id="join-name" ref={inputRef} className="field" type="text" placeholder="Your name"
+          <label htmlFor="join-name" className="sr-only">{t('Your name')}</label>
+          <input id="join-name" ref={inputRef} className="field" type="text" placeholder={t('Your name')}
             value={name} onChange={(e) => setName(e.target.value)}
             maxLength={24} autoComplete="given-name" autoCapitalize="words" enterKeyHint="go" spellCheck={false} />
         </form>
         {host && (
           <p className="join-host">
             <Avatar id={host.id} name={host.name} color={host.color} size={20} />
-            <span><strong>{host.name}</strong> is hosting · pays the bill</span>
+            <span>{tx('%@ is hosting and paid the bill', <strong>{host.name}</strong>)}</span>
           </p>
         )}
       </section>
 
       {others.length > 0 && (
-        <Section title="Already at the table" labelId="already-title"
-          footer="On a new phone? Tap your name to pick up where you left off.">
+        <Section title={t('Already at the table')} labelId="already-title"
+          footer={t('On a new phone? Tap your name to pick up where you left off.')}>
           {others.map((g, i) => {
             const n = bill.items.filter((it) => it.claimedBy.includes(g.id)).length;
             return (
               <Row key={g.id} index={i} onClick={() => onPick(g)} inset="leading"
                 leading={<Avatar id={g.id} name={g.name} color={g.color} size={36} />}
                 title={g.name}
-                subtitle={g.addedByHost ? `Added by ${host?.name || 'the host'}` : n ? `${plural(n, 'item')} · ${formatMoney(totals.totalFor(g.id), bill.currency)}` : 'Just joined'}
-                trailing={<span className="link-label">That’s me</span>}
-                aria-label={`That's me: ${g.name}`} />
+                subtitle={g.addedByHost ? (host?.name ? t('Added by %@', host.name) : t('Added by the host'))
+                  : n ? `${itemCount(n)} · ${formatMoney(totals.totalFor(g.id), bill.currency)}` : t('Just joined')}
+                trailing={<span className="link-label">{t('That’s me')}</span>}
+                aria-label={t('That’s me: %@', g.name)} />
             );
           })}
         </Section>
@@ -529,12 +534,13 @@ function FindYourself({ bill, totals, hostName, onPick }) {
   const people = bill.guests.filter((g) => !g.isHost);
   if (!people.length) return null;
   return (
-    <Section title="Find your name" labelId="find-title" footer={`Not listed? Ask ${hostName} what you owe.`}>
+    <Section title={t('Find your name')} labelId="find-title"
+      footer={hostName ? t('Not listed? Ask %@ what you owe.', hostName) : t('Not listed? Ask the host what you owe.')}>
       {people.map((g, i) => (
         <Row key={g.id} index={i} onClick={() => onPick(g)} inset="leading"
           leading={<Avatar id={g.id} name={g.name} color={g.color} size={36} />}
           title={g.name}
-          subtitle={bill.paid[g.id] ? <span className="paid-label"><CheckIcon size={13} strokeWidth={3} />Paid</span> : null}
+          subtitle={bill.paid[g.id] ? <span className="paid-label"><CheckIcon size={13} strokeWidth={3} />{t('Paid')}</span> : null}
           trailing={<><Money value={totals.totalFor(g.id)} currency={bill.currency} roll={false} className="row-money" /><ChevronRight size={16} className="chev" /></>} />
       ))}
     </Section>
@@ -548,41 +554,44 @@ function ShareCard({ me, bill, totals, myItems, myTotal, isPaid, paidAmt, topUp,
   const shared = myItems.filter((i) => i.claimedBy.length > 1).length;
   let sub;
   if (!myItems.length) {
-    sub = phase === 'open' ? 'Tap what you had below.' : phase === 'assigned' ? 'Nothing on this bill is down to you.' : 'You didn’t claim anything here.';
+    sub = phase === 'open' ? t('Tap what you had below.') : phase === 'assigned' ? t('Nothing on this bill is down to you.') : t('You didn’t claim anything here.');
   } else {
-    const bits = [plural(myItems.length, 'item')];
-    if (shared) bits.push(`${shared} shared`);
-    if (Math.abs(extras) > 0.005) bits.push(`${extras < 0 ? 'less' : 'incl.'} ${formatMoney(Math.abs(extras), bill.currency)} ${extras < 0 ? 'discount' : 'extras'}`);
+    const bits = [itemCount(myItems.length)];
+    if (shared) bits.push(t('%lld shared', shared));
+    if (Math.abs(extras) > 0.005) {
+      const shown = formatMoney(Math.abs(extras), bill.currency);
+      bits.push(extras < 0 ? t('less %@ discount', shown) : t('incl. %@ extras', shown));
+    }
     sub = bits.join(' · ');
   }
   return (
-    <section className={`card share-card ${isPaid ? 'is-paid' : ''}`} style={{ viewTransitionName: 'share' }} aria-label="Your share">
+    <section className={`card share-card ${isPaid ? 'is-paid' : ''}`} style={{ viewTransitionName: 'share' }} aria-label={t('Your share')}>
       <div className="share-head">
         <Avatar id={me.id} name={me.name} color={me.color} size={40} />
         <div className="share-who">
-          <span className="eyebrow">Your share</span>
+          <span className="eyebrow">{t('Your share')}</span>
           <span className="share-name">{me.name}</span>
         </div>
         {isPaid ? (
-          <span className="pill pill-paid"><CheckIcon size={13} strokeWidth={3} />Paid</span>
+          <span className="pill pill-paid"><CheckIcon size={13} strokeWidth={3} />{t('Paid')}</span>
         ) : onNotMe ? (
-          <button type="button" className="text-btn small" onClick={onNotMe}>Not you?</button>
+          <button type="button" className="text-btn small" onClick={onNotMe}>{t('Not you?')}</button>
         ) : null}
       </div>
       {/* The paid coin sits beside the total, not over the breakdown below. */}
       <div className="share-main">
         <Money value={myTotal} currency={bill.currency} className={`share-total ${myTotal < 0.005 ? 'is-zero' : ''}`} />
         {settle.settle && !isPaid && myTotal > 0.005 && (
-          <p className="share-settle">Your share {formatMoney(myTotal, bill.currency)} · you pay {formatMoney(settle.amount, settle.currency)}</p>
+          <p className="share-settle">{t('Your share %@ · you pay %@', formatMoney(myTotal, bill.currency), formatMoney(settle.amount, settle.currency))}</p>
         )}
         <p className="share-sub">{sub}</p>
         {isPaid && (
           <p className="share-paid-line">
             {topUp > 0
-              ? <button type="button" className="text-btn topup" onClick={onOpenPay}><PlusIcon size={14} strokeWidth={2.8} />{formatMoney(topUp, bill.currency)} since you paid</button>
+              ? <button type="button" className="text-btn topup" onClick={onOpenPay}><PlusIcon size={14} strokeWidth={2.8} />{t('%@ since you paid', formatMoney(topUp, bill.currency))}</button>
               : paidAmt != null && paidAmt - myTotal > 0.005
-                ? <span className="overpaid">You paid {formatMoney(paidAmt, bill.currency)}, which is {formatMoney(paidAmt - myTotal, bill.currency)} over your share now. Sort it out with {hostName}.</span>
-                : <span>You paid {hostName} {formatMoney(paidAmt ?? myTotal, bill.currency)}</span>}
+                ? <span className="overpaid">{t('You paid %@, %@ over your share now.', formatMoney(paidAmt, bill.currency), formatMoney(paidAmt - myTotal, bill.currency))}</span>
+                : <span>{hostName ? t('You paid %@ %@', hostName, formatMoney(paidAmt ?? myTotal, bill.currency)) : t('You paid %@', formatMoney(paidAmt ?? myTotal, bill.currency))}</span>}
           </p>
         )}
         {isPaid && !topUp && <HeroArt name="paid" size={104} className="share-art" delay={260} />}
@@ -610,18 +619,18 @@ function ShareBreakdown({ me, bill, totals }) {
   return (
     <div className={`share-breakdown ${open ? 'is-open' : ''}`}>
       <button type="button" className="breakdown-toggle" aria-expanded={open} aria-controls="share-breakdown" onClick={toggle}>
-        <span>{open ? 'Hide breakdown' : 'Show breakdown'}</span>
+        <span>{open ? t('Hide breakdown') : t('Show breakdown')}</span>
         <ChevronDown size={16} strokeWidth={2.6} className="breakdown-chev" />
       </button>
       <div className="breakdown-body" id="share-breakdown" inert={!open}>
-        <ul className="breakdown-inner" aria-label="Your breakdown">
+        <ul className="breakdown-inner" aria-label={t('Your breakdown')}>
           {items.map((r) => (
             <li className="breakdown-row" key={r.id}>
               <span className="breakdown-name">
                 <span>{r.name}</span>
                 {r.detail && <span className="breakdown-detail">{r.detail}</span>}
               </span>
-              {r.qty > 1 && <span className="chip" aria-label={`quantity ${r.qty}`}>×{r.qty}</span>}
+              {r.qty > 1 && <span className="chip" aria-label={t('quantity %lld', r.qty)}>×{r.qty}</span>}
               <Money value={r.amount} currency={cur} roll={false} className="breakdown-money" />
             </li>
           ))}
@@ -632,7 +641,7 @@ function ShareBreakdown({ me, bill, totals }) {
             </li>
           ))}
           <li className="breakdown-row is-total">
-            <span className="breakdown-name">Your total</span>
+            <span className="breakdown-name">{t('Your total')}</span>
             <Money value={total} currency={cur} roll={false} className="breakdown-money" />
           </li>
         </ul>
@@ -683,9 +692,9 @@ function ItemRow({ item, index, bill, me, myShare, canClaim, canEdit, editMode, 
 
   const who = claimers.length === 0 ? null
     : multi && !assigned && claimed <= item.qty + UNIT_EPS
-      ? `${formatUnits(claimed)} of ${qty} claimed${left > 0 ? ` · ${formatUnits(left)} left` : ''}`
-      : claimers.length === 1 ? (claimers[0].id === me?.id ? 'You' : claimers[0].name)
-        : `split ${claimers.length} ways`;
+      ? (left > 0 ? t('%@ of %lld claimed · %@ left', formatUnits(claimed), qty, formatUnits(left)) : t('%@ of %lld claimed', formatUnits(claimed), qty))
+      : claimers.length === 1 ? (claimers[0].id === me?.id ? t('You') : claimers[0].name)
+        : t('Split %lld ways', claimers.length);
 
   const body = (
     <>
@@ -698,26 +707,26 @@ function ItemRow({ item, index, bill, me, myShare, canClaim, canEdit, editMode, 
         <span className="row-title">{item.name}</span>
         <span className="row-sub">
           {claimers.length === 0
-            ? <span className="grabs">{assigned ? 'Not split' : 'Up for grabs'}</span>
+            ? <span className="grabs">{assigned ? t('Not split') : t('Up for grabs')}</span>
             : <><AvatarStack people={claimers} size={20} label={claimers.map((c) => c.name).join(', ')} /><span>{who}</span></>}
         </span>
       </span>
       {stepper ? (
-        <span className="stepper unit-stepper" role="group" aria-label={`Your ${item.name}`}>
+        <span className="stepper unit-stepper" role="group" aria-label={t('How many %@ you had', item.name)}>
           <button type="button" onClick={() => onUnits(item, myUnits - 1)}
-            aria-label={myUnits - 1 > UNIT_EPS ? 'One fewer' : 'Remove your claim'}>
+            aria-label={myUnits - 1 > UNIT_EPS ? t('One fewer') : t('Remove your claim')}>
             <MinusIcon size={15} strokeWidth={2.6} />
           </button>
-          <span className="stepper-val" aria-live="polite">{formatUnits(myUnits)} of {qty}</span>
-          <button type="button" onClick={() => onUnits(item, myUnits + 1)} disabled={left < 1 - UNIT_EPS} aria-label="One more">
+          <span className="stepper-val" aria-live="polite">{t('%@ of %lld', formatUnits(myUnits), qty)}</span>
+          <button type="button" onClick={() => onUnits(item, myUnits + 1)} disabled={left < 1 - UNIT_EPS} aria-label={t('One more')}>
             <PlusIcon size={15} strokeWidth={2.6} />
           </button>
         </span>
-      ) : item.qty > 1.5 && <span className="chip" aria-label={`quantity ${Math.round(item.qty)}`}>{Math.round(item.qty)}</span>}
+      ) : item.qty > 1.5 && <span className="chip" aria-label={t('quantity %lld', Math.round(item.qty))}>{Math.round(item.qty)}</span>}
       <span className="row-trailing item-price">
         <Money value={item.price} currency={bill.currency} roll={false} className="row-money" />
         {item.discount > 0 && <span className="my-share"><s>{formatMoney(item.price + item.discount, bill.currency)}</s></span>}
-        {mine && Math.abs(myShare - item.price) > 0.005 && <span className="my-share">You · {formatMoney(myShare, bill.currency)}</span>}
+        {mine && Math.abs(myShare - item.price) > 0.005 && <span className="my-share">{t('You · %@', formatMoney(myShare, bill.currency))}</span>}
       </span>
       {editMode && canEdit && <PencilIcon size={16} className="edit-glyph" />}
     </>
@@ -742,7 +751,7 @@ function ItemRow({ item, index, bill, me, myShare, canClaim, canEdit, editMode, 
     <button type="button" className={`row item-row is-tappable ${mine ? 'is-mine' : ''} ${editMode ? 'is-editing' : ''}`}
       style={{ '--i': index }}
       aria-pressed={editMode ? undefined : mine}
-      aria-label={editMode ? `Edit ${item.name}` : undefined}
+      aria-label={editMode ? t('Edit %@', item.name) : undefined}
       {...(canEdit && !editMode ? press : {})}
       onClick={() => {
         if (!editMode && wasLong()) return;
@@ -758,15 +767,16 @@ function BillSection({ bill, totals, me, canEdit, phase, editMode, setEditMode, 
   const canClaim = phase === 'open';
   const assigned = phase === 'assigned';
   const trailing = editMode
-    ? <button type="button" className="text-btn" onClick={() => setEditMode(false)}>Done</button>
+    ? <button type="button" className="text-btn" onClick={() => setEditMode(false)}>{t('Done')}</button>
     : grabs > 0
-      ? <span className="quiet">{grabs} {assigned ? 'not split' : 'up for grabs'} · {formatMoney(totals.unclaimedValue, bill.currency)}</span>
-      : bill.items.length > 0 && !assigned ? <span className="all-claimed"><CheckIcon size={13} strokeWidth={3} />All claimed</span> : null;
+      ? <span className="quiet">{assigned ? t('%lld not split · %@', grabs, formatMoney(totals.unclaimedValue, bill.currency))
+        : t('%lld up for grabs · %@', grabs, formatMoney(totals.unclaimedValue, bill.currency))}</span>
+      : bill.items.length > 0 && !assigned ? <span className="all-claimed"><CheckIcon size={13} strokeWidth={3} />{t('All claimed')}</span> : null;
 
   return (
-    <Section title="The bill" trailing={trailing} className={`bill-section ${editMode ? 'is-editing' : ''}`} id="the-bill" labelId="bill-title">
+    <Section title={t('The bill')} trailing={trailing} className={`bill-section ${editMode ? 'is-editing' : ''}`} id="the-bill" labelId="bill-title">
       {bill.items.length === 0 && (
-        <div className="row empty-row"><span className="row-body"><span className="row-sub">No items yet. The host is still adding them.</span></span></div>
+        <div className="row empty-row"><span className="row-body"><span className="row-sub">{t('No items yet. The host is still adding them.')}</span></span></div>
       )}
       {bill.items.map((item, i) => (
         <ItemRow key={item.id} item={item} index={i} bill={bill} me={me}
@@ -777,12 +787,12 @@ function BillSection({ bill, totals, me, canEdit, phase, editMode, setEditMode, 
       {editMode && canEdit && (
         <Row onClick={() => onEdit('new')} className="add-row" inset="leading"
           leading={<span className="add-dot"><PlusIcon size={15} strokeWidth={2.8} /></span>}
-          title="Add something missing" />
+          title={t('Add something missing')} />
       )}
       {!editMode && canEdit && (
         <div className="bill-tools">
           <button type="button" className="text-btn" onClick={() => setEditMode(true)}>
-            <PencilIcon size={15} />Something wrong? Edit items
+            <PencilIcon size={15} />{t('Something wrong? Edit items')}
           </button>
         </div>
       )}
@@ -792,12 +802,12 @@ function BillSection({ bill, totals, me, canEdit, phase, editMode, setEditMode, 
 
 function ExtrasSection({ bill, totals }) {
   return (
-    <Section className="extras" footer={bill.charges.length ? 'Service and extras are shared in proportion to what you ordered.' : null}>
+    <Section className="extras" footer={bill.charges.length ? t('Service and extras are shared in proportion to what you ordered.') : null}>
       {totals.charges.map((c) => (
         <Row key={c.id} title={c.name} className="charge-row"
           trailing={<Money value={c.amount} currency={bill.currency} roll={false} className="row-money quiet" />} />
       ))}
-      <Row title="Bill total" className="total-row"
+      <Row title={t('Bill total')} className="total-row"
         trailing={<Money value={totals.grandTotal} currency={bill.currency} className="row-money strong" />} />
     </Section>
   );
@@ -808,10 +818,10 @@ function TableSection({ bill, totals, me }) {
   const paidCount = payers.filter((g) => bill.paid[g.id]).length;
   const allPaid = payers.length > 0 && paidCount === payers.length;
   return (
-    <Section title="At the table" labelId="table-title"
+    <Section title={t('At the table')} labelId="table-title"
       trailing={payers.length > 0 ? (allPaid
-        ? <span className="all-claimed"><CheckIcon size={13} strokeWidth={3} />Everyone’s paid</span>
-        : <span className="quiet">{paidCount} of {payers.length} paid</span>) : null}>
+        ? <span className="all-claimed"><CheckIcon size={13} strokeWidth={3} />{t('Everyone’s paid')}</span>
+        : <span className="quiet">{t('%lld of %lld paid', paidCount, payers.length)}</span>) : null}>
       {bill.guests.map((g, i) => {
         const total = totals.totalFor(g.id);
         const paid = !!bill.paid[g.id];
@@ -820,14 +830,14 @@ function TableSection({ bill, totals, me }) {
         const n = bill.items.filter((it) => it.claimedBy.includes(g.id)).length;
         const isMe = me && g.id === me.id;
         let sub;
-        if (g.id === HOST_ID) sub = 'Host · paid the bill';
-        else if (paid && extra > 0.005) sub = <span className="since-label"><PlusIcon size={12} strokeWidth={3} />{formatMoney(extra, bill.currency)} since paid</span>;
-        else if (paid) sub = <span className="paid-label"><CheckIcon size={13} strokeWidth={3} />Paid</span>;
-        else sub = n ? plural(n, 'item') : 'Nothing claimed yet';
+        if (g.id === HOST_ID) sub = t('Host · paid the bill');
+        else if (paid && extra > 0.005) sub = <span className="since-label">{t('+%@ since paid', formatMoney(extra, bill.currency))}</span>;
+        else if (paid) sub = <span className="paid-label"><CheckIcon size={13} strokeWidth={3} />{t('Paid')}</span>;
+        else sub = n ? itemCount(n) : t('Nothing claimed yet');
         return (
           <Row key={g.id} index={i} inset="leading" className={isMe ? 'is-me' : ''}
             leading={<Avatar id={g.id} name={g.name} color={g.color} size={36} pop />}
-            title={<>{g.name}{isMe && <span className="you-tag">You</span>}</>}
+            title={<>{g.name}{isMe && <span className="you-tag">{t('You')}</span>}</>}
             subtitle={sub}
             trailing={<Money value={total} currency={bill.currency} className="row-money" />} />
         );
@@ -860,9 +870,9 @@ function PaySheetBody({ bill, totals, me, myItems, myTotal, mode, paidAmt, topUp
         {settled && <HeroArt name="paid" size={120} eager />}
         <Money value={settled ? amount : pay.amount} currency={settled ? bill.currency : pay.currency} className="pay-amount" />
         <p className="pay-hero-sub">
-          {settled ? `You told ${hostName} you’ve paid. Nice one.`
-            : mode === 'topup' && topUp ? `Your share went from ${formatMoney(paidAmt, bill.currency)} to ${formatMoney(myTotal, bill.currency)} after a change.`
-              : pay.settle ? `Your share ${formatMoney(myTotal, bill.currency)} at ${venue}` : `Your share at ${venue}`}
+          {settled ? (hostName ? t('You told %@ you’ve paid. Nice one.', hostName) : t('You told the host you’ve paid. Nice one.'))
+            : mode === 'topup' && topUp ? t('Your share went from %@ to %@ after a change.', formatMoney(paidAmt, bill.currency), formatMoney(myTotal, bill.currency))
+              : pay.settle ? t('Your share %@ at %@', formatMoney(myTotal, bill.currency), venue) : t('Your share at %@', venue)}
         </p>
       </div>
 
@@ -870,14 +880,14 @@ function PaySheetBody({ bill, totals, me, myItems, myTotal, mode, paidAmt, topUp
         <PayMethods payment={bill.payment} amount={pay.amount} currency={pay.currency} reference={venue}
           payee={hostName} onCopied={onCopied} onOpenQr={onOpenQr} />
       )}
-      {!settled && <SettleRateLine settle={pay.settle} billCurrency={bill.currency} host={hostName === 'the host' ? '' : hostName} />}
+      {!settled && <SettleRateLine settle={pay.settle} billCurrency={bill.currency} host={hostName} />}
 
-      <Section title="Your items" className="breakdown">
+      <Section title={t('Your items')} className="breakdown">
         {myItems.map((it) => (
           <Row key={it.id} title={it.name}
             subtitle={isMultiUnit(it) && claimedUnits(it) <= it.qty + UNIT_EPS
-              ? `${formatUnits(unitsOf(it, me.id))} of ${Math.round(it.qty)} · ${formatMoney(it.price, bill.currency)}`
-              : it.claimedBy.length > 1 ? `Split ${it.claimedBy.length} ways · ${formatMoney(it.price, bill.currency)}` : null}
+              ? t('%@ of %lld · %@', formatUnits(unitsOf(it, me.id)), Math.round(it.qty), formatMoney(it.price, bill.currency))
+              : it.claimedBy.length > 1 ? t('Split %lld ways · %@', it.claimedBy.length, formatMoney(it.price, bill.currency)) : null}
             trailing={<>
               {it.qty > 1.5 && <span className="chip">{Math.round(it.qty)}</span>}
               <Money value={totals.itemShareFor(it, me.id)} currency={bill.currency} roll={false} className="row-money" />
@@ -887,12 +897,12 @@ function PaySheetBody({ bill, totals, me, myItems, myTotal, mode, paidAmt, topUp
           <Row key={c.id} title={c.name} className="charge-row"
             trailing={<Money value={c.share} currency={bill.currency} roll={false} className="row-money quiet" />} />
         ))}
-        <Row title="Your total" className="total-row"
+        <Row title={t('Your total')} className="total-row"
           trailing={<Money value={myTotal} currency={bill.currency} roll={false} className="row-money strong" />} />
       </Section>
 
       {!settled && hasAnyPayMethod(bill.payment) && (
-        <p className="pay-note">Once you’ve paid, tap “I’ve paid”. It ticks you off on {hostName}’s phone.</p>
+        <p className="pay-note">{hostName ? t('Once you’ve paid, tap “I’ve paid”. It ticks you off on %@’s phone.', hostName) : t('Once you’ve paid, tap “I’ve paid”. It ticks you off on the host’s phone.')}</p>
       )}
     </div>
   );
@@ -905,8 +915,8 @@ function EditSheet({ open, item, currency, onClose, onSave, onDelete }) {
   if (item && item !== last) setLast(item);
   const it = item || last;
   return (
-    <Sheet open={open} onClose={onClose} title={it === 'new' ? 'Add an item' : 'Edit item'}
-      subtitle={it === 'new' ? 'Something missing from the bill?' : 'Fix a name, price or quantity'}>
+    <Sheet open={open} onClose={onClose} title={it === 'new' ? t('Add an item') : t('Edit item')}
+      subtitle={it === 'new' ? t('Something missing from the bill?') : t('Fix a name, price or quantity')}>
       {it && <EditForm key={it === 'new' ? 'new' : it.id} item={it} currency={currency} onSave={onSave} onDelete={onDelete} />}
     </Sheet>
   );
@@ -915,11 +925,13 @@ function EditSheet({ open, item, currency, onClose, onSave, onDelete }) {
 function EditForm({ item, currency, onSave, onDelete }) {
   const isNew = item === 'new';
   const [name, setName] = useState(isNew ? '' : item.name);
-  // The guest's own decimal mark ("12,50" in Germany); parseAmount reads either.
-  const [price, setPrice] = useState(isNew ? '' : plainAmount(toMinor(item.price, currency), currency, localeDecimal()));
+  // The page's decimal mark for this currency ("12,50" in German); the parser reads either.
+  const mark = moneyDecimal(currency);
+  const [price, setPrice] = useState(isNew ? '' : plainAmount(toMinor(item.price, currency), currency, mark));
   const [qty, setQty] = useState(isNew ? 1 : Math.max(1, Math.round(item.qty)));
   // Thousands separators and comma decimals ("1,234.50", "12,50", "¥1,200") — B12.
-  const parsed = parseAmount(price, currency) ?? NaN;
+  // A comma language reads a lone comma as the decimal ("1,25"), as the app's fields do.
+  const parsed = (mark === ',' && /^[^.]*,[^,.]*$/.test(price) ? parseAmount(price.replace(',', '.'), currency) : parseAmount(price, currency)) ?? NaN;
   const valid = name.trim().length > 0 && parsed > 0 && parsed < maxItemPrice(currency);
   const sym = currencyAffix(currency);
 
@@ -927,34 +939,34 @@ function EditForm({ item, currency, onSave, onDelete }) {
     <form className="edit-form" onSubmit={(e) => { e.preventDefault(); if (valid) onSave(item, { name: name.trim().slice(0, 60), price: roundMoney(parsed, currency), qty }); }}>
       <div className="group form-group">
         <label className="form-row">
-          <span className="form-label">Item</span>
-          <input className="form-input" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Garlic bread"
+          <span className="form-label">{t('Item')}</span>
+          <input className="form-input" value={name} onChange={(e) => setName(e.target.value)} placeholder={t('e.g. Garlic bread')}
             maxLength={60} autoCapitalize="sentences" enterKeyHint="next" />
         </label>
         <label className="form-row">
-          <span className="form-label">Price</span>
+          <span className="form-label">{t('Price')}</span>
           <span className="form-price">
             {!sym.after && <span className="form-sym" aria-hidden="true">{sym.symbol}</span>}
             <input className="form-input money-input" value={price} onChange={(e) => setPrice(e.target.value)}
               style={{ width: `${Math.max(4, String(price).length + 0.5)}ch` }}
-              inputMode="decimal" placeholder={plainAmount(0, currency, localeDecimal())} enterKeyHint="done"
-              aria-label={`Price for the whole line, in ${currency}`} />
+              inputMode="decimal" placeholder={plainAmount(0, currency, mark)} enterKeyHint="done"
+              aria-label={t('Price for the whole line')} />
             {sym.after && <span className="form-sym after" aria-hidden="true">{sym.symbol}</span>}
           </span>
         </label>
         <div className="form-row">
-          <span className="form-label" id="qty-label">Quantity</span>
+          <span className="form-label" id="qty-label">{t('Quantity')}</span>
           <span className="stepper" role="group" aria-labelledby="qty-label">
-            <button type="button" onClick={() => { haptic(5); setQty(Math.max(1, qty - 1)); }} disabled={qty <= 1} aria-label="Fewer"><MinusIcon size={16} strokeWidth={2.6} /></button>
+            <button type="button" onClick={() => { haptic(5); setQty(Math.max(1, qty - 1)); }} disabled={qty <= 1} aria-label={t('One fewer')}><MinusIcon size={16} strokeWidth={2.6} /></button>
             <span className="stepper-val" aria-live="polite">{qty}</span>
-            <button type="button" onClick={() => { haptic(5); setQty(Math.min(50, qty + 1)); }} aria-label="More"><PlusIcon size={16} strokeWidth={2.6} /></button>
+            <button type="button" onClick={() => { haptic(5); setQty(Math.min(50, qty + 1)); }} aria-label={t('One more')}><PlusIcon size={16} strokeWidth={2.6} /></button>
           </span>
         </div>
       </div>
-      <p className="section-foot">{qty > 1 ? `Enter the price for all ${qty} together.` : 'Enter the price as printed on the receipt.'}</p>
-      <Button tone="accent" type="submit" disabled={!valid}>{isNew ? 'Add to the bill' : 'Save changes'}</Button>
+      <p className="section-foot">{qty > 1 ? t('Enter the price for all %lld together.', qty) : t('Enter the price as printed on the receipt.')}</p>
+      <Button tone="accent" type="submit" disabled={!valid}>{isNew ? t('Add') : t('Save')}</Button>
       {!isNew && (
-        <button type="button" className="text-btn danger center" onClick={() => onDelete(item)}>Remove from the bill</button>
+        <button type="button" className="text-btn danger center" onClick={() => onDelete(item)}>{t('Remove from the bill')}</button>
       )}
     </form>
   );

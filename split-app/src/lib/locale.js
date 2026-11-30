@@ -188,3 +188,17 @@ export const decimalMark = (locale = phoneLocale()) => {
 
 /** The decimal mark amounts in `currency` are shown with on this screen (edit fields). */
 export const moneyDecimal = (currency, screen = guestLocale()) => decimalMark(moneyStyle(screen, String(currency || 'GBP').toUpperCase()).locale);
+
+/**
+ * The locale dates (and other words Intl writes) are in: the screen's, except that an
+ * English page on a browser in another language writes English dates in its region
+ * ("Sat 29 Nov" on a pt-BR browser, never "sáb., 29 de nov."), as the app does.
+ */
+export const dateLocale = () => {
+  const screen = guestLocale();
+  const p = parts(screen);
+  if (p.language === 'en') return screen;
+  if (languageCode !== 'en' && !languageCode.includes('-x-')) return screen;
+  const tag = p.region ? `en-${p.region}` : 'en-GB';
+  try { return Intl.DateTimeFormat.supportedLocalesOf(tag)[0] || 'en-GB'; } catch { return 'en-GB'; }
+};

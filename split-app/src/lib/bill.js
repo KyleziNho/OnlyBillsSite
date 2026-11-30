@@ -5,6 +5,7 @@
 import { formatMoney, toDate } from './format.js';
 import { chargeKind, splitBill, toAmount, toMinor } from './money.js';
 import { readPayment } from './payMethods.js';
+import { payWords, t } from '../i18n/t.js';
 
 export const HOST_ID = 'gst_host';
 
@@ -212,6 +213,9 @@ export const liveTotals = (bill) => {
   const amt = (minor) => toAmount(minor, cur);
   const indexOf = new Map(guests.map((g, i) => [g.id, i]));
   const shareOf = (gid) => split.parties[indexOf.get(gid)] ?? null;
+  // Lines the engine makes up ("Item discounts", "Adjustment") are ours to translate;
+  // the bill's own names (receipt text, a spread discount line) are shown as written.
+  const slotName = (slot) => (slot.index < 0 && slot.line == null ? t(slot.name) : slot.name);
 
   const itemsSubtotal = amt(m.netItems);
   const chargesNet = amt(m.chargeMinor.reduce((s, x) => s + x, 0) + m.overflow);
@@ -227,7 +231,7 @@ export const liveTotals = (bill) => {
     const share = shareOf(gid);
     return split.slots.map((slot, k) => ({
       id: slot.index >= 0 ? bill.charges[slot.index].id : `slot_${k}`,
-      name: slot.name, kind: slot.kind, amount: amt(slot.amount), share: amt(share ? share.charges[k] : 0),
+      name: slotName(slot), kind: slot.kind, amount: amt(slot.amount), share: amt(share ? share.charges[k] : 0),
     }));
   };
   /** One guest's penny-exact slice of an item line. */
@@ -255,15 +259,15 @@ export const liveTotals = (bill) => {
       const line = formatMoney(it.price, cur);
       // Why it's a slice: "2 of 3" when units were claimed (and fit), else "Split 3 ways".
       const byUnits = isMultiUnit(it) && !whole && claimedUnits(it) <= it.qty + UNIT_EPS;
-      const detail = byUnits ? `${formatUnits(mine)} of ${Math.round(it.qty)} · ${line}`
-        : ways > 1 ? `Split ${ways} ways · ${line}`
+      const detail = byUnits ? t('%@ of %lld · %@', formatUnits(mine), Math.round(it.qty), line)
+        : ways > 1 ? t('Split %lld ways · %@', ways, line)
           : null;
       rows.push({ id: it.id, name: it.name, detail, qty: whole && it.qty > 1.5 ? Math.round(it.qty) : 1, amount: amt(share.lines[i]) });
     });
     const charges = split.slots
       .map((slot, k) => ({
         id: slot.index >= 0 ? bill.charges[slot.index].id : `slot_${k}`,
-        name: slot.name, kind: slot.kind, amount: amt(share.charges[k]),
+        name: slotName(slot), kind: slot.kind, amount: amt(share.charges[k]),
       }))
       .filter((c, k) => share.charges[k] !== 0);
     return { items: rows, charges, total: amt(share.total) };
@@ -382,7 +386,7 @@ export const normalizeStatic = (data) => ({
  */
 export const payPlan = (payment, { amount, currency, reference }) => {
   const cur = currency || 'GBP';
-  const { path, options } = readPayment(payment, { amountMinor: toMinor(amount || 0, cur), currency: cur, reference });
+  const { path, options } = readPayment(payment, { amountMinor: toMinor(amount || 0, cur), currency: cur, reference, tr: payWords() });
   return { path, primary: options[0] || null, others: options.slice(1) };
 };
 

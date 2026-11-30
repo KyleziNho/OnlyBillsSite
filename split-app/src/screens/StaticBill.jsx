@@ -2,7 +2,9 @@
 // name → see your share → pay. Same visual language as the live table.
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { normalizeStatic, hasAnyPayMethod } from '../lib/bill.js';
-import { cleanVenueName, formatMoney, plural } from '../lib/format.js';
+import { cleanVenueName, formatMoney } from '../lib/format.js';
+import { currentLanguage, itemCount, t } from '../i18n/t.js';
+import { isOverlay } from '../i18n/languages.js';
 import { withViewTransition } from '../lib/motion.js';
 import { Avatar, FacesProvider } from '../components/Avatar.jsx';
 import { assignFaces, faceKey } from '../lib/faces.js';
@@ -16,6 +18,13 @@ import { settledShare } from '../lib/payMethods.js';
 import { Backdrop, CompactBar, Footer, ImageViewer, Toast, VenueHeader } from '../components/Chrome.jsx';
 import { useToast } from '../lib/useToast.js';
 import { ChevronDown, ChevronRight } from '../components/Icons.jsx';
+
+/** "£2.10 service" in English (as it always read), "Обслуговування 2,10 £" elsewhere. */
+const feeText = (label, value, currency) => {
+  const lang = currentLanguage();
+  return lang.code === 'en' || isOverlay(lang)
+    ? `${formatMoney(value, currency)} ${label.toLowerCase()}` : `${t(label)} ${formatMoney(value, currency)}`;
+};
 
 const feesOf = (p) => [
   p.tax > 0.004 && ['Tax', p.tax],
@@ -56,40 +65,40 @@ export default function StaticBill({ data, initialPerson = null, initialSheet = 
         <CompactBar headerRef={headerRef} bill={bill}
           trailing={me ? <Money value={me.total} currency={bill.currency} className="compact-money" roll={false} /> : null} />
         <VenueHeader bill={bill} headerRef={headerRef}
-          badge={<span className="badge badge-quiet">Shared bill</span>}
-          extraMeta={bill.people.length ? `${bill.people.length} people` : null} />
+          badge={<span className="badge badge-quiet">{t('Shared bill')}</span>}
+          extraMeta={bill.people.length ? t('%lld people', bill.people.length) : null} />
 
         {me ? (
           <>
-            <section className="card share-card" style={{ viewTransitionName: 'share' }} aria-label="Your share">
+            <section className="card share-card" style={{ viewTransitionName: 'share' }} aria-label={t('Your share')}>
               <div className="share-head">
                 <Avatar id={`p${meIndex}`} name={me.name} color={me.color} size={40} />
                 <div className="share-who">
-                  <span className="eyebrow">Your share</span>
+                  <span className="eyebrow">{t('Your share')}</span>
                   <span className="share-name">{me.name}</span>
                 </div>
-                <button type="button" className="text-btn small" onClick={() => withViewTransition(() => setMeIndex(null))}>Not you?</button>
+                <button type="button" className="text-btn small" onClick={() => withViewTransition(() => setMeIndex(null))}>{t('Not you?')}</button>
               </div>
               <Money value={me.total} currency={bill.currency} className="share-total" />
               {pay?.settle && me.total > 0.005 && (
-                <p className="share-settle">Your share {formatMoney(me.total, bill.currency)} · you pay {formatMoney(pay.amount, pay.currency)}</p>
+                <p className="share-settle">{t('Your share %@ · you pay %@', formatMoney(me.total, bill.currency), formatMoney(pay.amount, pay.currency))}</p>
               )}
               <p className="share-sub">
-                {[plural(me.items.length, 'item'), ...feesOf(me).map(([l, v]) => `${formatMoney(v, bill.currency)} ${l.toLowerCase()}`)].join(' · ')}
+                {[itemCount(me.items.length), ...feesOf(me).map(([l, v]) => feeText(l, v, bill.currency))].join(' · ')}
               </p>
             </section>
 
-            <Section title="What you had" labelId="yours-title">
+            <Section title={t('What you had')} labelId="yours-title">
               {me.items.map((it, i) => (
                 <Row key={i} index={i} title={it.name}
                   trailing={<>{it.quantity > 1.5 && <span className="chip">{Math.round(it.quantity)}</span>}
                     <Money value={it.price} currency={bill.currency} roll={false} className="row-money" /></>} />
               ))}
               {feesOf(me).map(([l, v]) => (
-                <Row key={l} title={l} className="charge-row"
+                <Row key={l} title={t(l)} className="charge-row"
                   trailing={<Money value={v} currency={bill.currency} roll={false} className="row-money quiet" />} />
               ))}
-              <Row title="Your total" className="total-row"
+              <Row title={t('Your total')} className="total-row"
                 trailing={<Money value={me.total} currency={bill.currency} roll={false} className="row-money strong" />} />
             </Section>
           </>
@@ -97,14 +106,14 @@ export default function StaticBill({ data, initialPerson = null, initialSheet = 
           <>
             <section className="card join-card" style={{ viewTransitionName: 'share' }}>
               <HeroArt name="receipts" size={124} eager />
-              <h2 className="join-title">Who are you?</h2>
-              <p className="join-sub">Tap your name to see what you had and what you owe.</p>
+              <h2 className="join-title">{t('Who are you?')}</h2>
+              <p className="join-sub">{t('Tap your name to see what you had and what you owe.')}</p>
             </section>
-            <Section title="Everyone on the bill" labelId="people-title">
+            <Section title={t('Everyone on the bill')} labelId="people-title">
               {bill.people.map((p, i) => (
                 <Row key={p.id} index={i} onClick={() => pick(i)} inset="leading"
                   leading={<Avatar id={`p${i}`} name={p.name} color={p.color} size={36} />}
-                  title={p.name} subtitle={plural(p.items.length, 'item')}
+                  title={p.name} subtitle={itemCount(p.items.length)}
                   trailing={<><Money value={p.total} currency={bill.currency} roll={false} className="row-money" /><ChevronRight size={16} className="chev" /></>} />
               ))}
             </Section>
@@ -117,7 +126,7 @@ export default function StaticBill({ data, initialPerson = null, initialSheet = 
           <Section className="receipt-section">
             <Row onClick={() => setViewer(bill.receiptImageUrl)} inset="leading"
               leading={<span className="receipt-thumb"><img src={bill.receiptImageUrl} alt="" loading="lazy" referrerPolicy="no-referrer" /></span>}
-              title="The receipt" subtitle="Check it against the bill"
+              title={t('The receipt')} subtitle={t('Check it against the bill')}
               trailing={<ChevronRight size={16} className="chev" />} />
           </Section>
         )}
@@ -127,30 +136,30 @@ export default function StaticBill({ data, initialPerson = null, initialSheet = 
         {me && me.total > 0.004 && (
           <GlassBar>
             <Button tone="accent" onClick={() => setSheet('pay')}>
-              Pay your share <Money value={me.total} currency={bill.currency} roll={false} />
+              {t('Pay your share')} <Money value={me.total} currency={bill.currency} roll={false} />
             </Button>
           </GlassBar>
         )}
       </main>
 
-      <Sheet open={sheet === 'pay' && !!me} onClose={closeSheet} title="Pay your share" subtitle={venue}
-        footer={<Button tone="quiet" onClick={closeSheet}>Done</Button>}>
+      <Sheet open={sheet === 'pay' && !!me} onClose={closeSheet} title={t('Pay your share')} subtitle={venue}
+        footer={<Button tone="quiet" onClick={closeSheet}>{t('Done')}</Button>}>
         {me && (
           <div className="pay-sheet">
             <div className="pay-hero">
               <Money value={pay.amount} currency={pay.currency} className="pay-amount" />
-              <p className="pay-hero-sub">{pay.settle ? `${me.name}’s share ${formatMoney(me.total, bill.currency)} at ${venue}` : `${me.name}’s share at ${venue}`}</p>
+              <p className="pay-hero-sub">{pay.settle ? t('%@’s share %@ at %@', me.name, formatMoney(me.total, bill.currency), venue) : t('%@’s share at %@', me.name, venue)}</p>
             </div>
             <PayMethods payment={bill.payment} amount={pay.amount} currency={pay.currency} reference={venue}
-              onCopied={(label, ok) => showToast(ok ? `${label} copied` : 'Couldn’t copy. Press and hold to select it', { tone: ok ? undefined : 'quiet' })}
+              onCopied={(label, ok) => showToast(ok ? t('%@ copied', label) : t('Couldn’t copy. Press and hold to select it'), { tone: ok ? undefined : 'quiet' })}
               onOpenQr={setViewer} />
             <SettleRateLine settle={pay.settle} billCurrency={bill.currency} host={bill.payment?.payeeName || ''} />
-            {hasAnyPayMethod(bill.payment) && <p className="pay-note">Payments go straight to whoever paid the bill.</p>}
+            {hasAnyPayMethod(bill.payment) && <p className="pay-note">{t('Payments go straight to whoever paid the bill.')}</p>}
           </div>
         )}
       </Sheet>
 
-      <ImageViewer url={viewer} alt="Receipt" onClose={closeViewer} />
+      <ImageViewer url={viewer} alt={t('Receipt')} onClose={closeViewer} />
       <Toast toast={toast} />
     </div>
     </FacesProvider>
@@ -160,7 +169,7 @@ export default function StaticBill({ data, initialPerson = null, initialSheet = 
 function WholeBill({ bill, meIndex, onPick }) {
   const [open, setOpen] = useState(null);
   return (
-    <Section title="The whole bill" labelId="whole-title"
+    <Section title={t('The whole bill')} labelId="whole-title"
       trailing={<Money value={bill.totalBill || bill.people.reduce((s, p) => s + p.total, 0)} currency={bill.currency} roll={false} className="quiet" />}>
       {bill.people.map((p, i) => {
         const expanded = open === i;
@@ -169,8 +178,8 @@ function WholeBill({ bill, meIndex, onPick }) {
             <Row onClick={() => setOpen(expanded ? null : i)} inset="leading" index={i}
               aria-expanded={expanded}
               leading={<Avatar id={`p${i}`} name={p.name} color={p.color} size={36} />}
-              title={<>{p.name}{i === meIndex && <span className="you-tag">You</span>}</>}
-              subtitle={plural(p.items.length, 'item')}
+              title={<>{p.name}{i === meIndex && <span className="you-tag">{t('You')}</span>}</>}
+              subtitle={itemCount(p.items.length)}
               trailing={<><Money value={p.total} currency={bill.currency} roll={false} className="row-money" /><ChevronDown size={16} className="chev disclosure-chev" /></>} />
             <div className="disclosure-body">
               <div className="disclosure-inner">
@@ -178,10 +187,10 @@ function WholeBill({ bill, meIndex, onPick }) {
                   <div className="mini-row" key={j}><span>{it.name}{it.quantity > 1.5 ? ` ×${Math.round(it.quantity)}` : ''}</span><Money value={it.price} currency={bill.currency} roll={false} /></div>
                 ))}
                 {feesOf(p).map(([l, v]) => (
-                  <div className="mini-row quiet" key={l}><span>{l}</span><Money value={v} currency={bill.currency} roll={false} /></div>
+                  <div className="mini-row quiet" key={l}><span>{t(l)}</span><Money value={v} currency={bill.currency} roll={false} /></div>
                 ))}
                 {i !== meIndex && (
-                  <button type="button" className="text-btn" onClick={() => onPick(i)}>This is me</button>
+                  <button type="button" className="text-btn" onClick={() => onPick(i)}>{t('That’s me')}</button>
                 )}
               </div>
             </div>

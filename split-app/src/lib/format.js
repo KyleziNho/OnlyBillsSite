@@ -1,6 +1,6 @@
 // Formatting helpers shared by every screen: money, dates, venue names, haptics.
 import { displayDigits, exponent, linkAmountMinor, toMinor, toAmount } from './money.js';
-import { guestLocale, moneyStyle } from './locale.js';
+import { dateLocale, guestLocale, moneyStyle } from './locale.js';
 
 const FALLBACK_SYMBOLS = {
   GBP: '£', USD: '$', EUR: '€', JPY: '¥', CAD: '$', AUD: '$',
@@ -102,14 +102,24 @@ export const displayDate = (value, now = Date.now()) => {
   if (age > 400 * DAY || age < -2 * DAY) return '';
   const startOf = (t) => { const x = new Date(t); x.setHours(0, 0, 0, 0); return x.getTime(); };
   const days = Math.round((startOf(now) - startOf(d.getTime())) / DAY);
-  if (days === 0) return 'Today';
-  if (days === 1) return 'Yesterday';
+  // The page's language and its locale (dates follow the language, as in the app).
+  const locale = dateLocale();
+  if (days === 0 || days === 1) {
+    try {
+      const word = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(-days, 'day');
+      return word.charAt(0).toLocaleUpperCase(locale) + word.slice(1);
+    } catch { return days === 0 ? 'Today' : 'Yesterday'; }
+  }
   const sameYear = new Date(now).getFullYear() === d.getFullYear();
-  return d.toLocaleDateString('en-GB', {
+  const opts = {
     weekday: days > 0 && days < 7 ? 'long' : 'short',
     ...(days > 0 && days < 7 ? {} : { day: 'numeric', month: 'short' }),
     ...(sameYear ? {} : { year: 'numeric' }),
-  }).replace(',', '');
+  };
+  let text;
+  try { text = d.toLocaleDateString(locale, opts); } catch { text = d.toLocaleDateString('en-GB', opts); }
+  // "Sat, 29 Nov" → "Sat 29 Nov" in English, as the page always wrote it.
+  return /^en\b/.test(locale) ? text.replace(',', '') : text;
 };
 
 // ── Venue names ────────────────────────────────────────────

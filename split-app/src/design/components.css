@@ -173,7 +173,8 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 2px 12px;
   min-height: 24px;
   padding: 0 16px 8px;
 }
@@ -186,7 +187,10 @@
   font-weight: 600;
   color: var(--text-2);
 }
+.section-title { max-width: 100%; }
+/* A longer translation drops to its own line under the title rather than squeezing it. */
 .section-trailing {
+  margin-left: auto;
   font-size: var(--fs-footnote);
   line-height: var(--lh-footnote);
   text-align: right;

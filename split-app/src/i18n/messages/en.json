@@ -1,0 +1,19 @@
+{
+ "%@ of %lld": "%1$@ of %2$lld",
+ "%@ of %lld · %@": "%1$@ of %2$lld · %3$@",
+ "%@ · rate from %@": "%1$@ · rate from %2$@",
+ "%@, rate from %@": "%1$@, rate from %2$@",
+ "%@. %@. %@. Opens a payment page.": "%1$@. %2$@. %3$@. Opens a payment page.",
+ "%lld up for grabs · %@": "%1$lld up for grabs · %2$@",
+ "1 %@ is %@ %@": "1 %1$@ is %2$@ %3$@",
+ "Copy %@ %@: %@": "Copy %1$@ %2$@: %3$@",
+ "Copy %@ email: %@": "Copy %1$@ email: %2$@",
+ "Copy %@ phone number: %@": "Copy %1$@ phone number: %2$@",
+ "Copy %@: %@": "Copy %1$@: %2$@",
+ "Pay %@ %@": "Pay %1$@ %2$@",
+ "Split %lld ways · %@": "Split %1$lld ways · %2$@",
+ "You paid %@, %@ over your share now.": "You paid %1$@, %2$@ over your share now.",
+ "Your share %@ at %@": "Your share %1$@ at %2$@",
+ "Your share %@ · you pay %@": "Your share %1$@ · you pay %2$@",
+ "Your share went from %@ to %@ after a change.": "Your share went from %1$@ to %2$@ after a change."
+}

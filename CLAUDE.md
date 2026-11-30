@@ -12,6 +12,17 @@ GitHub Pages site for OnlyBills. **`main` is live** at onlybills.app (push to `m
   onlybills.app/split/?id=<table>. Demo states: `?demo=2&state=join|claiming|pay|paid|settled|expired|assigned` (add `&p=gst_a3f9c2e1` for a per-person link), `?demo=1`.
   Regional payouts (documents with `payment.methods`): `state=pay-us|pay-es|pay-de|pay-br|pay-unknown|pay-link|pay-demoted`.
   Settle currency (`payment.settle`, a UK host on a baht bill paid back in pounds): `state=pay-th|claiming-th`.
+  Any live state in another country: `&region=UA|PL|DE|FR|MY|SG|ID` (local menu, currency, host and
+  payout methods), `&l=<lang>` (the link's host language), `&lang=<lang>` (the table doc's `lang`).
+- **Languages** (app 2.4): en, uk, pl, de, fr, ms, id, zh-Hans and Singlish (`en-x-singlish`). The page
+  picks like the App Clip (`src/i18n/languages.js`): the guest's saved pick (`localStorage`
+  `ob_guest_.language`) → the link's `l` → the doc's `lang` → the browser → English, with the glass
+  language pill in the top row. Strings: `t('English source')` (`src/i18n/t.js`, `tx` for rich parts).
+  Translations are generated from the app's String Catalogs, never edited by hand:
+  `node scripts/i18n-from-ios.mjs <path/to/SplitSwift>` writes `src/i18n/messages/*.json` for every
+  key the page uses; strings the app doesn't have go in `src/i18n/web-only.json` (translate with the
+  app's `Tools/l10n/glossary/<lang>.md`); `--check` fails on anything missing or stale. Money style
+  per language (`src/lib/locale.js`) ports the app's rule; machine formats never change.
 - `.well-known/apple-app-site-association` + `.nojekyll` — App Clip + universal links. Don't remove.
 
 ## Design
@@ -36,6 +47,6 @@ art. The home (`site/pages/home.mjs`, CSS block "Home, November 2026 redesign" a
 ## Logic that must match the app
 `split-app/src/lib/money.js` (money engine), `faces.js` (face assignment) and `payMethods.js` +
 `pix.js` (how a guest pays: methods, link builders, the `payment` reader, Pix codes; contract in the
-app repo `docs/REGIONAL_PAYOUTS_CONTRACT.md`) are ports of the iOS
-code; shared fixtures in `src/lib/__fixtures__/` prove parity — run `node --test src/lib` after
-any change. Firestore writes must satisfy the deployed rules (app repo `SplitSwift/firebase/`).
+app repo `docs/REGIONAL_PAYOUTS_CONTRACT.md`) and `locale.js` (native money style) are ports of the iOS
+code; shared fixtures in `src/lib/__fixtures__/` prove parity — run `node --test src/lib src/i18n`
+after any change. Firestore writes must satisfy the deployed rules (app repo `SplitSwift/firebase/`).

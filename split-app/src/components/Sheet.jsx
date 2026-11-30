@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { usePresence } from '../lib/motion.js';
 import { GlassIconButton } from './Glass.jsx';
 import { CloseIcon } from './Icons.jsx';
+import { t } from '../i18n/t.js';
 
 export function Sheet({ open, onClose, title, subtitle, children, footer, className = '' }) {
   const { rendered, closing, onExited } = usePresence(open);
@@ -78,7 +79,7 @@ export function Sheet({ open, onClose, title, subtitle, children, footer, classN
             <h2 className="sheet-title" id={titleId}>{title}</h2>
             {subtitle && <p className="sheet-subtitle">{subtitle}</p>}
           </div>
-          <GlassIconButton label="Close" onClick={onClose} className="sheet-close">
+          <GlassIconButton label={t('Close')} onClick={onClose} className="sheet-close">
             <CloseIcon size={16} strokeWidth={2.6} />
           </GlassIconButton>
         </div>

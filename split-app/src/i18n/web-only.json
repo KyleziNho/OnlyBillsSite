@@ -1,0 +1,353 @@
+{
+ "%@ of %lld claimed": {
+  "uk": "Позначено %1$@ з %2$lld",
+  "pl": "Zaznaczone: %1$@ z %2$lld",
+  "de": "%1$@ von %2$lld vergeben",
+  "fr": "Choisis : %1$@ sur %2$lld",
+  "ms": "%1$@ daripada %2$lld diambil",
+  "id": "%1$@ dari %2$lld sudah diambil",
+  "zh-Hans": "已认领 %1$@ 份，共 %2$lld 份"
+ },
+ "%@ of %lld claimed · %@ left": {
+  "uk": "%1$@ з %2$lld · ще %3$@",
+  "pl": "%1$@ z %2$lld · zostało %3$@",
+  "de": "%1$@ von %2$lld · %3$@ übrig",
+  "fr": "%1$@ sur %2$lld · reste %3$@",
+  "ms": "%1$@ daripada %2$lld · tinggal %3$@",
+  "id": "%1$@ dari %2$lld · sisa %3$@",
+  "zh-Hans": "已认领 %1$@/%2$lld · 剩 %3$@"
+ },
+ "%@ since you paid": {
+  "uk": "%@ після оплати",
+  "pl": "%@ po twojej płatności",
+  "de": "%@ seit deiner Zahlung",
+  "fr": "%@ depuis ton paiement",
+  "ms": "%@ sejak anda bayar",
+  "id": "%@ sejak kamu bayar",
+  "zh-Hans": "付款后新增 %@"
+ },
+ "%@’s share %@ at %@": {
+  "uk": "%1$@: частка %2$@ у закладі %3$@",
+  "pl": "%1$@: część %2$@ w lokalu %3$@",
+  "de": "Anteil von %1$@: %2$@ bei %3$@",
+  "fr": "Part de %1$@ : %2$@ chez %3$@",
+  "ms": "Bahagian %1$@ %2$@ di %3$@",
+  "id": "Bagian %1$@ %2$@ di %3$@",
+  "zh-Hans": "%1$@ 在 %3$@ 的份额 %2$@"
+ },
+ "%@’s share at %@": {
+  "uk": "%1$@: частка у закладі %2$@",
+  "pl": "%1$@: część w lokalu %2$@",
+  "de": "Anteil von %1$@ bei %2$@",
+  "fr": "Part de %1$@ chez %2$@",
+  "ms": "Bahagian %1$@ di %2$@",
+  "id": "Bagian %1$@ di %2$@",
+  "zh-Hans": "%1$@ 在 %2$@ 的份额"
+ },
+ "%lld not split · %@": {
+  "uk": "Не розділено: %1$lld · %2$@",
+  "pl": "Niepodzielone: %1$lld · %2$@",
+  "de": "%1$lld nicht aufgeteilt · %2$@",
+  "fr": "Non réparti : %1$lld · %2$@",
+  "ms": "Belum dibahagi: %1$lld · %2$@",
+  "id": "%1$lld belum dibagi · %2$@",
+  "zh-Hans": "%1$lld 项未分账 · %2$@"
+ },
+ "Already at the table": {
+  "uk": "Уже за столом",
+  "pl": "Już przy stoliku",
+  "de": "Schon am Tisch",
+  "fr": "Déjà à table",
+  "ms": "Sudah di meja",
+  "id": "Sudah di meja",
+  "zh-Hans": "已在这桌"
+ },
+ "Connect to Wi-Fi or mobile data and the bill will open by itself.": {
+  "uk": "Під’єднайся до Wi-Fi або мобільного інтернету, і рахунок відкриється сам.",
+  "pl": "Połącz się z Wi-Fi lub danymi komórkowymi, a rachunek otworzy się sam.",
+  "de": "Verbinde dich mit WLAN oder mobilen Daten, dann öffnet sich die Rechnung von selbst.",
+  "fr": "Connecte-toi au Wi-Fi ou aux données mobiles et l’addition s’ouvrira toute seule.",
+  "ms": "Sambung ke Wi-Fi atau data mudah alih dan bil akan dibuka sendiri.",
+  "id": "Sambungkan ke Wi-Fi atau data seluler, nanti tagihannya terbuka sendiri.",
+  "zh-Hans": "连上 Wi-Fi 或移动数据后，账单会自动打开。"
+ },
+ "Couldn’t copy. Press and hold to select it": {
+  "uk": "Не вдалося скопіювати. Натисни й утримуй, щоб виділити",
+  "pl": "Nie udało się skopiować. Przytrzymaj, żeby zaznaczyć",
+  "de": "Kopieren hat nicht geklappt. Zum Markieren gedrückt halten",
+  "fr": "Impossible de copier. Appuie longuement pour sélectionner",
+  "ms": "Tidak dapat menyalin. Tekan lama untuk memilihnya",
+  "id": "Tidak bisa disalin. Tekan lama untuk memilihnya",
+  "zh-Hans": "无法复制。长按即可选中"
+ },
+ "Couldn’t open this bill": {
+  "uk": "Не вдалося відкрити цей рахунок",
+  "pl": "Nie udało się otworzyć tego rachunku",
+  "de": "Die Rechnung konnte nicht geöffnet werden",
+  "fr": "Impossible d’ouvrir cette addition",
+  "ms": "Tidak dapat membuka bil ini",
+  "id": "Tagihan ini tidak bisa dibuka",
+  "zh-Hans": "无法打开这张账单"
+ },
+ "Edit %@": {
+  "uk": "Редагувати: %@",
+  "pl": "Edytuj: %@",
+  "de": "%@ bearbeiten",
+  "fr": "Modifier %@",
+  "ms": "Edit %@",
+  "id": "Edit %@",
+  "zh-Hans": "编辑 %@"
+ },
+ "Everyone on the bill": {
+  "uk": "Усі в рахунку",
+  "pl": "Wszyscy na rachunku",
+  "de": "Alle auf der Rechnung",
+  "fr": "Tout le monde sur l’addition",
+  "ms": "Semua orang dalam bil",
+  "id": "Semua orang di tagihan",
+  "zh-Hans": "账单上的所有人"
+ },
+ "Fix a name, price or quantity": {
+  "uk": "Виправ назву, ціну чи кількість",
+  "pl": "Popraw nazwę, cenę lub ilość",
+  "de": "Name, Preis oder Menge korrigieren",
+  "fr": "Corrige un nom, un prix ou une quantité",
+  "ms": "Betulkan nama, harga atau kuantiti",
+  "id": "Perbaiki nama, harga, atau jumlah",
+  "zh-Hans": "修改名称、价格或数量"
+ },
+ "Get OnlyBills for iPhone": {
+  "uk": "Встанови OnlyBills для iPhone",
+  "pl": "Pobierz OnlyBills na iPhone’a",
+  "de": "Hol dir OnlyBills fürs iPhone",
+  "fr": "Télécharge OnlyBills pour iPhone",
+  "ms": "Dapatkan OnlyBills untuk iPhone",
+  "id": "Unduh OnlyBills untuk iPhone",
+  "zh-Hans": "下载 iPhone 版 OnlyBills"
+ },
+ "Hi %@": {
+  "uk": "Привіт, %@",
+  "pl": "Cześć, %@",
+  "de": "Hallo %@",
+  "fr": "Salut %@",
+  "ms": "Hai %@",
+  "id": "Halo %@",
+  "zh-Hans": "你好，%@"
+ },
+ "It’s no longer live.": {
+  "uk": "Він більше не оновлюється наживо.",
+  "pl": "Nie jest już aktywny.",
+  "de": "Er ist nicht mehr live.",
+  "fr": "Elle n’est plus en direct.",
+  "ms": "Ia tidak lagi aktif.",
+  "id": "Meja ini sudah tidak aktif.",
+  "zh-Hans": "这桌已不再实时更新。"
+ },
+ "No bill here yet": {
+  "uk": "Тут ще немає рахунку",
+  "pl": "Nie ma tu jeszcze rachunku",
+  "de": "Hier gibt es noch keine Rechnung",
+  "fr": "Pas encore d’addition ici",
+  "ms": "Belum ada bil di sini",
+  "id": "Belum ada tagihan di sini",
+  "zh-Hans": "这里还没有账单"
+ },
+ "Not paid yet? Undo": {
+  "uk": "Гроші ще не надіслано? Скасувати",
+  "pl": "Jeszcze nie zapłacono? Cofnij",
+  "de": "Doch nicht bezahlt? Rückgängig",
+  "fr": "Pas encore payé ? Annuler",
+  "ms": "Belum bayar? Buat asal",
+  "id": "Belum bayar? Batalkan",
+  "zh-Hans": "其实还没付？撤销"
+ },
+ "Not split": {
+  "uk": "Не розділено",
+  "pl": "Niepodzielone",
+  "de": "Nicht aufgeteilt",
+  "fr": "Non réparti",
+  "ms": "Belum dibahagi",
+  "id": "Belum dibagi",
+  "zh-Hans": "未分账"
+ },
+ "Nothing on this bill is down to you.": {
+  "uk": "У цьому рахунку на тебе нічого не записано.",
+  "pl": "Na tym rachunku nic nie jest twoje.",
+  "de": "Auf dieser Rechnung geht nichts auf dich.",
+  "fr": "Rien sur cette addition n’est pour toi.",
+  "ms": "Tiada apa-apa dalam bil ini untuk anda.",
+  "id": "Tidak ada bagianmu di tagihan ini.",
+  "zh-Hans": "这张账单上没有你的项目。"
+ },
+ "On a new phone? Tap your name to pick up where you left off.": {
+  "uk": "Новий телефон? Торкнися свого імені, щоб продовжити з того ж місця.",
+  "pl": "Nowy telefon? Dotknij swojego imienia, żeby kontynuować od tego samego miejsca.",
+  "de": "Neues Handy? Tippe auf deinen Namen, um da weiterzumachen, wo du warst.",
+  "fr": "Nouveau téléphone ? Touche ton nom pour reprendre là où tu en étais.",
+  "ms": "Telefon baharu? Ketik nama anda untuk sambung semula.",
+  "id": "Pakai HP lain? Ketuk namamu untuk lanjut dari yang tadi.",
+  "zh-Hans": "换了手机？点一下你的名字，接着上次继续。"
+ },
+ "OnlyBills for iPhone": {
+  "uk": "OnlyBills для iPhone",
+  "pl": "OnlyBills na iPhone’a",
+  "de": "OnlyBills fürs iPhone",
+  "fr": "OnlyBills pour iPhone",
+  "ms": "OnlyBills untuk iPhone",
+  "id": "OnlyBills untuk iPhone",
+  "zh-Hans": "iPhone 版 OnlyBills"
+ },
+ "Open the link or scan the QR code from whoever paid to see your share.": {
+  "uk": "Відкрий посилання або скануй QR-код від того, хто платив, щоб побачити свою частку.",
+  "pl": "Otwórz link albo zeskanuj kod QR od osoby, która zapłaciła, żeby zobaczyć swoją część.",
+  "de": "Öffne den Link oder scanne den QR-Code der Person, die bezahlt hat, um deinen Anteil zu sehen.",
+  "fr": "Ouvre le lien ou scanne le code QR de la personne qui a payé pour voir ta part.",
+  "ms": "Buka pautan atau imbas kod QR daripada orang yang bayar untuk melihat bahagian anda.",
+  "id": "Buka link atau scan kode QR dari yang bayar tagihan untuk melihat bagianmu.",
+  "zh-Hans": "打开买单的人发来的链接或扫描二维码，查看你的份额。"
+ },
+ "Pay your share": {
+  "uk": "Заплатити свою частку",
+  "pl": "Zapłać swoją część",
+  "de": "Deinen Anteil bezahlen",
+  "fr": "Payer ta part",
+  "ms": "Bayar bahagian anda",
+  "id": "Bayar bagianmu",
+  "zh-Hans": "支付你的份额"
+ },
+ "Payments go straight to whoever paid the bill.": {
+  "uk": "Гроші йдуть одразу тому, хто оплатив рахунок.",
+  "pl": "Pieniądze trafiają prosto do osoby, która zapłaciła rachunek.",
+  "de": "Zahlungen gehen direkt an die Person, die die Rechnung übernommen hat.",
+  "fr": "L’argent va directement à la personne qui a payé l’addition.",
+  "ms": "Bayaran terus kepada orang yang bayar bil.",
+  "id": "Pembayaran langsung masuk ke yang bayar tagihan.",
+  "zh-Hans": "付款直接给买单的人。"
+ },
+ "Pix QR code": {
+  "uk": "QR-код Pix",
+  "pl": "Kod QR Pix",
+  "de": "Pix-QR-Code",
+  "fr": "Code QR Pix",
+  "ms": "Kod QR Pix",
+  "id": "Kode QR Pix",
+  "zh-Hans": "Pix 二维码"
+ },
+ "Remove your claim": {
+  "uk": "Зняти позначку",
+  "pl": "Usuń zaznaczenie",
+  "de": "Auswahl entfernen",
+  "fr": "Retirer ton choix",
+  "ms": "Buang pilihan anda",
+  "id": "Hapus pilihanmu",
+  "zh-Hans": "取消认领"
+ },
+ "Shared bill": {
+  "uk": "Спільний рахунок",
+  "pl": "Udostępniony rachunek",
+  "de": "Geteilte Rechnung",
+  "fr": "Addition partagée",
+  "ms": "Bil dikongsi",
+  "id": "Tagihan dibagikan",
+  "zh-Hans": "共享的账单"
+ },
+ "Something missing from the bill?": {
+  "uk": "Чогось не вистачає в рахунку?",
+  "pl": "Czegoś brakuje na rachunku?",
+  "de": "Fehlt etwas auf der Rechnung?",
+  "fr": "Il manque quelque chose sur l’addition ?",
+  "ms": "Ada yang tertinggal dalam bil?",
+  "id": "Ada yang belum masuk tagihan?",
+  "zh-Hans": "账单上漏了什么吗？"
+ },
+ "Split your next bill": {
+  "uk": "Розділи наступний рахунок",
+  "pl": "Podziel następny rachunek",
+  "de": "Teile deine nächste Rechnung auf",
+  "fr": "Répartis ta prochaine addition",
+  "ms": "Bahagikan bil anda yang seterusnya",
+  "id": "Bagi tagihan berikutnya",
+  "zh-Hans": "下次分账就用它"
+ },
+ "Tap your name to see what you had and what you owe.": {
+  "uk": "Торкнися свого імені, щоб побачити своє замовлення і скільки з тебе.",
+  "pl": "Dotknij swojego imienia, żeby zobaczyć swoje pozycje i ile masz zapłacić.",
+  "de": "Tippe auf deinen Namen, um zu sehen, was du hattest und was du schuldest.",
+  "fr": "Touche ton nom pour voir ce que tu as pris et ce que tu dois.",
+  "ms": "Ketik nama anda untuk melihat pesanan anda dan berapa yang perlu dibayar.",
+  "id": "Ketuk namamu untuk melihat pesananmu dan berapa yang harus kamu bayar.",
+  "zh-Hans": "点你的名字，看看你点了什么、要付多少。"
+ },
+ "The link may be mistyped, or the bill was taken down. Ask whoever shared it to send it again.": {
+  "uk": "Можливо, посилання введено з помилкою або рахунок видалено. Попроси того, хто ним поділився, надіслати його ще раз.",
+  "pl": "Link może mieć literówkę albo rachunek został usunięty. Poproś osobę, która go udostępniła, o ponowne wysłanie.",
+  "de": "Vielleicht ist der Link falsch geschrieben oder die Rechnung wurde entfernt. Bitte die Person, die sie geteilt hat, sie noch einmal zu schicken.",
+  "fr": "Le lien est peut-être mal saisi, ou l’addition a été retirée. Demande à la personne qui l’a partagée de la renvoyer.",
+  "ms": "Pautan mungkin salah taip, atau bil telah dipadam. Minta orang yang berkongsi untuk menghantarnya semula.",
+  "id": "Mungkin link-nya salah ketik, atau tagihannya sudah dihapus. Minta yang membagikannya untuk kirim lagi.",
+  "zh-Hans": "链接可能输错了，或者账单已被删除。请让分享的人再发一次。"
+ },
+ "The whole bill": {
+  "uk": "Увесь рахунок",
+  "pl": "Cały rachunek",
+  "de": "Die ganze Rechnung",
+  "fr": "Toute l’addition",
+  "ms": "Seluruh bil",
+  "id": "Seluruh tagihan",
+  "zh-Hans": "整张账单"
+ },
+ "We can’t find this bill": {
+  "uk": "Не можемо знайти цей рахунок",
+  "pl": "Nie możemy znaleźć tego rachunku",
+  "de": "Wir finden diese Rechnung nicht",
+  "fr": "On ne trouve pas cette addition",
+  "ms": "Kami tidak jumpa bil ini",
+  "id": "Tagihan ini tidak kami temukan",
+  "zh-Hans": "找不到这张账单"
+ },
+ "What you had": {
+  "uk": "Твоє замовлення",
+  "pl": "Twoje pozycje",
+  "de": "Was du hattest",
+  "fr": "Ce que tu as pris",
+  "ms": "Pesanan anda",
+  "id": "Pesananmu",
+  "zh-Hans": "你点的"
+ },
+ "You paid %@": {
+  "uk": "Оплачено %@",
+  "pl": "Zapłacono %@",
+  "de": "Du hast %@ bezahlt",
+  "fr": "Tu as payé %@",
+  "ms": "Anda bayar %@",
+  "id": "Kamu bayar %@",
+  "zh-Hans": "你付了 %@"
+ },
+ "You paid %@ %@": {
+  "uk": "Оплачено %2$@ · %1$@",
+  "pl": "Zapłacono %2$@ · %1$@",
+  "de": "Du hast %1$@ %2$@ bezahlt",
+  "fr": "Tu as payé %2$@ à %1$@",
+  "ms": "Anda bayar %1$@ %2$@",
+  "id": "Kamu bayar %1$@ %2$@",
+  "zh-Hans": "你付给 %1$@ %2$@"
+ },
+ "Your breakdown": {
+  "uk": "Твоя розбивка",
+  "pl": "Twoje szczegóły",
+  "de": "Deine Aufschlüsselung",
+  "fr": "Ton détail",
+  "ms": "Pecahan anda",
+  "id": "Rincianmu",
+  "zh-Hans": "你的明细"
+ },
+ "e.g. Garlic bread": {
+  "uk": "наприклад, часниковий хліб",
+  "pl": "np. chlebek czosnkowy",
+  "de": "etwa Knoblauchbrot",
+  "fr": "par ex. pain à l’ail",
+  "ms": "cth. Roti bawang putih",
+  "id": "misalnya Garlic bread",
+  "zh-Hans": "例如蒜香面包"
+ }
+}
