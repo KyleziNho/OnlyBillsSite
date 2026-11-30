@@ -1,0 +1,627 @@
+{
+ "about": "Native money style parity with the app (docs/LOCALIZATION.md 'Money'). Every expectation is copied from the iOS unit tests named in `source`; the screen locale is the app's AppLanguage.locale(base: phone) for `language`. `normalise`: plain = no-break spaces as spaces and U+2212 as '-', shape = plain plus U+2019 as an apostrophe (the tests' plain()/shape()). Not ported: CountryMoneyStyleTests' raw zh_GB screen ('CN¥1,250.50'), which the page never produces (a Chinese screen is always zh-Hans-CN or zh-Hans-SG).",
+ "format": [
+  {
+   "language": "fr",
+   "phone": "en-GB",
+   "currency": "GBP",
+   "minor": 1295,
+   "expect": "12,95 £",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift NativeMoneyTests.styles (GB phone)"
+  },
+  {
+   "language": "fr",
+   "phone": "en-GB",
+   "currency": "GBP",
+   "minor": 3740,
+   "expect": "37,40 £",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift NativeMoneyTests.styles (GB phone)"
+  },
+  {
+   "language": "fr",
+   "phone": "en-GB",
+   "currency": "GBP",
+   "minor": 0,
+   "expect": "0,00 £",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift NativeMoneyTests.styles (GB phone)"
+  },
+  {
+   "language": "fr",
+   "phone": "en-GB",
+   "currency": "GBP",
+   "minor": 123456,
+   "expect": "1 234,56 £",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift NativeMoneyTests.styles (GB phone)"
+  },
+  {
+   "language": "fr",
+   "phone": "en-GB",
+   "currency": "EUR",
+   "minor": -1295,
+   "expect": "-12,95 €",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift NativeMoneyTests.styles (GB phone)"
+  },
+  {
+   "language": "fr",
+   "phone": "en-GB",
+   "currency": "JPY",
+   "minor": 1200,
+   "expect": "1 200 JPY",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift NativeMoneyTests.styles (GB phone)"
+  },
+  {
+   "language": "de",
+   "phone": "en-GB",
+   "currency": "GBP",
+   "minor": 1295,
+   "expect": "12,95 £",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift NativeMoneyTests.styles (GB phone)"
+  },
+  {
+   "language": "de",
+   "phone": "en-GB",
+   "currency": "EUR",
+   "minor": 123456789,
+   "expect": "1.234.567,89 €",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift NativeMoneyTests.styles (GB phone)"
+  },
+  {
+   "language": "de",
+   "phone": "en-GB",
+   "currency": "EUR",
+   "minor": -1295,
+   "expect": "-12,95 €",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift NativeMoneyTests.styles (GB phone)"
+  },
+  {
+   "language": "de",
+   "phone": "en-GB",
+   "currency": "JPY",
+   "minor": 1234567,
+   "expect": "1.234.567 ¥",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift NativeMoneyTests.styles (GB phone)"
+  },
+  {
+   "language": "pl",
+   "phone": "en-GB",
+   "currency": "PLN",
+   "minor": 1295,
+   "expect": "12,95 zł",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift NativeMoneyTests.styles (GB phone)"
+  },
+  {
+   "language": "pl",
+   "phone": "en-GB",
+   "currency": "GBP",
+   "minor": 1295,
+   "expect": "12,95 £",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift NativeMoneyTests.styles (GB phone)"
+  },
+  {
+   "language": "pl",
+   "phone": "en-GB",
+   "currency": "EUR",
+   "minor": 123456789,
+   "expect": "1 234 567,89 €",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift NativeMoneyTests.styles (GB phone)"
+  },
+  {
+   "language": "uk",
+   "phone": "en-GB",
+   "currency": "UAH",
+   "minor": 1295,
+   "expect": "12,95 ₴",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift NativeMoneyTests.styles (GB phone)"
+  },
+  {
+   "language": "uk",
+   "phone": "en-GB",
+   "currency": "GBP",
+   "minor": 1295,
+   "expect": "12,95 £",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift NativeMoneyTests.styles (GB phone)"
+  },
+  {
+   "language": "uk",
+   "phone": "en-GB",
+   "currency": "EUR",
+   "minor": 1295,
+   "expect": "12,95 €",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift NativeMoneyTests.styles (GB phone)"
+  },
+  {
+   "language": "uk",
+   "phone": "en-GB",
+   "currency": "UAH",
+   "minor": 123456,
+   "expect": "1 234,56 ₴",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift NativeMoneyTests.styles (GB phone)"
+  },
+  {
+   "language": "en",
+   "phone": "en-GB",
+   "currency": "GBP",
+   "minor": 1295,
+   "expect": "£12.95",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift NativeMoneyTests.styles (GB phone)"
+  },
+  {
+   "language": "en",
+   "phone": "en-GB",
+   "currency": "GBP",
+   "minor": 123456,
+   "expect": "£1,234.56",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift NativeMoneyTests.styles (GB phone)"
+  },
+  {
+   "language": "en",
+   "phone": "en-GB",
+   "currency": "EUR",
+   "minor": -1295,
+   "expect": "-€12.95",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift NativeMoneyTests.styles (GB phone)"
+  },
+  {
+   "language": "en",
+   "phone": "en-GB",
+   "currency": "JPY",
+   "minor": 1200,
+   "expect": "JP¥1,200",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift NativeMoneyTests.styles (GB phone)"
+  },
+  {
+   "language": "en",
+   "phone": "en-GB",
+   "currency": "PLN",
+   "minor": 1295,
+   "expect": "PLN 12.95",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift NativeMoneyTests.styles (GB phone)"
+  },
+  {
+   "language": "de",
+   "phone": "de-DE",
+   "currency": "EUR",
+   "minor": 1295,
+   "expect": "12,95 €",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift NativeMoneyTests.styles (German phone)"
+  },
+  {
+   "language": "de",
+   "phone": "de-DE",
+   "currency": "CHF",
+   "minor": 125000,
+   "expect": "CHF 1'250.00",
+   "normalise": "shape",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.swiss"
+  },
+  {
+   "language": "de",
+   "phone": "de-DE",
+   "currency": "CHF",
+   "minor": 25000,
+   "expect": "CHF 250.00",
+   "normalise": "shape",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.swiss"
+  },
+  {
+   "language": "de",
+   "phone": "en-GB",
+   "currency": "CHF",
+   "minor": 125000,
+   "expect": "CHF 1'250.00",
+   "normalise": "shape",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.swiss"
+  },
+  {
+   "language": "de",
+   "phone": "en-GB",
+   "currency": "CHF",
+   "minor": 25000,
+   "expect": "CHF 250.00",
+   "normalise": "shape",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.swiss"
+  },
+  {
+   "language": "de",
+   "phone": "de-CH",
+   "currency": "CHF",
+   "minor": 125000,
+   "expect": "CHF 1'250.00",
+   "normalise": "shape",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.swiss"
+  },
+  {
+   "language": "de",
+   "phone": "de-CH",
+   "currency": "CHF",
+   "minor": 25000,
+   "expect": "CHF 250.00",
+   "normalise": "shape",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.swiss"
+  },
+  {
+   "language": "fr",
+   "phone": "fr-FR",
+   "currency": "CHF",
+   "minor": 125000,
+   "expect": "CHF 1'250.00",
+   "normalise": "shape",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.swiss"
+  },
+  {
+   "language": "fr",
+   "phone": "fr-FR",
+   "currency": "CHF",
+   "minor": 25000,
+   "expect": "CHF 250.00",
+   "normalise": "shape",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.swiss"
+  },
+  {
+   "language": "fr",
+   "phone": "fr-CH",
+   "currency": "CHF",
+   "minor": 125000,
+   "expect": "CHF 1'250.00",
+   "normalise": "shape",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.swiss"
+  },
+  {
+   "language": "fr",
+   "phone": "fr-CH",
+   "currency": "CHF",
+   "minor": 25000,
+   "expect": "CHF 250.00",
+   "normalise": "shape",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.swiss"
+  },
+  {
+   "language": "de",
+   "phone": "de-DE",
+   "currency": "EUR",
+   "minor": 125000,
+   "expect": "1.250,00 €",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.swiss"
+  },
+  {
+   "language": "de",
+   "phone": "de-AT",
+   "currency": "EUR",
+   "minor": 125050,
+   "expect": "€ 1.250,50",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.euroCountries"
+  },
+  {
+   "language": "fr",
+   "phone": "fr-BE",
+   "currency": "EUR",
+   "minor": 125050,
+   "expect": "1 250,50 €",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.euroCountries"
+  },
+  {
+   "language": "zh-Hans",
+   "phone": "en-GB",
+   "currency": "SGD",
+   "minor": 39000,
+   "expect": "S$390.00",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.sharedSigns"
+  },
+  {
+   "language": "zh-Hans",
+   "phone": "zh-Hans-CN",
+   "currency": "SGD",
+   "minor": 39000,
+   "expect": "S$390.00",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.sharedSigns"
+  },
+  {
+   "language": "ms",
+   "phone": "en-GB",
+   "currency": "SGD",
+   "minor": 39000,
+   "expect": "S$390.00",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.sharedSigns"
+  },
+  {
+   "language": "ms",
+   "phone": "ms-MY",
+   "currency": "SGD",
+   "minor": 39000,
+   "expect": "S$390.00",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.sharedSigns"
+  },
+  {
+   "language": "ms",
+   "phone": "ms-BN",
+   "currency": "SGD",
+   "minor": 39000,
+   "expect": "S$390.00",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.sharedSigns"
+  },
+  {
+   "language": "zh-Hans",
+   "phone": "en-SG",
+   "currency": "SGD",
+   "minor": 39000,
+   "expect": "$390.00",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.sharedSigns"
+  },
+  {
+   "language": "ms",
+   "phone": "en-SG",
+   "currency": "SGD",
+   "minor": 39000,
+   "expect": "$390.00",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.sharedSigns"
+  },
+  {
+   "language": "en-x-singlish",
+   "phone": "en-SG",
+   "currency": "SGD",
+   "minor": 39000,
+   "expect": "$390.00",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.sharedSigns"
+  },
+  {
+   "language": "en-x-singlish",
+   "phone": "en-GB",
+   "currency": "SGD",
+   "minor": 39000,
+   "expect": "S$390.00",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.sharedSigns"
+  },
+  {
+   "language": "en-x-singlish",
+   "phone": "de-DE",
+   "currency": "SGD",
+   "minor": 39000,
+   "expect": "S$390.00",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.sharedSigns"
+  },
+  {
+   "language": "en-x-singlish",
+   "phone": "en-GB",
+   "currency": "USD",
+   "minor": 39000,
+   "expect": "US$390.00",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.sharedSigns"
+  },
+  {
+   "language": "en-x-singlish",
+   "phone": "en-GB",
+   "currency": "GBP",
+   "minor": 39000,
+   "expect": "£390.00",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.sharedSigns"
+  },
+  {
+   "language": "en",
+   "phone": "en-US",
+   "currency": "USD",
+   "minor": 39000,
+   "expect": "$390.00",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.sharedSigns"
+  },
+  {
+   "language": "en",
+   "phone": "en-SG",
+   "currency": "SGD",
+   "minor": 39000,
+   "expect": "$390.00",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.sharedSigns"
+  },
+  {
+   "language": "zh-Hans",
+   "phone": "en-SG",
+   "currency": "CNY",
+   "minor": 39000,
+   "expect": "CN¥390.00",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.sharedSigns"
+  },
+  {
+   "language": "zh-Hans",
+   "phone": "en-GB",
+   "currency": "CNY",
+   "minor": 39000,
+   "expect": "¥390.00",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.sharedSigns"
+  },
+  {
+   "language": "de",
+   "phone": "de-DE",
+   "currency": "CAD",
+   "minor": 39000,
+   "expect": "390,00 CA$",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.sharedSigns"
+  },
+  {
+   "language": "de",
+   "phone": "en-GB",
+   "currency": "CHF",
+   "minor": 125000,
+   "expect": "CHF 1'250.00",
+   "normalise": "shape",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.sharedSigns"
+  },
+  {
+   "language": "fr",
+   "phone": "en-GB",
+   "currency": "GBP",
+   "minor": 39000,
+   "expect": "390,00 £",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.sharedSigns"
+  },
+  {
+   "language": "en-x-singlish",
+   "phone": "en-SG",
+   "currency": "SGD",
+   "minor": 1250,
+   "expect": "$12.50",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/Wave2LanguageTests.swift Singlish money (Singapore English)"
+  },
+  {
+   "language": "en-x-singlish",
+   "phone": "en-GB",
+   "currency": "SGD",
+   "minor": 1250,
+   "expect": "S$12.50",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/Wave2LanguageTests.swift Singlish money (Singapore English)"
+  },
+  {
+   "language": "en-x-singlish",
+   "phone": "en-GB",
+   "currency": "GBP",
+   "minor": 1250,
+   "expect": "£12.50",
+   "normalise": "plain",
+   "source": "SplitSwiftTests/Localization/Wave2LanguageTests.swift Singlish money (Singapore English)"
+  }
+ ],
+ "affix": [
+  {
+   "language": "fr",
+   "phone": "en-GB",
+   "currency": "GBP",
+   "symbol": "£",
+   "after": true,
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift NativeMoneyTests.styles"
+  },
+  {
+   "language": "uk",
+   "phone": "en-GB",
+   "currency": "UAH",
+   "symbol": "₴",
+   "after": true,
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift NativeMoneyTests.styles"
+  },
+  {
+   "language": "en",
+   "phone": "en-GB",
+   "currency": "GBP",
+   "symbol": "£",
+   "after": false,
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift NativeMoneyTests.styles"
+  },
+  {
+   "language": "zh-Hans",
+   "phone": "en-GB",
+   "currency": "SGD",
+   "symbol": "S$",
+   "after": false,
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.sharedSigns"
+  },
+  {
+   "language": "zh-Hans",
+   "phone": "en-SG",
+   "currency": "SGD",
+   "symbol": "$",
+   "after": false,
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.sharedSigns"
+  },
+  {
+   "language": "de",
+   "phone": "de-DE",
+   "currency": "CHF",
+   "symbol": "CHF",
+   "after": false,
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.swiss"
+  },
+  {
+   "language": "de",
+   "phone": "en-GB",
+   "currency": "CHF",
+   "symbol": "CHF",
+   "after": false,
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.swiss"
+  },
+  {
+   "language": "de",
+   "phone": "de-CH",
+   "currency": "CHF",
+   "symbol": "CHF",
+   "after": false,
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.swiss"
+  },
+  {
+   "language": "fr",
+   "phone": "fr-FR",
+   "currency": "CHF",
+   "symbol": "CHF",
+   "after": false,
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.swiss"
+  },
+  {
+   "language": "fr",
+   "phone": "fr-CH",
+   "currency": "CHF",
+   "symbol": "CHF",
+   "after": false,
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.swiss"
+  }
+ ],
+ "edges": [
+  {
+   "language": "ms",
+   "phone": "en-GB",
+   "currency": "MYR",
+   "minor": 125050,
+   "prefix": "RM",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.waveTwo (ms_GB: ms_MY style)"
+  },
+  {
+   "language": "id",
+   "phone": "en-GB",
+   "currency": "IDR",
+   "minor": 1250000,
+   "suffix": "1.250.000",
+   "source": "SplitSwiftTests/Localization/LanguageTests.swift CountryMoneyStyleTests.waveTwo (rupiah: whole, dot grouping)"
+  }
+ ]
+}

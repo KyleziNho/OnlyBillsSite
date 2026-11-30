@@ -1,6 +1,6 @@
 // Formatting helpers shared by every screen: money, dates, venue names, haptics.
 import { displayDigits, exponent, linkAmountMinor, toMinor, toAmount } from './money.js';
-import { guestLocale } from './locale.js';
+import { guestLocale, moneyStyle } from './locale.js';
 
 const FALLBACK_SYMBOLS = {
   GBP: '£', USD: '$', EUR: '€', JPY: '¥', CAD: '$', AUD: '$',
@@ -13,24 +13,27 @@ const formatterFor = (code, digits, locale) => {
   if (!formatters.has(key)) {
     let f = null;
     try {
-      // `symbol`, as the app's Money.format: a local reads their own sign ("R$", "kr", "zł"),
-      // anyone else gets the unambiguous one ("US$", "MX$", "SEK") for a currency not theirs.
-      f = new Intl.NumberFormat(locale, {
-        style: 'currency', currency: code, currencyDisplay: 'symbol',
+      // The app's Money.currencyString: the language's style for this currency (locale.js),
+      // a local reads their own sign ("R$", "kr", "zł"), anyone else the unambiguous one.
+      const style = moneyStyle(locale, code);
+      const nf = new Intl.NumberFormat(style.locale, {
+        style: 'currency', currency: code, currencyDisplay: style.display,
         minimumFractionDigits: digits, maximumFractionDigits: digits,
       });
+      f = { nf, sign: style.sign };
     } catch { /* unknown ISO code or locale → fallback below */ }
     formatters.set(key, f);
   }
   return formatters.get(key);
 };
+const partsOf = (f, value) => f.nf.formatToParts(value).map((p) => (p.type === 'currency' && f.sign ? { ...p, value: f.sign } : p));
 
 /**
- * The bill's currency, written the way the guest's locale writes money:
- * "£24.60" (en-GB), "R$ 24,60" (pt-BR), "24,60 €" (de-DE), "$24.60" (en-US), "¥2,460".
- * Rounded to the currency's minor unit first, as the engine and the links are, so the
- * shown amount always matches what a link or the Amount row carries. "−" is a true minus.
- * Never "-£0.00".
+ * The bill's currency, written the way the guest's language writes money:
+ * "£24.60" (en-GB), "R$ 24,60" (pt-BR), "24,60 €" (de), "24,60 £" (fr), "S$24.60" (zh on a
+ * UK browser), "¥2,460". Rounded to the currency's minor unit first, as the engine and the
+ * links are, so the shown amount always matches what a link or the Amount row carries.
+ * "−" is a true minus. Never "-£0.00".
  */
 export const formatMoney = (amount, currency, locale = guestLocale()) => {
   const code = String(currency || 'GBP').trim().toUpperCase();
@@ -44,18 +47,18 @@ export const formatMoney = (amount, currency, locale = guestLocale()) => {
     const text = (FALLBACK_SYMBOLS[code] || code + ' ') + Math.abs(value).toFixed(digits);
     return value < 0 ? '−' + text : text;
   }
-  return f.format(value).replace('-', '−');
+  return partsOf(f, value).map((p) => p.value).join('').replace('-', '−');
 };
 
 /**
- * The currency sign for an input, and which side of the number the guest's locale puts
- * it: { symbol: '£', after: false } (en-GB), { symbol: '€', after: true } (de-DE).
+ * The currency sign for an input, and which side of the number the guest's language puts
+ * it: { symbol: '£', after: false } (en-GB), { symbol: '£', after: true } (fr).
  */
 export const currencyAffix = (currency, locale = guestLocale()) => {
   const code = String(currency || 'GBP').trim().toUpperCase();
   const f = formatterFor(code, exponent(code), locale);
   if (!f) return { symbol: FALLBACK_SYMBOLS[code] || code, after: false };
-  const parts = f.formatToParts(0);
+  const parts = partsOf(f, 0);
   const at = parts.findIndex((p) => p.type === 'currency');
   if (at < 0) return { symbol: code, after: false };
   return { symbol: parts[at].value, after: at > parts.findIndex((p) => p.type === 'integer') };
