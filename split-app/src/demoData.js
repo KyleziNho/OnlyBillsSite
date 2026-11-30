@@ -377,3 +377,123 @@ export const DEMO_DATA = {
     },
   ],
 };
+
+// ── Regions: the same states in another country (?demo=2&state=…&region=UA&l=uk) ──
+// Made-up venues and everyday local dishes, the host's local ways to get paid (as the
+// app's GuestDemoScenarios ua / pl / my / sg / id write them), prices in the local
+// currency. `&lang=uk` also writes the table's `lang` (the host's language on the doc).
+const field = (label, value) => ({ label, value });
+const REGIONS = {
+  UA: {
+    currency: 'UAH', storeName: 'Борщ і Вишня', host: 'Olena', guests: ['Taras', 'Iryna'], payee: 'Olena',
+    menu: [['Борщ з пампушками', 185], ['Вареники з картоплею', 160], ['Деруни зі сметаною', 145], ['Котлета по-київськи', 290],
+      ['Узвар', 70], ['Пиво світле', 85], ['Сирники', 150], ['Медовик', 120]],
+    charges: { chg_000: { name: 'Обслуговування 10%', amount: 0, percent: 10 } },
+    methods: [
+      { id: 'card', kind: 'copy', label: 'Card transfer', cur: ['UAH'], fields: [field('Card number', '5375414100001238')] },
+      { id: 'link', kind: 'link', label: 'Monobank', url: 'https://send.monobank.ua/jar/3xAmPl3' },
+      { id: 'iban', kind: 'copy', label: 'IBAN', fields: [field('IBAN', 'UA213223130000026007233566001'), field('Name', 'Olena Kovalenko')] },
+    ],
+  },
+  PL: {
+    currency: 'PLN', storeName: 'Bar Pod Starą Lipą', host: 'Anna', guests: ['Piotr', 'Zofia'], payee: 'Anna',
+    menu: [['Pierogi ruskie', 32], ['Żurek', 26], ['Schabowy z ziemniakami', 45], ['Placki ziemniaczane', 29],
+      ['Kompot', 9], ['Piwo', 16], ['Sernik', 19], ['Szarlotka', 18]],
+    charges: { chg_000: { name: 'Serwis 10%', amount: 0, percent: 10 } },
+    methods: [
+      { id: 'blik', kind: 'copy', label: 'BLIK', cur: ['PLN'], fields: [field('BLIK', '+48512345678')] },
+      { id: 'nrb', kind: 'copy', label: 'Bank account', cur: ['PLN'], fields: [field('Account number', '61109010140000071219812874'), field('Name', 'Anna Nowak')] },
+      { id: 'revolut', kind: 'link', label: 'Revolut', handle: 'annademo' },
+    ],
+  },
+  DE: {
+    currency: 'EUR', storeName: 'Gasthaus Zum Kleinen Fass', host: 'Lena', guests: ['Jonas', 'Greta'], payee: 'Lena',
+    menu: [['Schnitzel Wiener Art', 18.5], ['Käsespätzle', 14.9], ['Currywurst mit Pommes', 11.5], ['Flammkuchen', 12.9],
+      ['Apfelschorle', 4.2], ['Helles 0,5 l', 4.9], ['Brezel', 3.5], ['Apfelstrudel', 7.5]],
+    charges: {},
+    methods: [
+      { id: 'paypal', kind: 'link', label: 'PayPal', handle: 'lenademo' },
+      { id: 'iban', kind: 'copy', label: 'IBAN', fields: [field('IBAN', 'DE89370400440532013000'), field('Name', 'Lena Schmidt')] },
+    ],
+  },
+  FR: {
+    currency: 'EUR', storeName: 'Bistrot du Coin Bleu', host: 'Camille', guests: ['Hugo', 'Jeanne'], payee: 'Camille',
+    menu: [['Croque-monsieur', 12.5], ['Steak frites', 22], ['Salade niçoise', 16], ['Soupe à l’oignon', 11],
+      ['Carafe de vin', 18], ['Café', 2.8], ['Crème brûlée', 8.5], ['Tarte Tatin', 9]],
+    charges: {},
+    methods: [
+      { id: 'wero', kind: 'copy', label: 'Wero', cur: ['EUR'], fields: [field('Wero', '+33612345678')] },
+      { id: 'iban', kind: 'copy', label: 'IBAN', fields: [field('IBAN', 'FR7630006000011234567890189'), field('Name', 'Camille Martin')] },
+    ],
+  },
+  MY: {
+    currency: 'MYR', storeName: 'Kedai Kopi Seri Bayu', host: 'Nurul', guests: ['Hafiz', 'Mei Ling'], payee: 'Nurul',
+    menu: [['Nasi Lemak Ayam', 14.9], ['Char Kuey Teow', 13.5], ['Roti Canai', 3.5], ['Mee Goreng Mamak', 12],
+      ['Teh Tarik', 4.5], ['Milo Ais', 5.5], ['Satay Ayam', 18], ['Cendol', 7.9]],
+    charges: { chg_000: { name: 'Service Charge 10%', amount: 0, percent: 10 } },
+    methods: [
+      { id: 'duitnow', kind: 'copy', label: 'DuitNow', cur: ['MYR'], fields: [field('DuitNow', '+60123456789')] },
+      { id: 'tng', kind: 'copy', label: "Touch 'n Go eWallet", cur: ['MYR'], fields: [field("Touch 'n Go eWallet", '+60123456789')] },
+      { id: 'account', kind: 'copy', label: 'Bank account', fields: [field('Account number', '512345678901'), field('Bank', 'Maybank'), field('Name', 'Nurul Aisyah')] },
+    ],
+  },
+  SG: {
+    currency: 'SGD', storeName: 'Bukit Lane Eating House', host: 'Wei Ling', guests: ['Darren', 'Mei'], payee: 'Wei Ling',
+    menu: [['Chicken Rice', 6.5], ['Char Kway Teow', 7], ['Laksa', 8.5], ['Satay (10 sticks)', 12],
+      ['Kopi C', 1.9], ['Tiger Beer', 9], ['Carrot Cake', 5], ['Chendol', 4.5]],
+    charges: { chg_000: { name: 'Service Charge 10%', amount: 0, percent: 10 }, chg_001: { name: 'GST 9%', amount: 0, percent: 9, kind: 'tax' } },
+    methods: [
+      { id: 'paynow', kind: 'copy', label: 'PayNow', cur: ['SGD'], fields: [field('PayNow', '+6581234567')] },
+      { id: 'account', kind: 'copy', label: 'Bank account', fields: [field('Account number', '0123456789'), field('Bank', 'DBS'), field('Name', 'Tan Wei Ling')] },
+      { id: 'revolut', kind: 'link', label: 'Revolut', handle: 'weilingdemo' },
+    ],
+  },
+  ID: {
+    currency: 'IDR', storeName: 'Warung Bu Sari', host: 'Putri', guests: ['Budi', 'Siti'], payee: 'Putri',
+    menu: [['Nasi Goreng Spesial', 45000], ['Sate Ayam', 40000], ['Gado-gado', 35000], ['Bakso Urat', 38000],
+      ['Es Teh Manis', 12000], ['Es Jeruk', 15000], ['Mie Ayam', 30000], ['Pisang Goreng', 20000]],
+    charges: { chg_000: { name: 'Pajak 10%', amount: 0, percent: 10, kind: 'tax' } },
+    methods: [
+      { id: 'account', kind: 'copy', label: 'Bank account', fields: [field('Account number', '1234567890'), field('Bank', 'BCA'), field('Name', 'Putri Lestari')] },
+      { id: 'gopay', kind: 'copy', label: 'GoPay', cur: ['IDR'], fields: [field('GoPay', '+6281234567890')] },
+      { id: 'dana', kind: 'copy', label: 'DANA', cur: ['IDR'], fields: [field('DANA', '+6281234567890')] },
+    ],
+  },
+};
+
+/**
+ * The fixture moved to `region` (a key of REGIONS, any case); unchanged without one. Who
+ * had paid exactly their share still has; anyone whose share had moved since still owes
+ * the difference (the "since you paid" states).
+ */
+export const withRegion = async (fixture, region, lang) => {
+  const r = REGIONS[String(region || '').toUpperCase()];
+  const d = fixture.data;
+  if (lang) d.lang = lang;
+  if (!r || !d.items) return fixture;
+  const { liveTotals, normalizeLive } = await import('./lib/bill.js');
+  const before = liveTotals(normalizeLive(d));
+  const exact = new Set(Object.entries(d.paidAmount || {})
+    .filter(([gid, amt]) => Math.abs(before.totalFor(gid) - amt) < 0.006).map(([gid]) => gid));
+  const factor = r.menu[0][1] / 12;
+  const names = { Kyle: r.host, Dad: r.guests[0], Gran: r.guests[1] };
+  Object.values(d.guests || {}).forEach((g) => { if (names[g.name]) g.name = names[g.name]; });
+  Object.values(d.items).sort((a, b) => a.order - b.order).forEach((it, i) => {
+    const [name, price] = r.menu[i] || [it.name, Math.round(it.price * factor)];
+    it.name = name;
+    it.price = price * (it.qty > 1 ? it.qty : 1);
+  });
+  d.charges = JSON.parse(JSON.stringify(r.charges));
+  Object.assign(d, { currency: r.currency, storeName: r.storeName });
+  delete d.rating; delete d.ratingCount; delete d.receiptImageUrl; delete d.placeType;
+  d.payment = { v: 2, payeeName: r.payee, methods: r.methods };
+  // Percentage charges: store the amount the app would (older readers use it).
+  const after = liveTotals(normalizeLive(d));
+  after.charges.forEach((c) => { d.charges[c.id].amount = c.amount; });
+  const settled = liveTotals(normalizeLive(d));
+  Object.keys(d.paidAmount || {}).forEach((gid) => {
+    const now = settled.totalFor(gid);
+    d.paidAmount[gid] = exact.has(gid) ? now : Math.max(0, now - (before.totalFor(gid) - d.paidAmount[gid]) * factor);
+  });
+  return fixture;
+};

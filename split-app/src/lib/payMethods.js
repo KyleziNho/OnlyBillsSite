@@ -36,6 +36,7 @@ export const CURRENCY_NAMES = {
   USD: 'US dollars', CAD: 'Canadian dollars', EUR: 'euros', GBP: 'pounds', SEK: 'Swedish kronor',
   NOK: 'Norwegian kroner', DKK: 'Danish kroner', CHF: 'Swiss francs', PLN: 'Polish zloty',
   BRL: 'reais', ARS: 'Argentine pesos', MXN: 'Mexican pesos', COP: 'Colombian pesos', PEN: 'Peruvian soles',
+  UAH: 'hryvnias', MYR: 'ringgit', SGD: 'Singapore dollars', IDR: 'rupiah',
 };
 
 export const LIMITS = {
@@ -130,6 +131,29 @@ export const METHODS = Object.fromEntries([
   method('details', 'Bank details', 'copy', {
     hint: 'Copy each line into a new transfer in your bank app.', amountRow: true,
   }),
+  // Ukraine: a card-to-card transfer to the host's card number (docs/PAYOUT_UA_PL.md).
+  method('card', 'Card transfer', 'copy', {
+    cur: ['UAH'], demotes: true, hint: 'Copy the card number, then send a card transfer from your bank app.',
+    pinned: 'Copy card number', amountRow: true, rowLabel: 'Card number',
+  }),
+  // Poland: a domestic transfer takes the 26-digit account number (NRB), not "PL…".
+  method('nrb', 'Bank account', 'copy', {
+    cur: ['PLN'], demotes: true, hint: 'Copy each line into a new transfer in your bank app.',
+    pinned: 'Copy account number', amountRow: true, rowLabel: 'Account number',
+  }),
+  // Malaysia, Singapore, Indonesia (docs/PAYOUT_ASIA.md): transfers to the host's mobile number.
+  phone('duitnow', 'DuitNow', ['MYR'], 'Copy the number, then send with DuitNow from your bank or e-wallet app.'),
+  phone('tng', "Touch 'n Go eWallet", ['MYR'], "Copy the number, then transfer with Touch 'n Go eWallet."),
+  phone('paynow', 'PayNow', ['SGD'], 'Copy the number, then send with PayNow from your bank app or PayLah!'),
+  phone('gopay', 'GoPay', ['IDR'], 'Copy the number, then send with GoPay.'),
+  phone('ovo', 'OVO', ['IDR'], 'Copy the number, then send with OVO.'),
+  phone('dana', 'DANA', ['IDR'], 'Copy the number, then send with DANA.'),
+  phone('shopeepay', 'ShopeePay', ['IDR'], 'Copy the number, then send with ShopeePay.'),
+  // A local bank account there: account number, bank name and name (Maybank, DBS, BCA…).
+  method('account', 'Bank account', 'copy', {
+    hint: 'Copy the account number, pick the bank, then send from your bank app.',
+    pinned: 'Copy account number', amountRow: true, rowLabel: 'Account number',
+  }),
 ].map((m) => [m.id, m]));
 
 const HANDLE_LINKS = ['monzo', 'starling', 'revolut', 'paypal', 'venmo', 'cashapp'];
@@ -146,10 +170,17 @@ export const accepts = (id, currency) => {
   return !(spec.notCur && spec.notCur.includes(cur));
 };
 
+/**
+ * How fixed wording reaches the guest: `t` translates an English source string (identity
+ * here, so the shared vectors read English), `list` joins currency names ("US dollars or
+ * euros"). The page passes the guest's language (src/i18n); the model never changes shape.
+ */
+export const ENGLISH = { t: (s) => s, list: (names) => names.join(' or ') };
+
 /** "Venmo only takes US dollars." / "PayPal can't take this currency." */
-const reasonFor = (label, cur) => (cur?.length
-  ? TEXT.onlyTakes.replace('{label}', label).replace('{currencies}', cur.map((c) => CURRENCY_NAMES[c] || c).join(' or '))
-  : TEXT.cantTake.replace('{label}', label));
+const reasonFor = (label, cur, tr = ENGLISH) => (cur?.length
+  ? fillText(tr.t(TEXT.onlyTakes), { label, currencies: tr.list(cur.map((c) => (CURRENCY_NAMES[c] ? tr.t(CURRENCY_NAMES[c]) : c))) })
+  : fillText(tr.t(TEXT.cantTake), { label }));
 
 // ── Pasted links: a compiled-in allow-list (contract 5) ───
 /** Hosts a pasted link may open. Adding one is a web deploy and an app release, on purpose. */
@@ -163,7 +194,15 @@ export const ALLOW_LIST = [
   { host: 'revolut.me', label: 'Revolut', pathPrefix: '/' },
   { host: 'app.swish.nu', label: 'Swish', pathPrefix: '/' },
   { host: 'send.monobank.ua', label: 'Monobank', pathPrefix: '/jar/' },
+  // Privat24's card top-up link (`/send/*` is in privat24.ua's apple-app-site-association).
+  { host: 'privat24.ua', label: 'Privat24', pathPrefix: '/send/' },
 ];
+
+/** What a guest needs on a pasted link's page, where we've seen it (PayoutAllowList.capabilities). */
+export const LINK_CAPABILITIES = {
+  'send.monobank.ua': 'Apple Pay or card. No monobank account needed',
+  'privat24.ua': 'Apple Pay or Google Pay',
+};
 
 // A string check, never URL parsing (the platforms' parsers differ): https only, a
 // lower-case host with a dot, no userinfo, port, fragment, space or non-ASCII, a path.
@@ -336,10 +375,20 @@ const option = (id, kind, label, more) => ({
   note: null, hint: null, rows: [], amountCopy: null, pinned: null, pinnedCopy: null, pixCode: null, ...more,
 });
 const row = (label, value, display = value) => ({ label, display, copy: value });
-/** IBANs are shown in groups of four and copied without spaces. */
-const groupsOfFour = (s) => s.replace(/(.{4})(?=.)/g, '$1 ');
+/** IBANs and card numbers are shown in groups of four and copied without spaces. */
+const groupsOfFour = (s) => s.replace(/ /g, '').replace(/(.{4})(?=.)/g, '$1 ');
+/** A Polish account number as Polish banks print it: "61 1090 1014 0000 0712 1981 2874". */
+const nrbGrouped = (s) => {
+  const compact = s.replace(/ /g, '');
+  if (compact.length <= 2) return compact;
+  const rest = groupsOfFour(compact.slice(2));
+  return rest ? `${compact.slice(0, 2)} ${rest}` : compact.slice(0, 2);
+};
+/** How row 0 of a copy method is shown (PayoutRenderer.display). */
+const displayOf = (id, value) => (id === 'iban' || id === 'card' ? groupsOfFour(value) : id === 'nrb' ? nrbGrouped(value) : value);
 
-const renderEntry = (en, { amountMinor, currency, reference }) => {
+const renderEntry = (en, { amountMinor, currency, reference }, tr = ENGLISH) => {
+  const { t } = tr;
   const cur = upper(currency);
   const amt = linkAmountMinor(amountMinor, cur);
   const rowsOf = (fields) => fields.map((f) => row(f.label, f.value));
@@ -348,62 +397,64 @@ const renderEntry = (en, { amountMinor, currency, reference }) => {
     const demoted = en.cur != null && !en.cur.includes(cur);
     return option(en.id, 'copy', en.label, {
       demoted, rows: rowsOf(en.fields),
-      note: demoted ? reasonFor(en.label, null) : null,
-      hint: demoted ? null : TEXT.unknownHint,
+      note: demoted ? reasonFor(en.label, null, tr) : null,
+      hint: demoted ? null : t(TEXT.unknownHint),
       amountCopy: demoted ? null : amt,
     });
   }
 
   const spec = METHODS[en.id];
+  const label = t(spec.label);
   const ok = accepts(en.id, cur);
   const demoted = spec.demotes && !ok;
-  const reason = reasonFor(spec.label, spec.cur);
-  const numberRow = (value) => [row(spec.rowLabel, value)];
-  const rowLabelFor = (value) => (spec.rowLabelEmail && value.includes('@') ? spec.rowLabelEmail : spec.rowLabel);
+  const reason = reasonFor(label, spec.cur, tr);
+  const numberRow = (value) => [row(t(spec.rowLabel), value)];
+  const rowLabelFor = (value) => t(spec.rowLabelEmail && value.includes('@') ? spec.rowLabelEmail : spec.rowLabel);
 
   if (en.id === 'link') {
     return option(en.id, 'link', en.label, {
-      url: en.url, note: TEXT.pasted.replace('{host}', en.host), amountCopy: amt, pinned: spec.pinned,
+      url: en.url, capability: LINK_CAPABILITIES[en.host] ? t(LINK_CAPABILITIES[en.host]) : null,
+      note: fillText(t(TEXT.pasted), { host: en.host }), amountCopy: amt, pinned: t(spec.pinned),
     });
   }
   if (en.id === 'swish' && !ok) {
-    return option(en.id, 'copy', spec.label, {
-      demoted: true, note: reason, rows: numberRow(en.handle), pinned: TEXT.copyNumber, pinnedCopy: en.handle,
+    return option(en.id, 'copy', label, {
+      demoted: true, note: reason, rows: numberRow(en.handle), pinned: t(TEXT.copyNumber), pinnedCopy: en.handle,
     });
   }
   if (spec.kind === 'link') {
     const built = buildLink(en.id, en.handle, { amountMinor, currency: cur, reference });
     // PayPal on an uneven forint / yen / Taiwan dollar share opens without the amount: give it the Amount row.
     const amountRow = spec.amountRow || (en.id === 'paypal' && ok && !built.amountInUrl);
-    return option(en.id, 'link', spec.label, {
-      payWith: spec.payWith, capability: spec.capability, url: built.url, prefilled: built.prefilled, demoted,
-      note: demoted ? reason : built.prefilled ? TEXT.filled : TEXT.enter,
-      amountCopy: amountRow && !demoted ? amt : null, pinned: spec.pinned,
+    return option(en.id, 'link', label, {
+      payWith: t(spec.payWith), capability: spec.capability && t(spec.capability), url: built.url, prefilled: built.prefilled, demoted,
+      note: demoted ? reason : t(built.prefilled ? TEXT.filled : TEXT.enter),
+      amountCopy: amountRow && !demoted ? amt : null, pinned: t(spec.pinned),
     });
   }
   if (en.id === 'pix') {
     const rows = numberRow(en.key);
-    if (!ok) return option(en.id, 'copy', spec.label, { demoted: true, note: reason, rows, pinned: TEXT.copyKey, pinnedCopy: en.key });
+    if (!ok) return option(en.id, 'copy', label, { demoted: true, note: reason, rows, pinned: t(TEXT.copyKey), pinnedCopy: en.key });
     const code = pixCode(en.key, en.name, en.city, amountMinor);
     if (code == null) {
-      return option(en.id, 'copy', spec.label, { hint: TEXT.pixKeyHint, rows, amountCopy: amt, pinned: TEXT.copyKey, pinnedCopy: en.key });
+      return option(en.id, 'copy', label, { hint: t(TEXT.pixKeyHint), rows, amountCopy: amt, pinned: t(TEXT.copyKey), pinnedCopy: en.key });
     }
-    return option(en.id, 'pix', spec.label, { note: TEXT.pixNote, hint: spec.hint, rows, pinned: spec.pinned, pinnedCopy: code, pixCode: code });
+    return option(en.id, 'pix', label, { note: t(TEXT.pixNote), hint: t(spec.hint), rows, pinned: spec.pinned, pinnedCopy: code, pixCode: code });
   }
 
   // Copy methods: rows from the document, the identifier row named by the client.
   const rows = rowsOf(en.fields);
   if (spec.rowLabel) rows[0].label = rowLabelFor(rows[0].copy);
-  if (en.id === 'iban') rows[0].display = groupsOfFour(rows[0].copy);
-  if (en.id === 'bank') return option(en.id, 'copy', spec.label, { note: TEXT.bank, rows });
+  rows[0].display = displayOf(en.id, rows[0].copy);
+  if (en.id === 'bank') return option(en.id, 'copy', label, { note: t(TEXT.bank), rows });
   const email = spec.hintEmail != null && rows[0].copy.includes('@');
   const pinned = email ? spec.pinnedEmail : spec.pinned;
-  return option(en.id, 'copy', spec.label, {
+  return option(en.id, 'copy', label, {
     demoted, rows,
     note: demoted ? reason : null,
-    hint: demoted ? null : email ? spec.hintEmail : spec.hint,
+    hint: demoted ? null : t(email ? spec.hintEmail : spec.hint),
     amountCopy: spec.amountRow && !demoted ? amt : null,
-    pinned, pinnedCopy: pinned ? rows[0].copy : null,
+    pinned: pinned && t(pinned), pinnedCopy: pinned ? rows[0].copy : null,
   });
 };
 
@@ -424,24 +475,24 @@ export const legacyBankRows = (payment) => {
   return rows;
 };
 
-const readLegacy = (p, bill) => {
+const readLegacy = (p, bill, tr) => {
   const cur = upper(bill.currency);
   const links = [];
   LEGACY_LINK_ORDER.forEach((id) => {
     const spec = METHODS[id];
     const handle = linkHandle(id, legacyText(p, spec.legacyKey));
     if (handle == null) return;
-    const o = renderEntry(entry(id, 'link', true, spec.label, { handle }), bill);
+    const o = renderEntry(entry(id, 'link', true, spec.label, { handle }), bill, tr);
     // Nothing is ever demoted here: a link that cannot carry the currency just drops the amount.
     if (o.demoted) {
       o.demoted = false;
-      o.note = TEXT.enter;
+      o.note = tr.t(TEXT.enter);
       o.amountCopy = spec.amountRow ? linkAmountMinor(bill.amountMinor, cur) : null;
     }
     links.push(o);
   });
   const rows = legacyBankRows(p);
-  const bank = rows.length ? option('bank', 'copy', METHODS.bank.label, { note: TEXT.bank, rows }) : null;
+  const bank = rows.length ? option('bank', 'copy', tr.t(METHODS.bank.label), { note: tr.t(TEXT.bank), rows }) : null;
   const wanted = legacyText(p, 'defaultMethod').toLowerCase();
   if (wanted === 'bank' && bank) return [bank, ...links];
   const chosen = links.find((o) => o.id === wanted) || links[0];
@@ -456,17 +507,18 @@ const readLegacy = (p, bill) => {
  *    links follow in fixed order, bank details last.
  * → { path: 'methods' | 'legacy', primary: id | null, options } — options[0] is the primary
  * way to pay, the rest are "Other ways to pay". Texts keep {amount} / {payee} (see fillText).
+ * `tr` words it in the guest's language (default English, as the vectors read).
  */
-export const readPayment = (payment, { amountMinor = 0, currency, reference } = {}) => {
+export const readPayment = (payment, { amountMinor = 0, currency, reference, tr = ENGLISH } = {}) => {
   const p = isObject(payment) ? payment : {};
   const bill = { amountMinor, currency: upper(currency), reference };
   const entries = sanitiseMethods(p.methods);
   if (entries.length) {
-    const rendered = entries.map((en) => renderEntry(en, bill));
+    const rendered = entries.map((en) => renderEntry(en, bill, tr));
     const options = [...rendered.filter((o) => !o.demoted), ...rendered.filter((o) => o.demoted)];
     return { path: 'methods', primary: options[0].id, options };
   }
-  const options = readLegacy(p, bill);
+  const options = readLegacy(p, bill, tr);
   return { path: 'legacy', primary: options[0]?.id ?? null, options };
 };
 
@@ -524,11 +576,11 @@ export const settleAmount = (settle, amountMinor, billCurrency) => {
  * one: every link, Amount row, Pix code and demotion then follows the settle currency.
  * → readPayment's result plus `settle: { minor, cur } | null`.
  */
-export const readSettledPayment = (payment, { amountMinor = 0, currency, reference } = {}) => {
+export const readSettledPayment = (payment, { amountMinor = 0, currency, reference, tr = ENGLISH } = {}) => {
   const settled = settleAmount(readSettle(payment, currency), amountMinor, currency);
   const plan = settled
-    ? readPayment(payment, { amountMinor: settled.minor, currency: settled.cur, reference })
-    : readPayment(payment, { amountMinor, currency, reference });
+    ? readPayment(payment, { amountMinor: settled.minor, currency: settled.cur, reference, tr })
+    : readPayment(payment, { amountMinor, currency, reference, tr });
   return { settle: settled, ...plan };
 };
 
@@ -566,6 +618,7 @@ const logo = (name) => ({ type: 'logo', src: `logo-${name}.png` });
 const LOGO_IDS = [
   'paypal', 'venmo', 'cashapp', 'swish', 'interac', 'bizum', 'mbway', 'vipps', 'mobilepay',
   'twint', 'blik', 'wero', 'iris', 'yape', 'pix', 'breb',
+  'duitnow', 'tng', 'paynow', 'gopay', 'ovo', 'dana', 'shopeepay',
 ];
 /** A pasted link is drawn by its allow-listed host, never by anything the document says. */
 const HOST_LOGOS = {

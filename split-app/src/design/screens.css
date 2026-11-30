@@ -77,6 +77,40 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
 }
 .brand-name { margin-right: 2px; }
+/* The table's language pill (Language.jsx): glass capsule at the end of the top row. */
+.lang-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  max-width: 52%;
+  margin-left: auto;
+  padding: 0 13px;
+  border-radius: 999px;
+  color: var(--text);
+  font-size: var(--fs-subhead);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform var(--dur-snappy) var(--ease-snappy);
+}
+.lang-pill .icon { flex: none; color: var(--text-2); }
+.lang-pill-name { overflow: hidden; text-overflow: ellipsis; }
+.lang-pill:active { transform: scale(0.95); }
+.lang-pill:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* The native picker, invisible over the capsule: the whole pill is its tap target (44pt tall). */
+.lang-pill-select {
+  position: absolute;
+  inset: -4px 0;
+  width: 100%;
+  opacity: 0;
+  font-size: 16px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  z-index: 2;
+}
 .venue-row {
   display: flex;
   align-items: center;
@@ -494,7 +528,7 @@
 .bank-value { -webkit-user-select: all; user-select: all; }
 /* Copy-and-open methods (Zelle, Bizum, IBAN, Pix…): the same rows, plus one copy button. */
 /* Their values can be long (an IBAN, a Pix key, an email): wrap, never cut. */
-.wraps .bank-value { white-space: normal; overflow-wrap: anywhere; }
+.wraps .bank-value { white-space: normal; overflow-wrap: anywhere; text-wrap: balance; }
 .pay-sheet .pay-primary .section { margin-top: 12px; }
 .pay-copy-btn { margin-top: 12px; }
 .pay-primary.is-pix .pay-copy-btn { margin-top: 16px; }

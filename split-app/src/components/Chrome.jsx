@@ -10,6 +10,8 @@ import { Button, GlassIconButton } from './Glass.jsx';
 import { ArrowUpRight, CheckIcon, CloseIcon, StarIcon, WifiOffIcon } from './Icons.jsx';
 import { APP_STORE_URL } from '../lib/appStore.js';
 import { MakerNote } from './Feedback.jsx';
+import { LanguagePill } from './Language.jsx';
+import { t } from '../i18n/t.js';
 
 /** Soft accent wash at the top of the page; with a venue photo, a blurred, saturated
  *  pool of it behind the header (VenueBackdrop on iOS). */
@@ -29,7 +31,7 @@ export function Backdrop({ photo }) {
   );
 }
 
-export function Brand({ badge }) {
+export function Brand({ badge, pill = false }) {
   return (
     <div className="brand">
       <picture>
@@ -38,14 +40,15 @@ export function Brand({ badge }) {
       </picture>
       <span className="brand-name">OnlyBills</span>
       {badge}
+      {pill && <LanguagePill />}
     </div>
   );
 }
 
 export function LiveBadge({ phase }) {
-  if (phase === 'closed') return <span className="badge badge-done"><CheckIcon size={12} strokeWidth={3} />Settled</span>;
-  if (phase === 'expired') return <span className="badge badge-quiet">Closed</span>;
-  return <span className="badge badge-live"><span className="live-dot" />Live</span>;
+  if (phase === 'closed') return <span className="badge badge-done"><CheckIcon size={12} strokeWidth={3} />{t('Settled')}</span>;
+  if (phase === 'expired') return <span className="badge badge-quiet">{t('Closed')}</span>;
+  return <span className="badge badge-live"><span className="live-dot" />{t('Live')}</span>;
 }
 
 /** Thumb + large venue name + one quiet meta line. Observed so the compact bar knows
@@ -59,7 +62,7 @@ export function VenueHeader({ bill, badge, headerRef, extraMeta }) {
   if (!bill.rating && meta.length < 2 && bill.placeType && bill.placeType.length < 20) meta.push(bill.placeType);
   return (
     <header className="venue" ref={headerRef}>
-      <Brand badge={badge} />
+      <Brand badge={badge} pill />
       <div className="venue-row">
         <div className="venue-thumb">
           {bill.restaurantPhotoUrl && thumbOk ? (
@@ -143,7 +146,7 @@ export function StatusPill({ kind }) {
       <div className={`status-pill glass ${closing ? 'is-closing' : ''}`}
         onAnimationEnd={(e) => { if (e.target === e.currentTarget && closing) onExited(); }}>
         <WifiOffIcon size={15} />
-        {k === 'offline' ? 'Offline. Your taps will sync later' : 'Reconnecting…'}
+        {k === 'offline' ? t('Offline. Keep this open to sync your taps') : t('Reconnecting…')}
       </div>
     </div>,
     document.body,
@@ -160,12 +163,12 @@ export function Footer({ screen }) {
           <img src="app-icon-128.png" alt="" width="44" height="44" loading="lazy" />
         </picture>
         <span className="get-app-text">
-          <span className="get-app-title">Split your next bill</span>
-          <span className="get-app-sub">OnlyBills for iPhone</span>
+          <span className="get-app-title">{t('Split your next bill')}</span>
+          <span className="get-app-sub">{t('OnlyBills for iPhone')}</span>
         </span>
-        <span className="get-app-cta">Get <ArrowUpRight size={14} strokeWidth={2.4} /></span>
+        <span className="get-app-cta">{t('Get')} <ArrowUpRight size={14} strokeWidth={2.4} /></span>
       </a>
-      <p className="footer-note">Payments go straight to whoever paid the bill. OnlyBills never holds your money.</p>
+      <p className="footer-note">{t('Payments go straight to whoever paid the bill. OnlyBills never holds your money.')}</p>
       <MakerNote screen={screen} />
     </footer>
   );
@@ -191,7 +194,7 @@ export function StatePage({ art, title, body, action, secondary }) {
 
 export function LoadingPage() {
   return (
-    <main className="page is-loading" aria-busy="true" aria-label="Opening the bill">
+    <main className="page is-loading" aria-busy="true" aria-label={t('Opening the bill')}>
       <Backdrop />
       <div className="venue">
         <div className="brand"><span className="sk sk-icon" /><span className="sk sk-line" style={{ width: 84 }} /></div>
@@ -211,7 +214,7 @@ export function LoadingPage() {
           ))}
         </div>
       </div>
-      <p className="sr-only">Opening the bill…</p>
+      <p className="sr-only">{t('Opening the bill')}</p>
     </main>
   );
 }
@@ -233,7 +236,7 @@ export function ImageViewer({ url, alt, onClose }) {
     <div className={`viewer ${closing ? 'is-closing' : ''}`} role="dialog" aria-modal="true" aria-label={alt}
       onClick={onClose} onAnimationEnd={(e) => { if (e.target === e.currentTarget && closing) onExited(); }}>
       <img src={url || last} alt={alt} onClick={(e) => e.stopPropagation()} referrerPolicy="no-referrer" />
-      <GlassIconButton label="Close" className="viewer-close" onClick={onClose} autoFocus>
+      <GlassIconButton label={t('Close')} className="viewer-close" onClick={onClose} autoFocus>
         <CloseIcon size={18} strokeWidth={2.6} />
       </GlassIconButton>
     </div>,

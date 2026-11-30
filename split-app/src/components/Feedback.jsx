@@ -6,6 +6,7 @@ import { feedbackDoc, MAX_CONTACT, MAX_MESSAGE } from '../lib/feedback.js';
 import { Sheet } from './Sheet.jsx';
 import { Button } from './Glass.jsx';
 import { CodeIcon } from './Icons.jsx';
+import { t } from '../i18n/t.js';
 
 /** Kyle's round photo. */
 function MakerAvatar({ size = 56 }) {
@@ -19,7 +20,7 @@ export function MakerNote({ screen }) {
     <>
       <button type="button" className="maker-line" onClick={() => setOpen(true)}>
         <CodeIcon size={13} strokeWidth={2.6} />
-        <span>Made by Kyle</span>
+        <span>{t('Made by Kyle')}</span>
       </button>
       <FeedbackSheet open={open} onClose={() => setOpen(false)} screen={screen} />
     </>
@@ -55,33 +56,33 @@ function FeedbackSheet({ open, onClose, screen }) {
   return (
     <Sheet open={open} onClose={close} className="feedback-sheet"
       footer={sent
-        ? <Button tone="accent" onClick={close}>Done</Button>
+        ? <Button tone="accent" onClick={close}>{t('Done')}</Button>
         : <Button tone="accent" type="submit" form="feedback-form" disabled={!message.trim() || state === 'sending'}>
-            {state === 'sending' ? 'Sending…' : 'Send to Kyle'}
+            {state === 'sending' ? t('Sending…') : t('Send to Kyle')}
           </Button>}>
       {sent ? (
         <div className="feedback-thanks" role="status">
           <MakerAvatar size={80} />
-          <h2>got it, thanks!</h2>
-          <p>{contact.trim() ? 'i’ll get back to you soon!' : 'i really appreciate you taking the time to share your thoughts.'}</p>
+          <h2>{t('got it, thanks!')}</h2>
+          <p>{contact.trim() ? t('i’ll get back to you soon!') : t('i really appreciate you taking the time to share your thoughts.')}</p>
         </div>
       ) : (
         <form id="feedback-form" className="feedback-form" onSubmit={send}>
-          <img className="maker-hero" src="maker-hero.jpg" alt="Kyle at Marina Bay, Singapore" width="944" height="1300" />
+          <img className="maker-hero" src="maker-hero.jpg" alt={t('Kyle at Marina Bay, Singapore')} width="944" height="1300" />
           <div className="maker-intro">
             <div>
-              <h2>hey there!</h2>
-              <p>i’m kyle, a student at bath - onlybills is a little project of mine. any feedback really helps!</p>
+              <h2>{t('hey there!')}</h2>
+              <p>{t('i’m kyle, a student at bath - onlybills is a little project of mine. any feedback really helps!')}</p>
             </div>
           </div>
-          <label className="sr-only" htmlFor="feedback-message">Your message</label>
+          <label className="sr-only" htmlFor="feedback-message">{t('Your message')}</label>
           <textarea id="feedback-message" className="field feedback-message" rows={5} maxLength={MAX_MESSAGE}
-            placeholder="your message..." value={message} onChange={(e) => setMessage(e.target.value)} />
-          <label className="sr-only" htmlFor="feedback-contact">email or number (optional)</label>
+            placeholder={t('your message...')} value={message} onChange={(e) => setMessage(e.target.value)} />
+          <label className="sr-only" htmlFor="feedback-contact">{t('email or number (optional)')}</label>
           <input id="feedback-contact" className="field" type="text" inputMode="email" autoComplete="email" maxLength={MAX_CONTACT}
-            placeholder="email or number (optional)" value={contact} onChange={(e) => setContact(e.target.value)} />
-          <p className="feedback-hint">it’s private, only i see it</p>
-          {state === 'failed' && <p className="feedback-error" role="alert">Couldn’t send that. Check your connection and try again.</p>}
+            placeholder={t('email or number (optional)')} value={contact} onChange={(e) => setContact(e.target.value)} />
+          <p className="feedback-hint">{t('it’s private, only i see it')}</p>
+          {state === 'failed' && <p className="feedback-error" role="alert">{t('Couldn’t send that. Check your connection and try again.')}</p>}
         </form>
       )}
     </Sheet>
