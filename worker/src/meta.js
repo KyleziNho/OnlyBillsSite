@@ -5,8 +5,12 @@
 // A per-person link (`&p=<gid>`) shows that person's share, worked out by the guest page's
 // own money engine (split-app/src/lib, bundled by wrangler) so the preview and the page
 // always agree to the penny.
+//
+// The text is in the host's language: the link's `&l=` (the app adds the host's app
+// language), else the table doc's `lang`, else English (i18n.js, money.js).
 import { liveTotals, normalizeLive, personFromLink, GUEST_ID_PATTERN } from '../../split-app/src/lib/bill.js';
-import { formatMoney } from '../../split-app/src/lib/format.js';
+import { LANGUAGES, resolveLanguage, t } from './i18n.js';
+import { formatPreviewMoney } from './money.js';
 
 /** Table ids the app makes (Firestore auto ids, live table ids). Anything else: no lookup. */
 export const ID_PATTERN = /^[A-Za-z0-9_-]{6,64}$/;
@@ -30,6 +34,11 @@ export function personId(url) {
   return p && GUEST_ID_PATTERN.test(p) ? p : null;
 }
 
+/** The host's language from `&l=` ("uk", "zh-Hans", "en-x-singlish"), or null when absent or not one we ship. */
+export function languageParam(url) {
+  return resolveLanguage(url.searchParams.get('l'));
+}
+
 /** The link's revision (`&r=<n>`, added by the app after edits to bust preview caches). */
 export function revision(url) {
   const r = url.searchParams.get('r');
@@ -37,15 +46,16 @@ export function revision(url) {
 }
 
 /**
- * The link's own address for og:url: https://onlybills.app/split/?id=<id>, plus `&p=` and
- * `&r=` when the link had them, with every other parameter dropped (WhatsApp needs og:url
+ * The link's own address for og:url: https://onlybills.app/split/?id=<id>, plus `&p=`,
+ * `&r=` and `&l=` when the link had them, with every other parameter dropped (WhatsApp needs og:url
  * for a rich preview, and a per-table, per-person URL means each gets its own cached
  * preview). Values are percent-encoded; callers escape it again for the HTML attribute.
  */
-export function canonicalUrl(id, p = null, r = null) {
+export function canonicalUrl(id, p = null, r = null, l = null) {
   let url = `https://onlybills.app/split/?id=${encodeURIComponent(id)}`;
   if (p) url += `&p=${encodeURIComponent(p)}`;
   if (r) url += `&r=${encodeURIComponent(r)}`;
+  if (l) url += `&l=${encodeURIComponent(l)}`;
   return url;
 }
 
@@ -53,11 +63,14 @@ export function canonicalUrl(id, p = null, r = null) {
 const BASE_FIELDS = ['storeName', 'restaurantPhotoUrl', 'status', 'locked'];
 const PERSON_FIELDS = ['currency', 'items', 'charges', 'guests'];
 
-/** The Firestore REST URL for just the fields the preview needs. */
-export function firestoreUrl(id, { projectId, apiKey, person = null }) {
+/**
+ * The Firestore REST URL for just the fields the preview needs. `lang` also reads the
+ * host's language from the doc (only needed when the link has no `&l=`).
+ */
+export function firestoreUrl(id, { projectId, apiKey, person = null, lang = false }) {
   const base = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/sharedReceipts/${encodeURIComponent(id)}`;
   const params = new URLSearchParams();
-  [...BASE_FIELDS, ...(person ? PERSON_FIELDS : [])].forEach((f) => params.append('mask.fieldPaths', f));
+  [...BASE_FIELDS, ...(person ? PERSON_FIELDS : []), ...(lang ? ['lang'] : [])].forEach((f) => params.append('mask.fieldPaths', f));
   params.append('key', apiKey);
   return `${base}?${params}`;
 }
@@ -105,10 +118,10 @@ export function cleanVenue(raw) {
   return name.length > 60 ? `${name.slice(0, 59).trimEnd()}…` : name;
 }
 
-/** "<Venue> · <tail>", or just the tail without a venue. */
+/** "<Venue> · <tail>", or just the tail without a venue (the same in every language). */
 const titled = (venue, tail) => (venue ? `${venue} · ${tail}` : tail);
 
-/** The person's share as the guest page shows it, or null when the link doesn't name a guest. */
+/** The person's share (amount, currency) and the host's name, or null when the link doesn't name a guest. */
 function shareFor(data, p) {
   if (!p) return null;
   try {
@@ -117,7 +130,7 @@ function shareFor(data, p) {
     if (!guest) return null;
     const host = bill.guests.find((g) => g.isHost);
     const hostName = host && host.name !== 'Guest' ? host.name : null;
-    return { amount: formatMoney(liveTotals(bill).totalFor(guest.id), bill.currency), hostName };
+    return { amount: liveTotals(bill).totalFor(guest.id), currency: bill.currency, hostName };
   } catch {
     return null;
   }
@@ -125,38 +138,37 @@ function shareFor(data, p) {
 
 /**
  * The preview for a Firestore REST document (`{ fields: { storeName: { stringValue } … } }`),
- * for the person `p` names when it's a per-person link. Null means "leave the page's own
- * tags alone".
+ * for the person `p` names when it's a per-person link, in the language `l` names (the
+ * link's), else the doc's `lang`, else English. Null means "leave the page's own tags alone".
  *  - per person:          "<Venue> · Your share £4.38" ("Your share £4.38" without a venue)
  *  - assigned, no person: "<Venue> · Find your share"
  *  - live table:          "<Venue> · Tap what you had" (unchanged)
+ * In another language it also carries `lang` (the shipped code), `htmlLang` and `ogLocale`;
+ * an English preview is exactly what it was before languages.
  */
-export function previewFor(doc, p = null) {
+export function previewFor(doc, p = null, l = null) {
   const data = fromRest(doc?.fields);
+  const lang = resolveLanguage(l) || resolveLanguage(data.lang) || 'en';
   const venue = cleanVenue(data.storeName);
   const photo = trustedPhoto(data.restaurantPhotoUrl);
   const image = { image: photo, imageAlt: venue || null };   // null keeps the page's own image (the app icon)
+  const locale = lang === 'en' ? {} : { lang, htmlLang: LANGUAGES[lang].html, ogLocale: LANGUAGES[lang].og };
+  const made = (tail, description) => ({ title: titled(venue, tail), description, ...image, ...locale });
 
   const share = shareFor(data, p);
   if (share) {
-    return {
-      title: titled(venue, `Your share ${share.amount}`),
-      description: `See what you had and pay ${share.hostName || 'your share'}. No app needed.`,
-      ...image,
-    };
+    const amount = formatPreviewMoney(share.amount, share.currency, lang);
+    return made(
+      t(lang, 'Your share %@', amount),
+      share.hostName
+        ? t(lang, 'See what you had and pay %@. No app needed.', share.hostName)
+        : t(lang, 'See what you had and pay your share. No app needed.'),
+    );
   }
 
   if (!venue && !photo) return null;
   if (data.status === 'assigned' && data.locked !== true) {
-    return {
-      title: titled(venue, 'Find your share'),
-      description: 'Find your name and pay your share. No app needed.',
-      ...image,
-    };
+    return made(t(lang, 'Find your share'), t(lang, 'Find your name and pay your share. No app needed.'));
   }
-  return {
-    title: titled(venue, 'Tap what you had'),
-    description: 'Tap what you had and pay your share. No app needed.',
-    ...image,
-  };
+  return made(t(lang, 'Tap what you had'), t(lang, 'Tap what you had and pay your share. No app needed.'));
 }

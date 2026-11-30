@@ -5,6 +5,7 @@
   "scripts": {
     "test": "node --test test/",
     "dev": "npx wrangler@4.20.0 dev --var ORIGIN:https://onlybills.app",
-    "deploy": "npx wrangler@4.20.0 deploy"
+    "deploy": "npx wrangler@4.20.0 deploy",
+    "i18n": "node scripts/i18n.mjs"
   }
 }

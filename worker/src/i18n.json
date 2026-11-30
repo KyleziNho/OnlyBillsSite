@@ -1,0 +1,66 @@
+{
+  "Find your name and pay your share. No app needed.": {
+    "uk": "Знайди своє ім’я й оплати свою частку. Застосунок не потрібен.",
+    "pl": "Znajdź swoje imię i zapłać swoją część. Bez instalowania aplikacji.",
+    "de": "Suche deinen Namen und zahle deinen Anteil. Ohne App.",
+    "fr": "Trouve ton nom et paie ta part. Aucune app à installer.",
+    "ms": "Cari nama anda dan bayar bahagian anda. Tidak perlu app.",
+    "id": "Cari namamu dan bayar bagianmu. Tanpa aplikasi.",
+    "zh-Hans": "找到你的名字，然后支付你的份额。无需下载 App。"
+  },
+  "Find your share": {
+    "uk": "Знайди свою частку",
+    "pl": "Znajdź swoją część",
+    "de": "Finde deinen Anteil",
+    "fr": "Trouve ta part",
+    "ms": "Cari bahagian anda",
+    "id": "Cari bagianmu",
+    "zh-Hans": "找到你的份额"
+  },
+  "See what you had and pay %@. No app needed.": {
+    "uk": "Переглянь своє замовлення й поверни гроші: %@. Застосунок не потрібен.",
+    "pl": "Zobacz swoje zamówienie i oddaj pieniądze: %@. Bez instalowania aplikacji.",
+    "de": "Sieh nach, was du hattest, und zahle deinen Anteil an %@. Ohne App.",
+    "fr": "Regarde ce que tu as pris et rembourse %@. Aucune app à installer.",
+    "ms": "Lihat pesanan anda dan bayar balik kepada %@. Tidak perlu app.",
+    "id": "Lihat yang kamu pesan dan bayar ke %@. Tanpa aplikasi.",
+    "zh-Hans": "看看你点了什么，然后付给 %@。无需下载 App。"
+  },
+  "See what you had and pay your share. No app needed.": {
+    "uk": "Переглянь своє замовлення й оплати свою частку. Застосунок не потрібен.",
+    "pl": "Zobacz swoje zamówienie i zapłać swoją część. Bez instalowania aplikacji.",
+    "de": "Sieh nach, was du hattest, und zahle deinen Anteil. Ohne App.",
+    "fr": "Regarde ce que tu as pris et paie ta part. Aucune app à installer.",
+    "ms": "Lihat pesanan anda dan bayar bahagian anda. Tidak perlu app.",
+    "id": "Lihat yang kamu pesan dan bayar bagianmu. Tanpa aplikasi.",
+    "zh-Hans": "看看你点了什么，然后支付你的份额。无需下载 App。"
+  },
+  "Tap what you had": {
+    "uk": "Познач своє",
+    "pl": "Zaznacz swoje",
+    "de": "Tippe an, was du hattest",
+    "fr": "Touche ce que tu as pris",
+    "ms": "Ketik pesanan anda",
+    "id": "Ketuk yang kamu pesan",
+    "zh-Hans": "选出你点的",
+    "en-x-singlish": "Chope what you had"
+  },
+  "Tap what you had and pay your share. No app needed.": {
+    "uk": "Познач своє й оплати свою частку. Застосунок не потрібен.",
+    "pl": "Zaznacz swoje i zapłać swoją część. Bez instalowania aplikacji.",
+    "de": "Tippe an, was du hattest, und zahle deinen Anteil. Ohne App.",
+    "fr": "Touche ce que tu as pris et paie ta part. Aucune app à installer.",
+    "ms": "Ketik pesanan anda dan bayar bahagian anda. Tidak perlu app.",
+    "id": "Ketuk yang kamu pesan dan bayar bagianmu. Tanpa aplikasi.",
+    "zh-Hans": "选出你点的，然后支付你的份额。无需下载 App。"
+  },
+  "Your share %@": {
+    "uk": "Твоя частка: %@",
+    "pl": "Twoja część: %@",
+    "de": "Dein Anteil: %@",
+    "fr": "Ta part : %@",
+    "ms": "Bahagian anda %@",
+    "id": "Bagianmu %@",
+    "zh-Hans": "你应付 %@"
+  }
+}

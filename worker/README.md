@@ -26,6 +26,56 @@ bill, so iMessage builds a fresh preview). For those:
 - `og:url` keeps `p` and `r` and drops everything else.
 - An unknown `p`, or the host's own id, previews as the table.
 
+## Languages (app 2.4): previews in the host's language
+
+The app ships English, Українська (`uk`), Polski (`pl`), Deutsch (`de`), Français (`fr`),
+Bahasa Melayu (`ms`), Bahasa Indonesia (`id`), 简体中文 (`zh-Hans`) and Singlish
+(`en-x-singlish`). Every link it makes for a table carries the host's app language as `&l=`,
+and the table doc has `lang` (app repo `docs/LOCALIZATION.md`, "Host → guest"). The preview
+is written in the **host's** language: the link's `l`, else the doc's `lang`, else English.
+Codes are read like the app's `AppLanguage.shipped` ("uk-UA" → uk, any Chinese → zh-Hans,
+an unknown `-x-` overlay → English); anything we don't ship falls through.
+
+| Language | Per-person title | Live table title |
+|---|---|---|
+| en | `Dishoom · Your share £12.32` | `Dishoom · Tap what you had` |
+| uk | `Dishoom · Твоя частка: 12,32 £` | `Dishoom · Познач своє` |
+| pl | `Dishoom · Twoja część: 12,32 zł` | `Dishoom · Zaznacz swoje` |
+| de | `Dishoom · Dein Anteil: 12,32 €` | `Dishoom · Tippe an, was du hattest` |
+| fr | `Dishoom · Ta part : 12,32 €` | `Dishoom · Touche ce que tu as pris` |
+| ms | `Dishoom · Bahagian anda RM 12.32` | `Dishoom · Ketik pesanan anda` |
+| id | `Dishoom · Bagianmu Rp 13` | `Dishoom · Ketuk yang kamu pesan` |
+| zh-Hans | `Dishoom · 你应付 S$12.32` | `Dishoom · 选出你点的` |
+| en-x-singlish | `Dishoom · Your share S$12.32` | `Dishoom · Chope what you had` |
+
+(Each in a currency a host there would use; descriptions and the assigned-table state are
+translated too, see `test/meta.test.mjs` `LANGUAGE_CASES`.)
+
+- **Strings:** `src/i18n.json`, keyed by the English, built by `npm run i18n [-- <app repo>]`
+  (`scripts/i18n.mjs`; default app repo `~/Desktop/Projects/Apps/OnlyBills/SplitSwift`).
+  Strings the app's String Catalogs have (the Clip's first, then the app's; Singlish from
+  `Singlish.json`) are copied from them, listed in `CATALOG` in the script; the rest are in
+  `l10n/preview-strings.json`, written per the app's glossaries (`Tools/l10n/glossary/`):
+  names never inflected (after a colon, as the subject, or after a preposition that leaves
+  them alone), no gendered forms, no dashes. The script fails if a hand-written string turns
+  up in a catalog (move it to `CATALOG`) or a placeholder doesn't match. A string missing
+  in a language is the English. No preview string has a count, so there are no plurals yet.
+- **Money** (`src/money.js`): the app's rule (`AppLanguage.locale(base:currency:)`,
+  `Money.currencyString`) for a reader whose country the preview can't know, so the
+  language's home region stands in for the phone's: uk-UA, pl-PL, de-DE, fr-FR, ms-MY, id-ID,
+  zh-Hans-CN; Singlish en-SG. A currency with one home region where the language is written
+  takes that region's style (CHF → de-CH "CHF 1’250.00", SGD → zh-SG / ms-SG, MYR, IDR "Rp 192.912",
+  CNY); GBP/EUR/PLN/UAH keep their own sign ("12,95 £"); a shared "$" borrowed from the
+  currency's home is told apart ("S$12.95" in Chinese, Malay and Singlish). Amounts are
+  rounded by the page's engine first. **English is unchanged** (the page's `formatMoney`).
+  The guest page ports the same rule (`split-app/src/lib/money.js`); keep them in step.
+- **Head:** besides the title and descriptions, a non-English preview sets `<html lang>`
+  (`uk`, `zh-Hans`, `en-SG` …) and adds `og:locale` (`uk_UA`, `zh_CN` …). English previews
+  leave both alone, as before. The image alt is the venue name (never translated).
+- **Lookup and cache:** a link without `l` also reads the doc's `lang` field; with `l` it
+  doesn't. The edge cache key is `v3/<id>/<l or ->` (was `v2/<id>`). `og:url` keeps `l`.
+- **Old links and old tables** (no `l`, no `lang`) preview exactly as before in English.
+
 ## What it changes (and what it doesn't)
 
 - Runs only on `onlybills.app/split*`. Everything else (the privacy page, the App Clip's
@@ -76,6 +126,9 @@ From `worker/` on the branch that has this change:
    venue title. `curl -s 'https://onlybills.app/split/?demo=2' | grep -c og:url` should print 0.
    For a request doc from app 2.2, `curl -s 'https://onlybills.app/split/?id=<id>&p=<gid>' | grep -o '<meta property="og:title" content="[^"]*"'`
    should show `<Venue> · Your share £x` matching the page, and `og:url` should keep `&p=`.
+   Languages: `curl -s 'https://onlybills.app/split/?id=<id>&l=uk&x=2' | grep -o -E '<html[^>]*>|<meta property="og:(title|locale)" content="[^"]*"'`
+   should show `<html lang="uk">`, a Ukrainian title and `og:locale` `uk_UA`; the same link
+   without `&l=` and with `&l=en` should look as before.
 5. Send a fresh table link in WhatsApp (and iMessage) and check the preview.
 
 Roll back: `npx wrangler@4.20.0 rollback` (or Cloudflare dashboard → Workers →
@@ -108,7 +161,8 @@ Notes:
 
 ## Tests
 
-`npm test` (Node 20): the preview rules in `src/meta.js` (which links, ids, trusted photos,
-names, fallbacks, the og:url, per-person shares, assigned tables, `fromRest`), and that
-`split/index.html` has no static `og:url`. Check the bundle (the split-app imports) with
+`npm test` (Node 20, no dependencies to install): the preview rules in `src/meta.js` (which
+links, ids, trusted photos, names, fallbacks, the og:url, per-person shares, assigned tables,
+`fromRest`), every state in every language (from `l` and from the doc's `lang`), the money
+rule (`src/money.js`), `src/i18n.json` complete, and that `split/index.html` has no static `og:url`. Check the bundle (the split-app imports) with
 `npx wrangler@4.20.0 deploy --dry-run --outdir /tmp/ob-worker`.
