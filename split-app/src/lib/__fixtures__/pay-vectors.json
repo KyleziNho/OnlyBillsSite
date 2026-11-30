@@ -600,6 +600,234 @@
    "input": "details",
    "legacyKey": null,
    "linkPrefix": null
+  },
+  {
+   "id": "card",
+   "label": "Card transfer",
+   "kind": "copy",
+   "cur": [
+    "UAH"
+   ],
+   "notCur": null,
+   "demotes": true,
+   "prefillVerified": null,
+   "payWith": "Card transfer",
+   "capability": null,
+   "hint": "Copy the card number, then send a card transfer from your bank app.",
+   "hintEmail": null,
+   "pinned": "Copy card number",
+   "pinnedEmail": null,
+   "amountRow": true,
+   "rowLabel": "Card number",
+   "rowLabelEmail": null,
+   "input": "card",
+   "legacyKey": null,
+   "linkPrefix": null
+  },
+  {
+   "id": "nrb",
+   "label": "Bank account",
+   "kind": "copy",
+   "cur": [
+    "PLN"
+   ],
+   "notCur": null,
+   "demotes": true,
+   "prefillVerified": null,
+   "payWith": "Bank account",
+   "capability": null,
+   "hint": "Copy each line into a new transfer in your bank app.",
+   "hintEmail": null,
+   "pinned": "Copy account number",
+   "pinnedEmail": null,
+   "amountRow": true,
+   "rowLabel": "Account number",
+   "rowLabelEmail": null,
+   "input": "nrb",
+   "legacyKey": null,
+   "linkPrefix": null
+  },
+  {
+   "id": "duitnow",
+   "label": "DuitNow",
+   "kind": "copy",
+   "cur": [
+    "MYR"
+   ],
+   "notCur": null,
+   "demotes": true,
+   "prefillVerified": null,
+   "payWith": "DuitNow",
+   "capability": null,
+   "hint": "Copy the number, then send with DuitNow from your bank or e-wallet app.",
+   "hintEmail": null,
+   "pinned": "Copy number",
+   "pinnedEmail": null,
+   "amountRow": true,
+   "rowLabel": "Phone",
+   "rowLabelEmail": null,
+   "input": "phone",
+   "legacyKey": null,
+   "linkPrefix": null
+  },
+  {
+   "id": "tng",
+   "label": "Touch 'n Go eWallet",
+   "kind": "copy",
+   "cur": [
+    "MYR"
+   ],
+   "notCur": null,
+   "demotes": true,
+   "prefillVerified": null,
+   "payWith": "Touch 'n Go eWallet",
+   "capability": null,
+   "hint": "Copy the number, then transfer with Touch 'n Go eWallet.",
+   "hintEmail": null,
+   "pinned": "Copy number",
+   "pinnedEmail": null,
+   "amountRow": true,
+   "rowLabel": "Phone",
+   "rowLabelEmail": null,
+   "input": "phone",
+   "legacyKey": null,
+   "linkPrefix": null
+  },
+  {
+   "id": "paynow",
+   "label": "PayNow",
+   "kind": "copy",
+   "cur": [
+    "SGD"
+   ],
+   "notCur": null,
+   "demotes": true,
+   "prefillVerified": null,
+   "payWith": "PayNow",
+   "capability": null,
+   "hint": "Copy the number, then send with PayNow from your bank app or PayLah!",
+   "hintEmail": null,
+   "pinned": "Copy number",
+   "pinnedEmail": null,
+   "amountRow": true,
+   "rowLabel": "Phone",
+   "rowLabelEmail": null,
+   "input": "phone",
+   "legacyKey": null,
+   "linkPrefix": null
+  },
+  {
+   "id": "gopay",
+   "label": "GoPay",
+   "kind": "copy",
+   "cur": [
+    "IDR"
+   ],
+   "notCur": null,
+   "demotes": true,
+   "prefillVerified": null,
+   "payWith": "GoPay",
+   "capability": null,
+   "hint": "Copy the number, then send with GoPay.",
+   "hintEmail": null,
+   "pinned": "Copy number",
+   "pinnedEmail": null,
+   "amountRow": true,
+   "rowLabel": "Phone",
+   "rowLabelEmail": null,
+   "input": "phone",
+   "legacyKey": null,
+   "linkPrefix": null
+  },
+  {
+   "id": "ovo",
+   "label": "OVO",
+   "kind": "copy",
+   "cur": [
+    "IDR"
+   ],
+   "notCur": null,
+   "demotes": true,
+   "prefillVerified": null,
+   "payWith": "OVO",
+   "capability": null,
+   "hint": "Copy the number, then send with OVO.",
+   "hintEmail": null,
+   "pinned": "Copy number",
+   "pinnedEmail": null,
+   "amountRow": true,
+   "rowLabel": "Phone",
+   "rowLabelEmail": null,
+   "input": "phone",
+   "legacyKey": null,
+   "linkPrefix": null
+  },
+  {
+   "id": "dana",
+   "label": "DANA",
+   "kind": "copy",
+   "cur": [
+    "IDR"
+   ],
+   "notCur": null,
+   "demotes": true,
+   "prefillVerified": null,
+   "payWith": "DANA",
+   "capability": null,
+   "hint": "Copy the number, then send with DANA.",
+   "hintEmail": null,
+   "pinned": "Copy number",
+   "pinnedEmail": null,
+   "amountRow": true,
+   "rowLabel": "Phone",
+   "rowLabelEmail": null,
+   "input": "phone",
+   "legacyKey": null,
+   "linkPrefix": null
+  },
+  {
+   "id": "shopeepay",
+   "label": "ShopeePay",
+   "kind": "copy",
+   "cur": [
+    "IDR"
+   ],
+   "notCur": null,
+   "demotes": true,
+   "prefillVerified": null,
+   "payWith": "ShopeePay",
+   "capability": null,
+   "hint": "Copy the number, then send with ShopeePay.",
+   "hintEmail": null,
+   "pinned": "Copy number",
+   "pinnedEmail": null,
+   "amountRow": true,
+   "rowLabel": "Phone",
+   "rowLabelEmail": null,
+   "input": "phone",
+   "legacyKey": null,
+   "linkPrefix": null
+  },
+  {
+   "id": "account",
+   "label": "Bank account",
+   "kind": "copy",
+   "cur": null,
+   "notCur": null,
+   "demotes": false,
+   "prefillVerified": null,
+   "payWith": "Bank account",
+   "capability": null,
+   "hint": "Copy the account number, pick the bank, then send from your bank app.",
+   "hintEmail": null,
+   "pinned": "Copy account number",
+   "pinnedEmail": null,
+   "amountRow": true,
+   "rowLabel": "Account number",
+   "rowLabelEmail": null,
+   "input": "account",
+   "legacyKey": null,
+   "linkPrefix": null
   }
  ],
  "text": {
@@ -637,7 +865,11 @@
   "ARS": "Argentine pesos",
   "MXN": "Mexican pesos",
   "COP": "Colombian pesos",
-  "PEN": "Peruvian soles"
+  "PEN": "Peruvian soles",
+  "UAH": "hryvnias",
+  "MYR": "ringgit",
+  "SGD": "Singapore dollars",
+  "IDR": "rupiah"
  },
  "limits": {
   "methods": 8,
@@ -2199,6 +2431,26 @@
     "input": "DE00370400440532013000",
     "expect": null,
     "display": null
+   },
+   {
+    "input": "UA213223130000026007233566001",
+    "expect": "UA213223130000026007233566001",
+    "display": "UA21 3223 1300 0002 6007 2335 6600 1"
+   },
+   {
+    "input": "ua21 3223 1300 0002 6007 2335 6600 1",
+    "expect": "UA213223130000026007233566001",
+    "display": "UA21 3223 1300 0002 6007 2335 6600 1"
+   },
+   {
+    "input": "UA21322313000002600723356600",
+    "expect": null,
+    "display": null
+   },
+   {
+    "input": "UA213223130000026007233566002",
+    "expect": null,
+    "display": null
    }
   ],
   "ibanLengths": {
@@ -2238,6 +2490,7 @@
    "SI": 19,
    "SK": 24,
    "SM": 27,
+   "UA": 29,
    "VA": 22
   },
   "clabe": [
@@ -3090,6 +3343,83 @@
     "e164": "+34612345678",
     "country": "ES",
     "scheme": "bizum"
+   },
+   {
+    "input": "012-345 6789",
+    "region": "MY",
+    "e164": "+60123456789",
+    "country": "MY",
+    "scheme": "duitnow"
+   },
+   {
+    "input": "+60 12-345 6789",
+    "region": "MY",
+    "e164": "+60123456789",
+    "country": "MY",
+    "scheme": "duitnow"
+   },
+   {
+    "input": "011-2345 6789",
+    "region": "MY",
+    "e164": "+601123456789",
+    "country": "MY",
+    "scheme": "duitnow"
+   },
+   {
+    "input": "03-2345 6789",
+    "region": "MY",
+    "e164": "+60323456789",
+    "country": null,
+    "scheme": null
+   },
+   {
+    "input": "8123 4567",
+    "region": "SG",
+    "e164": "+6581234567",
+    "country": "SG",
+    "scheme": "paynow"
+   },
+   {
+    "input": "+65 9123 4567",
+    "region": "SG",
+    "e164": "+6591234567",
+    "country": "SG",
+    "scheme": "paynow"
+   },
+   {
+    "input": "6123 4567",
+    "region": "SG",
+    "e164": "+6561234567",
+    "country": null,
+    "scheme": null
+   },
+   {
+    "input": "0812-3456-7890",
+    "region": "ID",
+    "e164": "+6281234567890",
+    "country": "ID",
+    "scheme": "gopay"
+   },
+   {
+    "input": "+62 812 3456 7890",
+    "region": "ID",
+    "e164": "+6281234567890",
+    "country": "ID",
+    "scheme": "gopay"
+   },
+   {
+    "input": "0857 1234 567",
+    "region": "ID",
+    "e164": "+628571234567",
+    "country": "ID",
+    "scheme": "gopay"
+   },
+   {
+    "input": "021 2345 6789",
+    "region": "ID",
+    "e164": "+622123456789",
+    "country": null,
+    "scheme": null
    }
   ],
   "phoneRegions": {
@@ -3167,6 +3497,18 @@
    },
    "GB": {
     "code": "44",
+    "trunk": "0"
+   },
+   "MY": {
+    "code": "60",
+    "trunk": "0"
+   },
+   "SG": {
+    "code": "65",
+    "trunk": null
+   },
+   "ID": {
+    "code": "62",
     "trunk": "0"
    }
   },
@@ -3255,6 +3597,30 @@
     "country": "CO",
     "pattern": "^\\+573[0-9]{9}$",
     "scheme": null
+   },
+   {
+    "country": "MY",
+    "pattern": "^\\+601[0-9]{8,9}$",
+    "scheme": "duitnow",
+    "also": [
+     "tng"
+    ]
+   },
+   {
+    "country": "SG",
+    "pattern": "^\\+65[89][0-9]{7}$",
+    "scheme": "paynow",
+    "also": []
+   },
+   {
+    "country": "ID",
+    "pattern": "^\\+628[1-9][0-9]{7,10}$",
+    "scheme": "gopay",
+    "also": [
+     "ovo",
+     "dana",
+     "shopeepay"
+    ]
    }
   ],
   "phoneOrEmail": [
@@ -3807,6 +4173,198 @@
     "allowed": false,
     "host": null,
     "label": null
+   },
+   {
+    "url": "https://www.privat24.ua/send/00b59",
+    "allowed": true,
+    "host": "privat24.ua",
+    "label": "Privat24"
+   },
+   {
+    "url": "https://privat24.ua/send/00b59",
+    "allowed": true,
+    "host": "privat24.ua",
+    "label": "Privat24"
+   },
+   {
+    "url": "https://www.privat24.ua/send/",
+    "allowed": false,
+    "host": null,
+    "label": null
+   },
+   {
+    "url": "https://www.privat24.ua/rd2/my_payments",
+    "allowed": false,
+    "host": null,
+    "label": null
+   },
+   {
+    "url": "https://next.privat24.ua/send/00b59",
+    "allowed": false,
+    "host": null,
+    "label": null
+   }
+  ],
+  "card": [
+   {
+    "input": "5375414100001238",
+    "expect": "5375414100001238",
+    "display": "5375 4141 0000 1238"
+   },
+   {
+    "input": "4149 4900 0000 4561",
+    "expect": "4149490000004561",
+    "display": "4149 4900 0000 4561"
+   },
+   {
+    "input": "5375-4141-0000-1238",
+    "expect": "5375414100001238",
+    "display": "5375 4141 0000 1238"
+   },
+   {
+    "input": "4111111111111111",
+    "expect": "4111111111111111",
+    "display": "4111 1111 1111 1111"
+   },
+   {
+    "input": "6222020000000000000",
+    "expect": "6222020000000000000",
+    "display": "6222 0200 0000 0000 000"
+   },
+   {
+    "input": "5375414100001239",
+    "expect": null,
+    "display": null
+   },
+   {
+    "input": "537541410000123",
+    "expect": null,
+    "display": null
+   },
+   {
+    "input": "62220200000000000000",
+    "expect": null,
+    "display": null
+   },
+   {
+    "input": "5375 4141 0000 12a3",
+    "expect": null,
+    "display": null
+   },
+   {
+    "input": "",
+    "expect": null,
+    "display": null
+   }
+  ],
+  "nrb": [
+   {
+    "input": "61109010140000071219812874",
+    "expect": "61109010140000071219812874",
+    "display": "61 1090 1014 0000 0712 1981 2874"
+   },
+   {
+    "input": "61 1090 1014 0000 0712 1981 2874",
+    "expect": "61109010140000071219812874",
+    "display": "61 1090 1014 0000 0712 1981 2874"
+   },
+   {
+    "input": "PL61109010140000071219812874",
+    "expect": "61109010140000071219812874",
+    "display": "61 1090 1014 0000 0712 1981 2874"
+   },
+   {
+    "input": "pl61 1090 1014 0000 0712 1981 2874",
+    "expect": "61109010140000071219812874",
+    "display": "61 1090 1014 0000 0712 1981 2874"
+   },
+   {
+    "input": "6110901014000007121981287",
+    "expect": null,
+    "display": null
+   },
+   {
+    "input": "61109010140000071219812875",
+    "expect": null,
+    "display": null
+   },
+   {
+    "input": "DE61109010140000071219812874",
+    "expect": null,
+    "display": null
+   },
+   {
+    "input": "UA213223130000026007233566001",
+    "expect": null,
+    "display": null
+   }
+  ],
+  "account": [
+   {
+    "input": "512345678901",
+    "expect": "512345678901"
+   },
+   {
+    "input": "5123 4567 8901",
+    "expect": "512345678901"
+   },
+   {
+    "input": "012-345678-9",
+    "expect": "0123456789"
+   },
+   {
+    "input": "123.456.7890",
+    "expect": "1234567890"
+   },
+   {
+    "input": "1234567890123",
+    "expect": "1234567890123"
+   },
+   {
+    "input": "123456789012345",
+    "expect": "123456789012345"
+   },
+   {
+    "input": "12345",
+    "expect": null
+   },
+   {
+    "input": "123456789012345678901",
+    "expect": null
+   },
+   {
+    "input": "MY12 3456 7890",
+    "expect": null
+   },
+   {
+    "input": "",
+    "expect": null
+   }
+  ],
+  "bankName": [
+   {
+    "input": "Maybank",
+    "expect": "Maybank"
+   },
+   {
+    "input": "  DBS  ",
+    "expect": "DBS"
+   },
+   {
+    "input": "Bank Central Asia (BCA)",
+    "expect": "Bank Central Asia (BCA)"
+   },
+   {
+    "input": "B",
+    "expect": null
+   },
+   {
+    "input": "",
+    "expect": null
+   },
+   {
+    "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "expect": null
    }
   ]
  },
@@ -3864,6 +4422,12 @@
    "label": "Monobank",
    "pathPrefix": "/jar/",
    "evidence": "jar page fetched (research note)"
+  },
+  {
+   "host": "privat24.ua",
+   "label": "Privat24",
+   "pathPrefix": "/send/",
+   "evidence": "PrivatBank news 12 Nov 2026 (link top-ups); /send/* in privat24.ua AASA (fetched 29 Nov 2026)"
   }
  ],
  "allowListExcluded": [
@@ -5167,6 +5731,436 @@
       {
        "label": "A",
        "value": "b"
+      }
+     ],
+     "cur": null
+    }
+   ]
+  },
+  {
+   "name": "Ukraine and Poland: card, nrb, the jar and Privat24 links",
+   "methods": [
+    {
+     "id": "card",
+     "kind": "copy",
+     "label": "Card transfer",
+     "cur": [
+      "UAH"
+     ],
+     "fields": [
+      {
+       "label": "Card number",
+       "value": "5375414100001238"
+      }
+     ]
+    },
+    {
+     "id": "nrb",
+     "kind": "copy",
+     "label": "Bank account",
+     "cur": [
+      "PLN"
+     ],
+     "fields": [
+      {
+       "label": "Account number",
+       "value": "61109010140000071219812874"
+      },
+      {
+       "label": "Name",
+       "value": "Anna Nowak"
+      }
+     ]
+    },
+    {
+     "id": "link",
+     "kind": "link",
+     "label": "Privat24",
+     "url": "https://www.privat24.ua/send/00b59",
+     "fields": [
+      {
+       "label": "Privat24",
+       "value": "https://www.privat24.ua/send/00b59"
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "id": "card",
+     "known": true,
+     "kind": "copy",
+     "label": "Card transfer",
+     "handle": null,
+     "url": null,
+     "host": null,
+     "key": null,
+     "name": null,
+     "city": null,
+     "fields": [
+      {
+       "label": "Card number",
+       "value": "5375414100001238"
+      }
+     ],
+     "cur": null
+    },
+    {
+     "id": "nrb",
+     "known": true,
+     "kind": "copy",
+     "label": "Bank account",
+     "handle": null,
+     "url": null,
+     "host": null,
+     "key": null,
+     "name": null,
+     "city": null,
+     "fields": [
+      {
+       "label": "Account number",
+       "value": "61109010140000071219812874"
+      },
+      {
+       "label": "Name",
+       "value": "Anna Nowak"
+      }
+     ],
+     "cur": null
+    },
+    {
+     "id": "link",
+     "known": true,
+     "kind": "link",
+     "label": "Privat24",
+     "handle": null,
+     "url": "https://www.privat24.ua/send/00b59",
+     "host": "privat24.ua",
+     "key": null,
+     "name": null,
+     "city": null,
+     "fields": [],
+     "cur": null
+    }
+   ]
+  },
+  {
+   "name": "A next.privat24.ua link is not on the allow-list: dropped",
+   "methods": [
+    {
+     "id": "link",
+     "kind": "link",
+     "label": "Privat24",
+     "url": "https://next.privat24.ua/send/00b59",
+     "fields": [
+      {
+       "label": "Privat24",
+       "value": "https://www.privat24.ua/send/00b59"
+      }
+     ]
+    },
+    {
+     "id": "link",
+     "kind": "link",
+     "label": "Monobank",
+     "url": "https://send.monobank.ua/jar/3xAmPl3"
+    }
+   ],
+   "expect": [
+    {
+     "id": "link",
+     "known": true,
+     "kind": "link",
+     "label": "Monobank",
+     "handle": null,
+     "url": "https://send.monobank.ua/jar/3xAmPl3",
+     "host": "send.monobank.ua",
+     "key": null,
+     "name": null,
+     "city": null,
+     "fields": [],
+     "cur": null
+    }
+   ]
+  },
+  {
+   "name": "Malaysia, Singapore and Indonesia: phone methods and bank accounts",
+   "methods": [
+    {
+     "id": "duitnow",
+     "kind": "copy",
+     "label": "DuitNow",
+     "cur": [
+      "MYR"
+     ],
+     "fields": [
+      {
+       "label": "DuitNow",
+       "value": "+60123456789"
+      }
+     ]
+    },
+    {
+     "id": "tng",
+     "kind": "copy",
+     "label": "Touch 'n Go eWallet",
+     "cur": [
+      "MYR"
+     ],
+     "fields": [
+      {
+       "label": "Touch 'n Go eWallet",
+       "value": "+60123456789"
+      }
+     ]
+    },
+    {
+     "id": "paynow",
+     "kind": "copy",
+     "label": "PayNow",
+     "cur": [
+      "SGD"
+     ],
+     "fields": [
+      {
+       "label": "PayNow",
+       "value": "+6581234567"
+      }
+     ]
+    },
+    {
+     "id": "gopay",
+     "kind": "copy",
+     "label": "GoPay",
+     "cur": [
+      "IDR"
+     ],
+     "fields": [
+      {
+       "label": "GoPay",
+       "value": "+6281234567890"
+      }
+     ]
+    },
+    {
+     "id": "ovo",
+     "kind": "copy",
+     "label": "OVO",
+     "cur": [
+      "IDR"
+     ],
+     "fields": [
+      {
+       "label": "OVO",
+       "value": "+6281234567890"
+      }
+     ]
+    },
+    {
+     "id": "dana",
+     "kind": "copy",
+     "label": "DANA",
+     "cur": [
+      "IDR"
+     ],
+     "fields": [
+      {
+       "label": "DANA",
+       "value": "+6281234567890"
+      }
+     ]
+    },
+    {
+     "id": "shopeepay",
+     "kind": "copy",
+     "label": "ShopeePay",
+     "cur": [
+      "IDR"
+     ],
+     "fields": [
+      {
+       "label": "ShopeePay",
+       "value": "+6281234567890"
+      }
+     ]
+    },
+    {
+     "id": "account",
+     "kind": "copy",
+     "label": "Bank account",
+     "fields": [
+      {
+       "label": "Account number",
+       "value": "512345678901"
+      },
+      {
+       "label": "Bank",
+       "value": "Maybank"
+      },
+      {
+       "label": "Name",
+       "value": "Nurul Aisyah"
+      }
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "id": "duitnow",
+     "known": true,
+     "kind": "copy",
+     "label": "DuitNow",
+     "handle": null,
+     "url": null,
+     "host": null,
+     "key": null,
+     "name": null,
+     "city": null,
+     "fields": [
+      {
+       "label": "DuitNow",
+       "value": "+60123456789"
+      }
+     ],
+     "cur": null
+    },
+    {
+     "id": "tng",
+     "known": true,
+     "kind": "copy",
+     "label": "Touch 'n Go eWallet",
+     "handle": null,
+     "url": null,
+     "host": null,
+     "key": null,
+     "name": null,
+     "city": null,
+     "fields": [
+      {
+       "label": "Touch 'n Go eWallet",
+       "value": "+60123456789"
+      }
+     ],
+     "cur": null
+    },
+    {
+     "id": "paynow",
+     "known": true,
+     "kind": "copy",
+     "label": "PayNow",
+     "handle": null,
+     "url": null,
+     "host": null,
+     "key": null,
+     "name": null,
+     "city": null,
+     "fields": [
+      {
+       "label": "PayNow",
+       "value": "+6581234567"
+      }
+     ],
+     "cur": null
+    },
+    {
+     "id": "gopay",
+     "known": true,
+     "kind": "copy",
+     "label": "GoPay",
+     "handle": null,
+     "url": null,
+     "host": null,
+     "key": null,
+     "name": null,
+     "city": null,
+     "fields": [
+      {
+       "label": "GoPay",
+       "value": "+6281234567890"
+      }
+     ],
+     "cur": null
+    },
+    {
+     "id": "ovo",
+     "known": true,
+     "kind": "copy",
+     "label": "OVO",
+     "handle": null,
+     "url": null,
+     "host": null,
+     "key": null,
+     "name": null,
+     "city": null,
+     "fields": [
+      {
+       "label": "OVO",
+       "value": "+6281234567890"
+      }
+     ],
+     "cur": null
+    },
+    {
+     "id": "dana",
+     "known": true,
+     "kind": "copy",
+     "label": "DANA",
+     "handle": null,
+     "url": null,
+     "host": null,
+     "key": null,
+     "name": null,
+     "city": null,
+     "fields": [
+      {
+       "label": "DANA",
+       "value": "+6281234567890"
+      }
+     ],
+     "cur": null
+    },
+    {
+     "id": "shopeepay",
+     "known": true,
+     "kind": "copy",
+     "label": "ShopeePay",
+     "handle": null,
+     "url": null,
+     "host": null,
+     "key": null,
+     "name": null,
+     "city": null,
+     "fields": [
+      {
+       "label": "ShopeePay",
+       "value": "+6281234567890"
+      }
+     ],
+     "cur": null
+    },
+    {
+     "id": "account",
+     "known": true,
+     "kind": "copy",
+     "label": "Bank account",
+     "handle": null,
+     "url": null,
+     "host": null,
+     "key": null,
+     "name": null,
+     "city": null,
+     "fields": [
+      {
+       "label": "Account number",
+       "value": "512345678901"
+      },
+      {
+       "label": "Bank",
+       "value": "Maybank"
+      },
+      {
+       "label": "Name",
+       "value": "Nurul Aisyah"
       }
      ],
      "cur": null
@@ -8887,6 +9881,1325 @@
      }
     ]
    }
+  },
+  {
+   "name": "Ukraine: card number, monobank jar and IBAN on a hryvnia bill",
+   "payment": {
+    "v": 2,
+    "methods": [
+     {
+      "id": "card",
+      "kind": "copy",
+      "label": "Card transfer",
+      "cur": [
+       "UAH"
+      ],
+      "fields": [
+       {
+        "label": "Card number",
+        "value": "5375414100001238"
+       }
+      ]
+     },
+     {
+      "id": "link",
+      "kind": "link",
+      "label": "Monobank",
+      "url": "https://send.monobank.ua/jar/3xAmPl3"
+     },
+     {
+      "id": "iban",
+      "kind": "copy",
+      "label": "IBAN",
+      "fields": [
+       {
+        "label": "IBAN",
+        "value": "UA213223130000026007233566001"
+       },
+       {
+        "label": "Name",
+        "value": "Olena Kovalenko"
+       }
+      ]
+     }
+    ]
+   },
+   "amountMinor": 84000,
+   "amount": 840.0,
+   "currency": "UAH",
+   "reference": "Nando's",
+   "expect": {
+    "path": "methods",
+    "primary": "card",
+    "options": [
+     {
+      "id": "card",
+      "kind": "copy",
+      "label": "Card transfer",
+      "payWith": "Card transfer",
+      "capability": null,
+      "url": null,
+      "prefilled": false,
+      "demoted": false,
+      "note": null,
+      "hint": "Copy the card number, then send a card transfer from your bank app.",
+      "rows": [
+       {
+        "label": "Card number",
+        "display": "5375 4141 0000 1238",
+        "copy": "5375414100001238"
+       }
+      ],
+      "amountCopy": "840.00",
+      "pinned": "Copy card number",
+      "pinnedCopy": "5375414100001238",
+      "pixCode": null
+     },
+     {
+      "id": "link",
+      "kind": "link",
+      "label": "Monobank",
+      "payWith": "Monobank",
+      "capability": "Apple Pay or card. No monobank account needed",
+      "url": "https://send.monobank.ua/jar/3xAmPl3",
+      "prefilled": false,
+      "demoted": false,
+      "note": "Opens send.monobank.ua. Enter {amount} if it asks.",
+      "hint": null,
+      "rows": [],
+      "amountCopy": "840.00",
+      "pinned": "Pay {payee} {amount}",
+      "pinnedCopy": null,
+      "pixCode": null
+     },
+     {
+      "id": "iban",
+      "kind": "copy",
+      "label": "IBAN",
+      "payWith": "IBAN",
+      "capability": null,
+      "url": null,
+      "prefilled": false,
+      "demoted": false,
+      "note": null,
+      "hint": "Copy each line into a new transfer in your bank app.",
+      "rows": [
+       {
+        "label": "IBAN",
+        "display": "UA21 3223 1300 0002 6007 2335 6600 1",
+        "copy": "UA213223130000026007233566001"
+       },
+       {
+        "label": "Name",
+        "display": "Olena Kovalenko",
+        "copy": "Olena Kovalenko"
+       }
+      ],
+      "amountCopy": "840.00",
+      "pinned": "Copy IBAN",
+      "pinnedCopy": "UA213223130000026007233566001",
+      "pixCode": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "Ukraine: a Privat24 link carries its capability line",
+   "payment": {
+    "v": 2,
+    "methods": [
+     {
+      "id": "link",
+      "kind": "link",
+      "label": "Privat24",
+      "url": "https://www.privat24.ua/send/00b59",
+      "fields": [
+       {
+        "label": "Privat24",
+        "value": "https://www.privat24.ua/send/00b59"
+       }
+      ]
+     },
+     {
+      "id": "card",
+      "kind": "copy",
+      "label": "Card transfer",
+      "cur": [
+       "UAH"
+      ],
+      "fields": [
+       {
+        "label": "Card number",
+        "value": "5375414100001238"
+       }
+      ]
+     }
+    ]
+   },
+   "amountMinor": 125050,
+   "amount": 1250.5,
+   "currency": "UAH",
+   "reference": "Nando's",
+   "expect": {
+    "path": "methods",
+    "primary": "link",
+    "options": [
+     {
+      "id": "link",
+      "kind": "link",
+      "label": "Privat24",
+      "payWith": "Privat24",
+      "capability": "Apple Pay or Google Pay",
+      "url": "https://www.privat24.ua/send/00b59",
+      "prefilled": false,
+      "demoted": false,
+      "note": "Opens privat24.ua. Enter {amount} if it asks.",
+      "hint": null,
+      "rows": [],
+      "amountCopy": "1250.50",
+      "pinned": "Pay {payee} {amount}",
+      "pinnedCopy": null,
+      "pixCode": null
+     },
+     {
+      "id": "card",
+      "kind": "copy",
+      "label": "Card transfer",
+      "payWith": "Card transfer",
+      "capability": null,
+      "url": null,
+      "prefilled": false,
+      "demoted": false,
+      "note": null,
+      "hint": "Copy the card number, then send a card transfer from your bank app.",
+      "rows": [
+       {
+        "label": "Card number",
+        "display": "5375 4141 0000 1238",
+        "copy": "5375414100001238"
+       }
+      ],
+      "amountCopy": "1250.50",
+      "pinned": "Copy card number",
+      "pinnedCopy": "5375414100001238",
+      "pixCode": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "Ukraine: the card number on a euro bill is demoted below the jar",
+   "payment": {
+    "v": 2,
+    "methods": [
+     {
+      "id": "card",
+      "kind": "copy",
+      "label": "Card transfer",
+      "cur": [
+       "UAH"
+      ],
+      "fields": [
+       {
+        "label": "Card number",
+        "value": "5375414100001238"
+       }
+      ]
+     },
+     {
+      "id": "link",
+      "kind": "link",
+      "label": "Monobank",
+      "url": "https://send.monobank.ua/jar/3xAmPl3"
+     }
+    ]
+   },
+   "amountMinor": 2250,
+   "amount": 22.5,
+   "currency": "EUR",
+   "reference": "Nando's",
+   "expect": {
+    "path": "methods",
+    "primary": "link",
+    "options": [
+     {
+      "id": "link",
+      "kind": "link",
+      "label": "Monobank",
+      "payWith": "Monobank",
+      "capability": "Apple Pay or card. No monobank account needed",
+      "url": "https://send.monobank.ua/jar/3xAmPl3",
+      "prefilled": false,
+      "demoted": false,
+      "note": "Opens send.monobank.ua. Enter {amount} if it asks.",
+      "hint": null,
+      "rows": [],
+      "amountCopy": "22.50",
+      "pinned": "Pay {payee} {amount}",
+      "pinnedCopy": null,
+      "pixCode": null
+     },
+     {
+      "id": "card",
+      "kind": "copy",
+      "label": "Card transfer",
+      "payWith": "Card transfer",
+      "capability": null,
+      "url": null,
+      "prefilled": false,
+      "demoted": true,
+      "note": "Card transfer only takes hryvnias.",
+      "hint": null,
+      "rows": [
+       {
+        "label": "Card number",
+        "display": "5375 4141 0000 1238",
+        "copy": "5375414100001238"
+       }
+      ],
+      "amountCopy": null,
+      "pinned": "Copy card number",
+      "pinnedCopy": "5375414100001238",
+      "pixCode": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "Poland: BLIK, account number and Revolut on a zloty bill",
+   "payment": {
+    "v": 2,
+    "methods": [
+     {
+      "id": "blik",
+      "kind": "copy",
+      "label": "BLIK",
+      "cur": [
+       "PLN"
+      ],
+      "fields": [
+       {
+        "label": "BLIK",
+        "value": "+48512345678"
+       }
+      ]
+     },
+     {
+      "id": "nrb",
+      "kind": "copy",
+      "label": "Bank account",
+      "cur": [
+       "PLN"
+      ],
+      "fields": [
+       {
+        "label": "Account number",
+        "value": "61109010140000071219812874"
+       },
+       {
+        "label": "Name",
+        "value": "Anna Nowak"
+       }
+      ]
+     },
+     {
+      "id": "revolut",
+      "kind": "link",
+      "label": "Revolut",
+      "handle": "kyler"
+     }
+    ]
+   },
+   "amountMinor": 15990,
+   "amount": 159.9,
+   "currency": "PLN",
+   "reference": "Nando's",
+   "expect": {
+    "path": "methods",
+    "primary": "blik",
+    "options": [
+     {
+      "id": "blik",
+      "kind": "copy",
+      "label": "BLIK",
+      "payWith": "BLIK",
+      "capability": null,
+      "url": null,
+      "prefilled": false,
+      "demoted": false,
+      "note": null,
+      "hint": "Copy the number, then send a BLIK transfer from your bank app.",
+      "rows": [
+       {
+        "label": "Phone",
+        "display": "+48512345678",
+        "copy": "+48512345678"
+       }
+      ],
+      "amountCopy": "159.90",
+      "pinned": "Copy number",
+      "pinnedCopy": "+48512345678",
+      "pixCode": null
+     },
+     {
+      "id": "nrb",
+      "kind": "copy",
+      "label": "Bank account",
+      "payWith": "Bank account",
+      "capability": null,
+      "url": null,
+      "prefilled": false,
+      "demoted": false,
+      "note": null,
+      "hint": "Copy each line into a new transfer in your bank app.",
+      "rows": [
+       {
+        "label": "Account number",
+        "display": "61 1090 1014 0000 0712 1981 2874",
+        "copy": "61109010140000071219812874"
+       },
+       {
+        "label": "Name",
+        "display": "Anna Nowak",
+        "copy": "Anna Nowak"
+       }
+      ],
+      "amountCopy": "159.90",
+      "pinned": "Copy account number",
+      "pinnedCopy": "61109010140000071219812874",
+      "pixCode": null
+     },
+     {
+      "id": "revolut",
+      "kind": "link",
+      "label": "Revolut",
+      "payWith": "Apple Pay or card",
+      "capability": "Apple Pay or card. No Revolut account needed",
+      "url": "https://revolut.me/kyler",
+      "prefilled": false,
+      "demoted": false,
+      "note": "Enter {amount} when it opens",
+      "hint": null,
+      "rows": [],
+      "amountCopy": null,
+      "pinned": "Pay {payee} {amount}",
+      "pinnedCopy": null,
+      "pixCode": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "Poland: the account number on a euro bill is demoted",
+   "payment": {
+    "v": 2,
+    "methods": [
+     {
+      "id": "nrb",
+      "kind": "copy",
+      "label": "Bank account",
+      "cur": [
+       "PLN"
+      ],
+      "fields": [
+       {
+        "label": "Account number",
+        "value": "61109010140000071219812874"
+       },
+       {
+        "label": "Name",
+        "value": "Anna Nowak"
+       }
+      ]
+     },
+     {
+      "id": "revolut",
+      "kind": "link",
+      "label": "Revolut",
+      "handle": "kyler"
+     }
+    ]
+   },
+   "amountMinor": 4000,
+   "amount": 40.0,
+   "currency": "EUR",
+   "reference": "Nando's",
+   "expect": {
+    "path": "methods",
+    "primary": "revolut",
+    "options": [
+     {
+      "id": "revolut",
+      "kind": "link",
+      "label": "Revolut",
+      "payWith": "Apple Pay or card",
+      "capability": "Apple Pay or card. No Revolut account needed",
+      "url": "https://revolut.me/kyler",
+      "prefilled": false,
+      "demoted": false,
+      "note": "Enter {amount} when it opens",
+      "hint": null,
+      "rows": [],
+      "amountCopy": null,
+      "pinned": "Pay {payee} {amount}",
+      "pinnedCopy": null,
+      "pixCode": null
+     },
+     {
+      "id": "nrb",
+      "kind": "copy",
+      "label": "Bank account",
+      "payWith": "Bank account",
+      "capability": null,
+      "url": null,
+      "prefilled": false,
+      "demoted": true,
+      "note": "Bank account only takes Polish zloty.",
+      "hint": null,
+      "rows": [
+       {
+        "label": "Account number",
+        "display": "61 1090 1014 0000 0712 1981 2874",
+        "copy": "61109010140000071219812874"
+       },
+       {
+        "label": "Name",
+        "display": "Anna Nowak",
+        "copy": "Anna Nowak"
+       }
+      ],
+      "amountCopy": null,
+      "pinned": "Copy account number",
+      "pinnedCopy": "61109010140000071219812874",
+      "pixCode": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "An older reader's view: card and nrb as unknown ids keep their rows",
+   "payment": {
+    "v": 2,
+    "methods": [
+     {
+      "id": "card_future",
+      "kind": "copy",
+      "label": "Card transfer",
+      "cur": [
+       "UAH"
+      ],
+      "fields": [
+       {
+        "label": "Card number",
+        "value": "5375414100001238"
+       }
+      ]
+     },
+     {
+      "id": "nrb_future",
+      "kind": "copy",
+      "label": "Bank account",
+      "cur": [
+       "PLN"
+      ],
+      "fields": [
+       {
+        "label": "Account number",
+        "value": "61109010140000071219812874"
+       },
+       {
+        "label": "Name",
+        "value": "Anna Nowak"
+       }
+      ]
+     }
+    ]
+   },
+   "amountMinor": 84000,
+   "amount": 840.0,
+   "currency": "UAH",
+   "reference": "Nando's",
+   "expect": {
+    "path": "methods",
+    "primary": "card_future",
+    "options": [
+     {
+      "id": "card_future",
+      "kind": "copy",
+      "label": "Card transfer",
+      "payWith": "Card transfer",
+      "capability": null,
+      "url": null,
+      "prefilled": false,
+      "demoted": false,
+      "note": null,
+      "hint": "Copy each line into your bank or payment app.",
+      "rows": [
+       {
+        "label": "Card number",
+        "display": "5375414100001238",
+        "copy": "5375414100001238"
+       }
+      ],
+      "amountCopy": "840.00",
+      "pinned": null,
+      "pinnedCopy": null,
+      "pixCode": null
+     },
+     {
+      "id": "nrb_future",
+      "kind": "copy",
+      "label": "Bank account",
+      "payWith": "Bank account",
+      "capability": null,
+      "url": null,
+      "prefilled": false,
+      "demoted": true,
+      "note": "Bank account can't take this currency.",
+      "hint": null,
+      "rows": [
+       {
+        "label": "Account number",
+        "display": "61109010140000071219812874",
+        "copy": "61109010140000071219812874"
+       },
+       {
+        "label": "Name",
+        "display": "Anna Nowak",
+        "copy": "Anna Nowak"
+       }
+      ],
+      "amountCopy": null,
+      "pinned": null,
+      "pinnedCopy": null,
+      "pixCode": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "Malaysia: DuitNow, Touch 'n Go and a Maybank account on a ringgit bill",
+   "payment": {
+    "v": 2,
+    "methods": [
+     {
+      "id": "duitnow",
+      "kind": "copy",
+      "label": "DuitNow",
+      "cur": [
+       "MYR"
+      ],
+      "fields": [
+       {
+        "label": "DuitNow",
+        "value": "+60123456789"
+       }
+      ]
+     },
+     {
+      "id": "tng",
+      "kind": "copy",
+      "label": "Touch 'n Go eWallet",
+      "cur": [
+       "MYR"
+      ],
+      "fields": [
+       {
+        "label": "Touch 'n Go eWallet",
+        "value": "+60123456789"
+       }
+      ]
+     },
+     {
+      "id": "account",
+      "kind": "copy",
+      "label": "Bank account",
+      "fields": [
+       {
+        "label": "Account number",
+        "value": "512345678901"
+       },
+       {
+        "label": "Bank",
+        "value": "Maybank"
+       },
+       {
+        "label": "Name",
+        "value": "Nurul Aisyah"
+       }
+      ]
+     }
+    ]
+   },
+   "amountMinor": 8650,
+   "amount": 86.5,
+   "currency": "MYR",
+   "reference": "Nando's",
+   "expect": {
+    "path": "methods",
+    "primary": "duitnow",
+    "options": [
+     {
+      "id": "duitnow",
+      "kind": "copy",
+      "label": "DuitNow",
+      "payWith": "DuitNow",
+      "capability": null,
+      "url": null,
+      "prefilled": false,
+      "demoted": false,
+      "note": null,
+      "hint": "Copy the number, then send with DuitNow from your bank or e-wallet app.",
+      "rows": [
+       {
+        "label": "Phone",
+        "display": "+60123456789",
+        "copy": "+60123456789"
+       }
+      ],
+      "amountCopy": "86.50",
+      "pinned": "Copy number",
+      "pinnedCopy": "+60123456789",
+      "pixCode": null
+     },
+     {
+      "id": "tng",
+      "kind": "copy",
+      "label": "Touch 'n Go eWallet",
+      "payWith": "Touch 'n Go eWallet",
+      "capability": null,
+      "url": null,
+      "prefilled": false,
+      "demoted": false,
+      "note": null,
+      "hint": "Copy the number, then transfer with Touch 'n Go eWallet.",
+      "rows": [
+       {
+        "label": "Phone",
+        "display": "+60123456789",
+        "copy": "+60123456789"
+       }
+      ],
+      "amountCopy": "86.50",
+      "pinned": "Copy number",
+      "pinnedCopy": "+60123456789",
+      "pixCode": null
+     },
+     {
+      "id": "account",
+      "kind": "copy",
+      "label": "Bank account",
+      "payWith": "Bank account",
+      "capability": null,
+      "url": null,
+      "prefilled": false,
+      "demoted": false,
+      "note": null,
+      "hint": "Copy the account number, pick the bank, then send from your bank app.",
+      "rows": [
+       {
+        "label": "Account number",
+        "display": "512345678901",
+        "copy": "512345678901"
+       },
+       {
+        "label": "Bank",
+        "display": "Maybank",
+        "copy": "Maybank"
+       },
+       {
+        "label": "Name",
+        "display": "Nurul Aisyah",
+        "copy": "Nurul Aisyah"
+       }
+      ],
+      "amountCopy": "86.50",
+      "pinned": "Copy account number",
+      "pinnedCopy": "512345678901",
+      "pixCode": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "Singapore: PayNow, a DBS account and Revolut on a Singapore dollar bill",
+   "payment": {
+    "v": 2,
+    "methods": [
+     {
+      "id": "paynow",
+      "kind": "copy",
+      "label": "PayNow",
+      "cur": [
+       "SGD"
+      ],
+      "fields": [
+       {
+        "label": "PayNow",
+        "value": "+6581234567"
+       }
+      ]
+     },
+     {
+      "id": "account",
+      "kind": "copy",
+      "label": "Bank account",
+      "fields": [
+       {
+        "label": "Account number",
+        "value": "0123456789"
+       },
+       {
+        "label": "Bank",
+        "value": "DBS"
+       },
+       {
+        "label": "Name",
+        "value": "Tan Wei Ling"
+       }
+      ]
+     },
+     {
+      "id": "revolut",
+      "kind": "link",
+      "label": "Revolut",
+      "handle": "kyler"
+     }
+    ]
+   },
+   "amountMinor": 4280,
+   "amount": 42.8,
+   "currency": "SGD",
+   "reference": "Nando's",
+   "expect": {
+    "path": "methods",
+    "primary": "paynow",
+    "options": [
+     {
+      "id": "paynow",
+      "kind": "copy",
+      "label": "PayNow",
+      "payWith": "PayNow",
+      "capability": null,
+      "url": null,
+      "prefilled": false,
+      "demoted": false,
+      "note": null,
+      "hint": "Copy the number, then send with PayNow from your bank app or PayLah!",
+      "rows": [
+       {
+        "label": "Phone",
+        "display": "+6581234567",
+        "copy": "+6581234567"
+       }
+      ],
+      "amountCopy": "42.80",
+      "pinned": "Copy number",
+      "pinnedCopy": "+6581234567",
+      "pixCode": null
+     },
+     {
+      "id": "account",
+      "kind": "copy",
+      "label": "Bank account",
+      "payWith": "Bank account",
+      "capability": null,
+      "url": null,
+      "prefilled": false,
+      "demoted": false,
+      "note": null,
+      "hint": "Copy the account number, pick the bank, then send from your bank app.",
+      "rows": [
+       {
+        "label": "Account number",
+        "display": "0123456789",
+        "copy": "0123456789"
+       },
+       {
+        "label": "Bank",
+        "display": "DBS",
+        "copy": "DBS"
+       },
+       {
+        "label": "Name",
+        "display": "Tan Wei Ling",
+        "copy": "Tan Wei Ling"
+       }
+      ],
+      "amountCopy": "42.80",
+      "pinned": "Copy account number",
+      "pinnedCopy": "0123456789",
+      "pixCode": null
+     },
+     {
+      "id": "revolut",
+      "kind": "link",
+      "label": "Revolut",
+      "payWith": "Apple Pay or card",
+      "capability": "Apple Pay or card. No Revolut account needed",
+      "url": "https://revolut.me/kyler",
+      "prefilled": false,
+      "demoted": false,
+      "note": "Enter {amount} when it opens",
+      "hint": null,
+      "rows": [],
+      "amountCopy": null,
+      "pinned": "Pay {payee} {amount}",
+      "pinnedCopy": null,
+      "pixCode": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "Indonesia: a BCA account, GoPay and DANA on a rupiah bill (no decimals)",
+   "payment": {
+    "v": 2,
+    "methods": [
+     {
+      "id": "account",
+      "kind": "copy",
+      "label": "Bank account",
+      "fields": [
+       {
+        "label": "Account number",
+        "value": "1234567890"
+       },
+       {
+        "label": "Bank",
+        "value": "BCA"
+       },
+       {
+        "label": "Name",
+        "value": "Putri Lestari"
+       }
+      ]
+     },
+     {
+      "id": "gopay",
+      "kind": "copy",
+      "label": "GoPay",
+      "cur": [
+       "IDR"
+      ],
+      "fields": [
+       {
+        "label": "GoPay",
+        "value": "+6281234567890"
+       }
+      ]
+     },
+     {
+      "id": "dana",
+      "kind": "copy",
+      "label": "DANA",
+      "cur": [
+       "IDR"
+      ],
+      "fields": [
+       {
+        "label": "DANA",
+        "value": "+6281234567890"
+       }
+      ]
+     }
+    ]
+   },
+   "amountMinor": 275000,
+   "amount": 275000.0,
+   "currency": "IDR",
+   "reference": "Nando's",
+   "expect": {
+    "path": "methods",
+    "primary": "account",
+    "options": [
+     {
+      "id": "account",
+      "kind": "copy",
+      "label": "Bank account",
+      "payWith": "Bank account",
+      "capability": null,
+      "url": null,
+      "prefilled": false,
+      "demoted": false,
+      "note": null,
+      "hint": "Copy the account number, pick the bank, then send from your bank app.",
+      "rows": [
+       {
+        "label": "Account number",
+        "display": "1234567890",
+        "copy": "1234567890"
+       },
+       {
+        "label": "Bank",
+        "display": "BCA",
+        "copy": "BCA"
+       },
+       {
+        "label": "Name",
+        "display": "Putri Lestari",
+        "copy": "Putri Lestari"
+       }
+      ],
+      "amountCopy": "275000",
+      "pinned": "Copy account number",
+      "pinnedCopy": "1234567890",
+      "pixCode": null
+     },
+     {
+      "id": "gopay",
+      "kind": "copy",
+      "label": "GoPay",
+      "payWith": "GoPay",
+      "capability": null,
+      "url": null,
+      "prefilled": false,
+      "demoted": false,
+      "note": null,
+      "hint": "Copy the number, then send with GoPay.",
+      "rows": [
+       {
+        "label": "Phone",
+        "display": "+6281234567890",
+        "copy": "+6281234567890"
+       }
+      ],
+      "amountCopy": "275000",
+      "pinned": "Copy number",
+      "pinnedCopy": "+6281234567890",
+      "pixCode": null
+     },
+     {
+      "id": "dana",
+      "kind": "copy",
+      "label": "DANA",
+      "payWith": "DANA",
+      "capability": null,
+      "url": null,
+      "prefilled": false,
+      "demoted": false,
+      "note": null,
+      "hint": "Copy the number, then send with DANA.",
+      "rows": [
+       {
+        "label": "Phone",
+        "display": "+6281234567890",
+        "copy": "+6281234567890"
+       }
+      ],
+      "amountCopy": "275000",
+      "pinned": "Copy number",
+      "pinnedCopy": "+6281234567890",
+      "pixCode": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "Indonesia: OVO and ShopeePay on a rupiah bill",
+   "payment": {
+    "v": 2,
+    "methods": [
+     {
+      "id": "ovo",
+      "kind": "copy",
+      "label": "OVO",
+      "cur": [
+       "IDR"
+      ],
+      "fields": [
+       {
+        "label": "OVO",
+        "value": "+6281234567890"
+       }
+      ]
+     },
+     {
+      "id": "shopeepay",
+      "kind": "copy",
+      "label": "ShopeePay",
+      "cur": [
+       "IDR"
+      ],
+      "fields": [
+       {
+        "label": "ShopeePay",
+        "value": "+6281234567890"
+       }
+      ]
+     }
+    ]
+   },
+   "amountMinor": 98000,
+   "amount": 98000.0,
+   "currency": "IDR",
+   "reference": "Nando's",
+   "expect": {
+    "path": "methods",
+    "primary": "ovo",
+    "options": [
+     {
+      "id": "ovo",
+      "kind": "copy",
+      "label": "OVO",
+      "payWith": "OVO",
+      "capability": null,
+      "url": null,
+      "prefilled": false,
+      "demoted": false,
+      "note": null,
+      "hint": "Copy the number, then send with OVO.",
+      "rows": [
+       {
+        "label": "Phone",
+        "display": "+6281234567890",
+        "copy": "+6281234567890"
+       }
+      ],
+      "amountCopy": "98000",
+      "pinned": "Copy number",
+      "pinnedCopy": "+6281234567890",
+      "pixCode": null
+     },
+     {
+      "id": "shopeepay",
+      "kind": "copy",
+      "label": "ShopeePay",
+      "payWith": "ShopeePay",
+      "capability": null,
+      "url": null,
+      "prefilled": false,
+      "demoted": false,
+      "note": null,
+      "hint": "Copy the number, then send with ShopeePay.",
+      "rows": [
+       {
+        "label": "Phone",
+        "display": "+6281234567890",
+        "copy": "+6281234567890"
+       }
+      ],
+      "amountCopy": "98000",
+      "pinned": "Copy number",
+      "pinnedCopy": "+6281234567890",
+      "pixCode": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "Singapore: PayNow on a ringgit bill is demoted below the bank account",
+   "payment": {
+    "v": 2,
+    "methods": [
+     {
+      "id": "paynow",
+      "kind": "copy",
+      "label": "PayNow",
+      "cur": [
+       "SGD"
+      ],
+      "fields": [
+       {
+        "label": "PayNow",
+        "value": "+6581234567"
+       }
+      ]
+     },
+     {
+      "id": "account",
+      "kind": "copy",
+      "label": "Bank account",
+      "fields": [
+       {
+        "label": "Account number",
+        "value": "0123456789"
+       },
+       {
+        "label": "Bank",
+        "value": "DBS"
+       },
+       {
+        "label": "Name",
+        "value": "Tan Wei Ling"
+       }
+      ]
+     }
+    ]
+   },
+   "amountMinor": 8650,
+   "amount": 86.5,
+   "currency": "MYR",
+   "reference": "Nando's",
+   "expect": {
+    "path": "methods",
+    "primary": "account",
+    "options": [
+     {
+      "id": "account",
+      "kind": "copy",
+      "label": "Bank account",
+      "payWith": "Bank account",
+      "capability": null,
+      "url": null,
+      "prefilled": false,
+      "demoted": false,
+      "note": null,
+      "hint": "Copy the account number, pick the bank, then send from your bank app.",
+      "rows": [
+       {
+        "label": "Account number",
+        "display": "0123456789",
+        "copy": "0123456789"
+       },
+       {
+        "label": "Bank",
+        "display": "DBS",
+        "copy": "DBS"
+       },
+       {
+        "label": "Name",
+        "display": "Tan Wei Ling",
+        "copy": "Tan Wei Ling"
+       }
+      ],
+      "amountCopy": "86.50",
+      "pinned": "Copy account number",
+      "pinnedCopy": "0123456789",
+      "pixCode": null
+     },
+     {
+      "id": "paynow",
+      "kind": "copy",
+      "label": "PayNow",
+      "payWith": "PayNow",
+      "capability": null,
+      "url": null,
+      "prefilled": false,
+      "demoted": true,
+      "note": "PayNow only takes Singapore dollars.",
+      "hint": null,
+      "rows": [
+       {
+        "label": "Phone",
+        "display": "+6581234567",
+        "copy": "+6581234567"
+       }
+      ],
+      "amountCopy": null,
+      "pinned": "Copy number",
+      "pinnedCopy": "+6581234567",
+      "pixCode": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "An older reader's view: duitnow and account as unknown ids keep their rows",
+   "payment": {
+    "v": 2,
+    "methods": [
+     {
+      "id": "duitnow_future",
+      "kind": "copy",
+      "label": "DuitNow",
+      "cur": [
+       "MYR"
+      ],
+      "fields": [
+       {
+        "label": "DuitNow",
+        "value": "+60123456789"
+       }
+      ]
+     },
+     {
+      "id": "account_future",
+      "kind": "copy",
+      "label": "Bank account",
+      "fields": [
+       {
+        "label": "Account number",
+        "value": "512345678901"
+       },
+       {
+        "label": "Bank",
+        "value": "Maybank"
+       },
+       {
+        "label": "Name",
+        "value": "Nurul Aisyah"
+       }
+      ]
+     }
+    ]
+   },
+   "amountMinor": 8650,
+   "amount": 86.5,
+   "currency": "MYR",
+   "reference": "Nando's",
+   "expect": {
+    "path": "methods",
+    "primary": "duitnow_future",
+    "options": [
+     {
+      "id": "duitnow_future",
+      "kind": "copy",
+      "label": "DuitNow",
+      "payWith": "DuitNow",
+      "capability": null,
+      "url": null,
+      "prefilled": false,
+      "demoted": false,
+      "note": null,
+      "hint": "Copy each line into your bank or payment app.",
+      "rows": [
+       {
+        "label": "DuitNow",
+        "display": "+60123456789",
+        "copy": "+60123456789"
+       }
+      ],
+      "amountCopy": "86.50",
+      "pinned": null,
+      "pinnedCopy": null,
+      "pixCode": null
+     },
+     {
+      "id": "account_future",
+      "kind": "copy",
+      "label": "Bank account",
+      "payWith": "Bank account",
+      "capability": null,
+      "url": null,
+      "prefilled": false,
+      "demoted": false,
+      "note": null,
+      "hint": "Copy each line into your bank or payment app.",
+      "rows": [
+       {
+        "label": "Account number",
+        "display": "512345678901",
+        "copy": "512345678901"
+       },
+       {
+        "label": "Bank",
+        "display": "Maybank",
+        "copy": "Maybank"
+       },
+       {
+        "label": "Name",
+        "display": "Nurul Aisyah",
+        "copy": "Nurul Aisyah"
+       }
+      ],
+      "amountCopy": "86.50",
+      "pinned": null,
+      "pinnedCopy": null,
+      "pixCode": null
+     }
+    ]
+   }
   }
  ],
  "mirror": [
@@ -10127,6 +12440,408 @@
     "defaultMethod": "revolut",
     "payeeName": "Kyle"
    }
+  },
+  {
+   "name": "Ukraine: card, Privat24 link and IBAN (the link also mirrored for older readers)",
+   "host": {
+    "methods": [
+     {
+      "id": "card",
+      "value": "5375414100001238"
+     },
+     {
+      "id": "link",
+      "url": "https://www.privat24.ua/send/00b59"
+     },
+     {
+      "id": "iban",
+      "iban": "UA213223130000026007233566001",
+      "name": "Olena Kovalenko"
+     }
+    ],
+    "payeeName": "Olena"
+   },
+   "expect": {
+    "bankAccountName": "Olena Kovalenko",
+    "bankDetails": [
+     {
+      "label": "Card number",
+      "value": "5375414100001238"
+     },
+     {
+      "label": "Privat24",
+      "value": "https://www.privat24.ua/send/00b59"
+     },
+     {
+      "label": "IBAN",
+      "value": "UA213223130000026007233566001"
+     }
+    ],
+    "v": 2,
+    "methods": [
+     {
+      "id": "card",
+      "kind": "copy",
+      "label": "Card transfer",
+      "cur": [
+       "UAH"
+      ],
+      "fields": [
+       {
+        "label": "Card number",
+        "value": "5375414100001238"
+       }
+      ]
+     },
+     {
+      "id": "link",
+      "kind": "link",
+      "label": "Privat24",
+      "url": "https://www.privat24.ua/send/00b59",
+      "fields": [
+       {
+        "label": "Privat24",
+        "value": "https://www.privat24.ua/send/00b59"
+       }
+      ]
+     },
+     {
+      "id": "iban",
+      "kind": "copy",
+      "label": "IBAN",
+      "fields": [
+       {
+        "label": "IBAN",
+        "value": "UA213223130000026007233566001"
+       },
+       {
+        "label": "Name",
+        "value": "Olena Kovalenko"
+       }
+      ]
+     }
+    ],
+    "defaultMethod": "bank",
+    "payeeName": "Olena"
+   }
+  },
+  {
+   "name": "Ukraine: a monobank jar link is not mirrored (every reader knows it)",
+   "host": {
+    "methods": [
+     {
+      "id": "link",
+      "url": "https://send.monobank.ua/jar/3xAmPl3"
+     },
+     {
+      "id": "card",
+      "value": "5375414100001238"
+     }
+    ],
+    "payeeName": "Olena"
+   },
+   "expect": {
+    "bankAccountName": "Olena",
+    "bankDetails": [
+     {
+      "label": "Card number",
+      "value": "5375414100001238"
+     }
+    ],
+    "v": 2,
+    "methods": [
+     {
+      "id": "link",
+      "kind": "link",
+      "label": "Monobank",
+      "url": "https://send.monobank.ua/jar/3xAmPl3"
+     },
+     {
+      "id": "card",
+      "kind": "copy",
+      "label": "Card transfer",
+      "cur": [
+       "UAH"
+      ],
+      "fields": [
+       {
+        "label": "Card number",
+        "value": "5375414100001238"
+       }
+      ]
+     }
+    ],
+    "defaultMethod": "bank",
+    "payeeName": "Olena"
+   }
+  },
+  {
+   "name": "Poland: BLIK, account number and Revolut",
+   "host": {
+    "methods": [
+     {
+      "id": "blik",
+      "value": "+48512345678"
+     },
+     {
+      "id": "nrb",
+      "value": "61109010140000071219812874",
+      "name": "Anna Nowak"
+     },
+     {
+      "id": "revolut",
+      "handle": "kyler"
+     }
+    ],
+    "payeeName": "Anna"
+   },
+   "expect": {
+    "revolutUsername": "kyler",
+    "bankAccountName": "Anna Nowak",
+    "bankDetails": [
+     {
+      "label": "BLIK",
+      "value": "+48512345678"
+     },
+     {
+      "label": "Account number",
+      "value": "61109010140000071219812874"
+     }
+    ],
+    "v": 2,
+    "methods": [
+     {
+      "id": "blik",
+      "kind": "copy",
+      "label": "BLIK",
+      "cur": [
+       "PLN"
+      ],
+      "fields": [
+       {
+        "label": "BLIK",
+        "value": "+48512345678"
+       }
+      ]
+     },
+     {
+      "id": "nrb",
+      "kind": "copy",
+      "label": "Bank account",
+      "cur": [
+       "PLN"
+      ],
+      "fields": [
+       {
+        "label": "Account number",
+        "value": "61109010140000071219812874"
+       },
+       {
+        "label": "Name",
+        "value": "Anna Nowak"
+       }
+      ]
+     },
+     {
+      "id": "revolut",
+      "kind": "link",
+      "label": "Revolut",
+      "handle": "kyler"
+     }
+    ],
+    "defaultMethod": "bank",
+    "payeeName": "Anna"
+   }
+  },
+  {
+   "name": "Malaysia: DuitNow, Touch 'n Go and a Maybank account",
+   "host": {
+    "methods": [
+     {
+      "id": "duitnow",
+      "value": "+60123456789"
+     },
+     {
+      "id": "tng",
+      "value": "+60123456789"
+     },
+     {
+      "id": "account",
+      "value": "512345678901",
+      "bank": "Maybank",
+      "name": "Nurul Aisyah"
+     }
+    ],
+    "payeeName": "Nurul"
+   },
+   "expect": {
+    "bankAccountName": "Nurul Aisyah",
+    "bankDetails": [
+     {
+      "label": "DuitNow",
+      "value": "+60123456789"
+     },
+     {
+      "label": "Touch 'n Go eWallet",
+      "value": "+60123456789"
+     },
+     {
+      "label": "Account number",
+      "value": "512345678901"
+     },
+     {
+      "label": "Bank",
+      "value": "Maybank"
+     }
+    ],
+    "v": 2,
+    "methods": [
+     {
+      "id": "duitnow",
+      "kind": "copy",
+      "label": "DuitNow",
+      "cur": [
+       "MYR"
+      ],
+      "fields": [
+       {
+        "label": "DuitNow",
+        "value": "+60123456789"
+       }
+      ]
+     },
+     {
+      "id": "tng",
+      "kind": "copy",
+      "label": "Touch 'n Go eWallet",
+      "cur": [
+       "MYR"
+      ],
+      "fields": [
+       {
+        "label": "Touch 'n Go eWallet",
+        "value": "+60123456789"
+       }
+      ]
+     },
+     {
+      "id": "account",
+      "kind": "copy",
+      "label": "Bank account",
+      "fields": [
+       {
+        "label": "Account number",
+        "value": "512345678901"
+       },
+       {
+        "label": "Bank",
+        "value": "Maybank"
+       },
+       {
+        "label": "Name",
+        "value": "Nurul Aisyah"
+       }
+      ]
+     }
+    ],
+    "defaultMethod": "bank",
+    "payeeName": "Nurul"
+   }
+  },
+  {
+   "name": "Indonesia: a BCA account, GoPay and DANA",
+   "host": {
+    "methods": [
+     {
+      "id": "account",
+      "value": "1234567890",
+      "bank": "BCA",
+      "name": "Putri Lestari"
+     },
+     {
+      "id": "gopay",
+      "value": "+6281234567890"
+     },
+     {
+      "id": "dana",
+      "value": "+6281234567890"
+     }
+    ],
+    "payeeName": "Putri"
+   },
+   "expect": {
+    "bankAccountName": "Putri Lestari",
+    "bankDetails": [
+     {
+      "label": "Account number",
+      "value": "1234567890"
+     },
+     {
+      "label": "Bank",
+      "value": "BCA"
+     },
+     {
+      "label": "GoPay",
+      "value": "+6281234567890"
+     },
+     {
+      "label": "DANA",
+      "value": "+6281234567890"
+     }
+    ],
+    "v": 2,
+    "methods": [
+     {
+      "id": "account",
+      "kind": "copy",
+      "label": "Bank account",
+      "fields": [
+       {
+        "label": "Account number",
+        "value": "1234567890"
+       },
+       {
+        "label": "Bank",
+        "value": "BCA"
+       },
+       {
+        "label": "Name",
+        "value": "Putri Lestari"
+       }
+      ]
+     },
+     {
+      "id": "gopay",
+      "kind": "copy",
+      "label": "GoPay",
+      "cur": [
+       "IDR"
+      ],
+      "fields": [
+       {
+        "label": "GoPay",
+        "value": "+6281234567890"
+       }
+      ]
+     },
+     {
+      "id": "dana",
+      "kind": "copy",
+      "label": "DANA",
+      "cur": [
+       "IDR"
+      ],
+      "fields": [
+       {
+        "label": "DANA",
+        "value": "+6281234567890"
+       }
+      ]
+     }
+    ],
+    "defaultMethod": "bank",
+    "payeeName": "Putri"
+   }
   }
  ],
  "regions": {
@@ -10506,10 +13221,12 @@
     "currency": "PLN",
     "defaults": [
      "blik",
-     "revolut",
-     "paypal"
+     "nrb",
+     "revolut"
     ],
     "more": [
+     "paypal",
+     "iban",
      "details",
      "link"
     ],
@@ -10903,17 +13620,80 @@
     "name": "Ukraine",
     "currency": "UAH",
     "defaults": [
+     "card",
+     "link",
+     "iban"
+    ],
+    "more": [
      "revolut",
-     "details"
+     "details",
+     "paypal"
+    ],
+    "slotLabel": "Card number",
+    "slotInput": "card",
+    "callingCode": null,
+    "fallback": false
+   },
+   {
+    "country": "MY",
+    "alpha3": "MYS",
+    "name": "Malaysia",
+    "currency": "MYR",
+    "defaults": [
+     "duitnow",
+     "tng",
+     "account"
     ],
     "more": [
      "paypal",
+     "details",
      "link"
     ],
-    "slotLabel": "Bank details",
-    "slotInput": "details",
-    "callingCode": null,
-    "fallback": true
+    "slotLabel": "DuitNow",
+    "slotInput": "phone",
+    "callingCode": "+60",
+    "fallback": false
+   },
+   {
+    "country": "SG",
+    "alpha3": "SGP",
+    "name": "Singapore",
+    "currency": "SGD",
+    "defaults": [
+     "paynow",
+     "account",
+     "revolut"
+    ],
+    "more": [
+     "paypal",
+     "details",
+     "link"
+    ],
+    "slotLabel": "PayNow",
+    "slotInput": "phone",
+    "callingCode": "+65",
+    "fallback": false
+   },
+   {
+    "country": "ID",
+    "alpha3": "IDN",
+    "name": "Indonesia",
+    "currency": "IDR",
+    "defaults": [
+     "account",
+     "gopay",
+     "dana"
+    ],
+    "more": [
+     "ovo",
+     "shopeepay",
+     "details",
+     "link"
+    ],
+    "slotLabel": "Bank account",
+    "slotInput": "account",
+    "callingCode": "+62",
+    "fallback": false
    }
   ],
   "generic": {
@@ -11320,7 +14100,10 @@
    "+352": "wero",
    "+30": "iris",
    "+46": "swish",
-   "+51": "yape"
+   "+51": "yape",
+   "+60": "duitnow",
+   "+65": "paynow",
+   "+62": "gopay"
   }
  },
  "settle": {

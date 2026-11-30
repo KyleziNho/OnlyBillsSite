@@ -18,7 +18,7 @@ const V = JSON.parse(readFileSync(new URL('./__fixtures__/pay-vectors.json', imp
 
 test('catalogue: every id is mirrored, with the same strings and flags', () => {
   assert.deepEqual(Object.keys(METHODS), V.catalogue.map((m) => m.id));
-  assert.equal(V.catalogue.length, 26);
+  assert.equal(V.catalogue.length, 36);
   for (const want of V.catalogue) {
     const got = METHODS[want.id];
     // `input` and `linkPrefix` describe the host's setup screens; the guest side has no use for them.
@@ -124,6 +124,17 @@ test(`IBAN display grouping (${V.validators.iban.filter((i) => i.display).length
     const [o] = readPayment(payment, { amountMinor: 100, currency: 'EUR' }).options;
     assert.equal(o.rows[0].display, i.display, i.input);
     assert.equal(o.rows[0].copy, i.expect, i.input);
+  }
+});
+
+test(`card and account number display grouping (${V.validators.card.length + V.validators.nrb.length} vectors)`, () => {
+  for (const [id, currency, list] of [['card', 'UAH', V.validators.card], ['nrb', 'PLN', V.validators.nrb]]) {
+    for (const v of list.filter((x) => x.display)) {
+      const payment = { methods: [{ id, fields: [{ label: 'x', value: v.expect }] }] };
+      const [o] = readPayment(payment, { amountMinor: 100, currency }).options;
+      assert.equal(o.rows[0].display, v.display, `${id} ${v.input}`);
+      assert.equal(o.rows[0].copy, v.expect, `${id} ${v.input}`);
+    }
   }
 });
 
